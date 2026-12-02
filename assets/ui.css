@@ -161,3 +161,12 @@ body.dark-mode:has(.hero) { background: #121212; }
   .bento-tile, .work-text h2 { transition: none; }
   .bento-tile:hover, .work-text a:hover h2 { transform: none; }
 }
+
+/* a11y-focus: a clear keyboard focus ring on light and dark pages */
+:where(a, button, summary, [tabindex]):focus-visible {
+  outline: 3px solid #1a1a1a;
+  outline-offset: 3px;
+}
+body.dark-mode :where(a, button, summary, [tabindex]):focus-visible {
+  outline-color: #ffed00;
+}

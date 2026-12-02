@@ -161,7 +161,6 @@
         color: #444;
         transition: background-color 0.3s, color 0.3s, box-shadow 0.18s;
         border: none;
-        outline: none;
       }
       .filter-btn:hover,
       .filter-btn.active,
@@ -478,7 +477,7 @@
         text-align: center;
         padding: 40px 20px;
         font-size: 0.9rem;
-        color: #888;
+        color: #666;
         font-weight: 500;
         transition: color 0.3s;
       }
@@ -490,7 +489,7 @@
         margin-top: 6px;
       }
       footer .social-links a {
-        color: #888;
+        color: #666;
         text-decoration: none;
         padding: 6px 10px;
         border-radius: 12px;
@@ -501,6 +500,68 @@
         color: #fff;
         background-color: #583030;
         border-color: #583030;
+      }
+
+      /* Selected view, "More" section and keyboard focus */
+      .more-title {
+        grid-column: 1 / -1;
+        order: 1;
+        margin: 24px 0 -10px;
+        font-size: 1.4rem;
+        text-align: center;
+      }
+      .sort-btn[hidden],
+      .order-status[hidden],
+      .video-alert[hidden] {
+        display: none !important;
+      }
+      .more-title[hidden] {
+        display: none;
+      }
+      .portfolio-item[data-more] {
+        order: 2;
+      }
+      .see-all {
+        text-align: center;
+        margin: 44px 0 0;
+      }
+      .see-all[hidden] {
+        display: none;
+      }
+      .see-all button {
+        cursor: pointer;
+        padding: 12px 26px;
+        border-radius: 999px;
+        background: #fff7b8;
+        color: #3a3500;
+        border: 2px solid #8a7d00;
+        font: inherit;
+        font-weight: 800;
+        transition: background 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
+      }
+      .see-all button:hover,
+      .see-all button:focus-visible {
+        background: #ffed00;
+        color: #000;
+        box-shadow: 0 0 22px 4px rgba(255, 237, 0, 0.6);
+        transform: translateY(-2px);
+      }
+      .filter-btn:focus-visible,
+      .series-btn:focus-visible,
+      .sort-btn:focus-visible,
+      .portfolio-item:focus-visible {
+        outline: 3px solid #1a1a1a;
+        outline-offset: 3px;
+      }
+      .dark-mode .filter-btn:focus-visible,
+      .dark-mode .series-btn:focus-visible,
+      .dark-mode .sort-btn:focus-visible,
+      .dark-mode .portfolio-item:focus-visible {
+        outline-color: #ffed00;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .see-all button { transition: none; }
+        .see-all button:hover { transform: none; }
       }
     </style>
 
@@ -559,7 +620,8 @@
 
     <div class="container">
       <div class="filter-bar">
-        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn active" data-filter="selected"><span aria-hidden="true">⭐</span> Selected</button>
+        <button class="filter-btn" data-filter="all">All</button>
         <button class="filter-btn" data-filter="design"><span aria-hidden="true">🎨</span> Branding &amp; Design</button>
         <button class="filter-btn" data-filter="ux-ui"><span aria-hidden="true">🧠🖌️</span> UX/UI</button>
         <button class="filter-btn" data-filter="motion-video">
@@ -576,7 +638,7 @@
       </div>
 
       <div id="order-status" class="order-status">Projects in random order</div>
-      <div class="video-alert">
+      <div class="video-alert" id="video-alert">
         <strong>Note:</strong> Archive.org videos do not replay automatically.
         When a video ends, <b>click inside the video area</b> to watch it
         again.<br />
@@ -588,6 +650,7 @@
       <!-- Projects  -->
 
       <div class="portfolio-grid" id="portfolioGrid">
+        <h2 class="more-title" id="more-title" hidden>More</h2>
         <!-- <a href="project1.html" class="portfolio-item" data-category="design" aria-label="graphic design" data-year="2025-05-30">
       <div class="portfolio-image">
         <img src="project1\355b56160021199.63c8153d63e13.jpg" loading="lazy"alt="graphic design" />
@@ -679,7 +742,7 @@
 
         <a
           href="../graphic-design-personal.html"
-          class="portfolio-item"
+          class="portfolio-item" data-more
           data-category="design"
           aria-label="design"
           data-year="2025-01-01"
@@ -826,7 +889,7 @@
 
         <a
           href="../transformec.html"
-          class="portfolio-item"
+          class="portfolio-item" data-rank="6"
           data-category="design"
           aria-label="green finance carousel for TransformEC"
           data-year="2026-11-20"
@@ -872,7 +935,7 @@
 
         <a
           href="../magellan-circle-communication.html"
-          class="portfolio-item"
+          class="portfolio-item" data-rank="9"
           data-category="design"
           aria-label="communication design for Magellan Circle"
           data-year="2026-11-17"
@@ -895,7 +958,7 @@
 
         <a
           href="../forum-comercio-porto-2026.html"
-          class="portfolio-item"
+          class="portfolio-item" data-rank="1"
           data-category="design photography video"
           data-series="commercial"
           aria-label="event photography, video and communication design"
@@ -919,7 +982,7 @@
 
         <a
           href="../carmine-branding.html"
-          class="portfolio-item"
+          class="portfolio-item" data-rank="7"
           data-category="design"
           aria-label="branding and graphic design"
           data-year="2026-11-15"
@@ -942,7 +1005,7 @@
 
         <a
           href="../lisbon-addictions-2027.html"
-          class="portfolio-item"
+          class="portfolio-item" data-rank="3"
           data-category="design"
           aria-label="branding and graphic design"
           data-year="2026-11-11"
@@ -1107,7 +1170,7 @@
 
         <a
           href="../qook-food-delivery.html"
-          class="portfolio-item"
+          class="portfolio-item" data-rank="8"
           data-category="ux-ui"
           aria-label="ux-ui"
           data-year="2024-05-29"
@@ -1339,7 +1402,7 @@
 
         <a
           href="../WaitMagazine.html"
-          class="portfolio-item"
+          class="portfolio-item" data-rank="5"
           data-category="editorial"
           aria-label="WAIT Magazine"
           data-year="2025-09-25"
@@ -1379,7 +1442,7 @@
 
         <a
           href="../work-ebankit.html"
-          class="portfolio-item"
+          class="portfolio-item" data-rank="2"
           data-category="design motion-graphics"
           aria-label="design"
           data-year="2025-05-03"
@@ -1432,7 +1495,7 @@
 
         <a
           href="../coHabitApp.html"
-          class="portfolio-item"
+          class="portfolio-item" data-rank="4"
           data-category="ux-ui"
           aria-label="ux-ui"
           data-year="2025-10-13"
@@ -1456,7 +1519,7 @@
 
         <a
           href="../youtube-thumbnails.html"
-          class="portfolio-item"
+          class="portfolio-item" data-more
           data-category="design"
           aria-label="graphic-design"
           data-year="2025-08-13"
@@ -1499,7 +1562,7 @@
 
         <a
           href="../ai-generated-images.html"
-          class="portfolio-item"
+          class="portfolio-item" data-more
           data-category="design"
           aria-label="graphic-design"
           data-year="2025-08-13"
@@ -1516,6 +1579,9 @@
             <p>AI created images.</p>
           </div>
         </a>
+      </div>
+      <div class="see-all" id="see-all" hidden>
+        <button type="button" id="see-all-btn">See all projects</button>
       </div>
     </div>
 
@@ -1604,7 +1670,7 @@
       const seriesButtons = document.querySelectorAll(".series-btn");
       const seriesBar = document.getElementById("series-bar");
       const portfolioItems = document.querySelectorAll(".portfolio-item");
-      let currentFilter = "all";
+      let currentFilter = "selected";
       let currentSeries = "all";
 
       // Each filter button covers one or more card categories
@@ -1616,18 +1682,36 @@
       };
 
       function applyFilters() {
+        const grid = document.getElementById("portfolioGrid");
+        const selectedView = currentFilter === "selected";
+        let moreVisible = 0;
         portfolioItems.forEach((item) => {
           const categories = item.getAttribute("data-category").split(" ");
           const wanted = filterGroups[currentFilter] || [currentFilter];
-          const matchCategory =
-            currentFilter === "all" ||
-            categories.some((c) => wanted.includes(c));
+          let matchCategory;
+          if (selectedView) {
+            matchCategory = item.hasAttribute("data-rank");
+          } else {
+            matchCategory =
+              currentFilter === "all" ||
+              categories.some((c) => wanted.includes(c));
+          }
           const matchSeries =
             currentFilter !== "photography" ||
             currentSeries === "all" ||
             item.getAttribute("data-series") === currentSeries;
-          item.style.display = matchCategory && matchSeries ? "" : "none";
+          const show = matchCategory && matchSeries;
+          item.style.display = show ? "" : "none";
+          // Selected view follows a curated order; other views keep shuffle/date order
+          item.style.order = selectedView ? item.getAttribute("data-rank") || "" : "";
+          if (show && item.hasAttribute("data-more")) moreVisible++;
         });
+        document.getElementById("more-title").hidden = selectedView || !moreVisible;
+        document.getElementById("see-all").hidden = !selectedView;
+        // Shuffle/sort only make sense when many projects are shown
+        document.getElementById("sortBtn").hidden = selectedView;
+        document.getElementById("order-status").hidden = selectedView;
+        document.getElementById("video-alert").hidden = selectedView;
       }
 
       filterButtons.forEach((button) => {
@@ -1658,6 +1742,11 @@
           currentSeries = button.getAttribute("data-series");
           applyFilters();
         });
+      });
+
+      document.getElementById("see-all-btn").addEventListener("click", () => {
+        document.querySelector('.filter-btn[data-filter="all"]').click();
+        document.querySelector('.filter-btn[data-filter="all"]').focus();
       });
 
       // Loading indicator helper
@@ -1691,6 +1780,7 @@
           document.body.classList.add("dark-mode");
         }
         shufflePortfolio();
+        applyFilters();
       });
 
       // Google Analytics events

@@ -106,7 +106,7 @@
         text-align: center;
         padding: 40px 20px 20px;
         font-size: 0.9rem;
-        color: #888;
+        color: #666;
         font-weight: 500;
         user-select: none;
         transition: color 0.3s;
@@ -215,6 +215,7 @@
     </style>
       <link rel="stylesheet" href="/assets/anim.css" />
       <link rel="stylesheet" href="/assets/weather-tune.css" />
+    <link rel="stylesheet" href="/assets/project-nav.css" />
   </head>
   <body>
     <script>try{if(localStorage.getItem('theme')!=='light')document.body.classList.add('dark-mode')}catch(e){}</script>
@@ -255,6 +256,21 @@
     <!-- Lightbox HTML -->
     <div class="lightbox" id="lightbox">
       <img src="" alt="Expanded view" />
+    </div>
+
+    <div class="project-nav" role="navigation" aria-label="More projects">
+      <div class="pn-row">
+        <a class="pn-back" href="/portfolio/">&larr; Back to portfolio</a>
+        <a class="pn-next" href="/youtube-thumbnails.html">
+          <img src="/project40/4.png" alt="" width="96" height="54" loading="lazy" />
+          <span class="pn-text"><span class="pn-kicker">Next project</span><span class="pn-title">Thumbnail Design</span></span>
+          <span class="pn-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+      <div class="pn-cta">
+        <p>Like what you see?</p>
+        <a class="pn-btn" href="mailto:brunomiguelsantosreis@gmail.com">Let&rsquo;s talk</a>
+      </div>
     </div>
 
     <footer>© 2026 Bruno Reis</footer>
