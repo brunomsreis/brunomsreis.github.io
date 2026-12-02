@@ -260,19 +260,6 @@
         background: #d0f7e9;
         color: #0b7c59;
       }
-      .video-alert {
-        display: inline-block;
-        background: #ffe08a;
-        color: #a67c00;
-        font-weight: 600;
-        border-radius: 25px;
-        padding: 12px 28px;
-        margin: 0 auto 32px auto;
-        font-size: 1.05rem;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-        text-align: center;
-        border: none;
-      }
       .cta-section {
         text-align: center;
         padding: 38px 10px 20px 10px;
@@ -502,6 +489,30 @@
         border-color: #583030;
       }
 
+      .portfolio-image { position: relative; }
+      .play-badge {
+        position: absolute;
+        right: 12px;
+        bottom: 12px;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: rgba(0, 0, 0, 0.65);
+        color: #fff;
+        font-size: 1rem;
+        padding-left: 3px;
+        pointer-events: none;
+        transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+      }
+      .portfolio-item:hover .play-badge,
+      .portfolio-item:focus-visible .play-badge {
+        background: #ffed00;
+        color: #000;
+        box-shadow: 0 0 18px 3px rgba(255, 237, 0, 0.6);
+      }
+
       /* Selected view, "More" section and keyboard focus */
       .more-title {
         grid-column: 1 / -1;
@@ -511,8 +522,7 @@
         text-align: center;
       }
       .sort-btn[hidden],
-      .order-status[hidden],
-      .video-alert[hidden] {
+      .order-status[hidden] {
         display: none !important;
       }
       .more-title[hidden] {
@@ -638,13 +648,6 @@
       </div>
 
       <div id="order-status" class="order-status">Projects in random order</div>
-      <div class="video-alert" id="video-alert">
-        <strong>Note:</strong> Archive.org videos do not replay automatically.
-        When a video ends, <b>click inside the video area</b> to watch it
-        again.<br />
-        <strong>Audio:</strong> These videos cannot be muted automatically.
-        Please <b>mute the video manually</b> if you do not want sound.
-      </div>
       <div id="loading-indicator" style="display: none">Loading...</div>
 
       <!-- Projects  -->
@@ -670,15 +673,8 @@
           data-year="2020-07-29"
         >
           <div class="portfolio-image">
-            <iframe loading="lazy"
-              src="https://archive.org/embed/promo_202506"
-              class="archive-iframe"
-              title="Promotional videos for INESCTEC"
-              frameborder="0"
-              allow="autoplay"
-              allowfullscreen
-            >
-            </iframe>
+            <img src="../project24/67e5fa108280193.5fba87d69b9ac.jpg" width="600" height="341" loading="lazy" decoding="async" alt="Cover of the INESC TEC video work: colourful vertical strips with the word Emotion and the word Cover" />
+            <span class="play-badge" aria-hidden="true">&#9654;</span>
           </div>
           <div class="portfolio-info">
             <h3>Video @ INESC TEC</h3>
@@ -698,15 +694,8 @@
           data-year="2023-07-29"
         >
           <div class="portfolio-image">
-            <iframe loading="lazy"
-              src="https://archive.org/embed/vermelho"
-              class="archive-iframe"
-              title="Personal Video Projects"
-              frameborder="0"
-              allow="autoplay"
-              allowfullscreen
-            >
-            </iframe>
+            <img src="../project5/passoApasso.jpg" width="1200" height="676" loading="lazy" decoding="async" alt="Hiker walking up a hill against a golden sky, from the personal video Passo a Passo" />
+            <span class="play-badge" aria-hidden="true">&#9654;</span>
           </div>
           <div class="portfolio-info">
             <h3>Personal video projects</h3>
@@ -1149,15 +1138,8 @@
           data-year="2025-04-29"
         >
           <div class="portfolio-image">
-            <iframe loading="lazy"
-              src="https://archive.org/embed/jta_anim"
-              class="archive-iframe"
-              title="Motion Graphics"
-              frameborder="0"
-              allow="autoplay"
-              allowfullscreen
-            >
-            </iframe>
+            <img src="../project20/motion-cover.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Frames from motion graphics work: an animated Intel logo on blue, a white circle on dark and a blue abstract sticker" />
+            <span class="play-badge" aria-hidden="true">&#9654;</span>
           </div>
           <div class="portfolio-info">
             <h3>Motion Graphics &amp; 3D</h3>
@@ -1711,7 +1693,6 @@
         // Shuffle/sort only make sense when many projects are shown
         document.getElementById("sortBtn").hidden = selectedView;
         document.getElementById("order-status").hidden = selectedView;
-        document.getElementById("video-alert").hidden = selectedView;
       }
 
       filterButtons.forEach((button) => {
