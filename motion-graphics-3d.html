@@ -290,7 +290,8 @@
 
         <video class="anim" data-src="project20/circle-animation-logo.mp4" poster="project20/circle-animation-logo.jpg" width="1400" height="1400" muted loop playsinline preload="none" role="img" aria-label="intel logo animation"></video>
         <div class="video-wrapper video-vertical">
-          <img src="project20/sticker_BR.gif" width="1080" height="1920" loading="lazy" decoding="async" alt="Animated sticker with the Bruno Reis logo over a blue background" />
+          <img class="lazy-gif" src="project20/sticker_BR-poster.jpg" data-src="project20/sticker_BR.gif" width="1080" height="1920" decoding="async" alt="Animated sticker with the Bruno Reis logo over a blue background" />
+          <noscript><img src="project20/sticker_BR.gif" width="1080" height="1920" alt="Animated sticker with the Bruno Reis logo over a blue background" /></noscript>
         </div>
 
         <div class="video-wrapper">
@@ -400,5 +401,27 @@
     </script>
       <script src="/assets/lazy-video.js" defer></script>
       <script src="/assets/weather-tune.js" defer></script>
-  </body>
+      <script>
+      // The 35 MB sticker GIF only downloads when the visitor scrolls close to it
+      (function () {
+        var gif = document.querySelector("img.lazy-gif");
+        if (!gif) return;
+        var load = function () {
+          gif.src = gif.getAttribute("data-src");
+          gif.removeAttribute("data-src");
+        };
+        if (!("IntersectionObserver" in window)) return load();
+        var io = new IntersectionObserver(
+          function (entries) {
+            if (entries.some(function (e) { return e.isIntersecting; })) {
+              io.disconnect();
+              load();
+            }
+          },
+          { rootMargin: "200px 0px" }
+        );
+        io.observe(gif);
+      })();
+    </script>
+</body>
 </html>
