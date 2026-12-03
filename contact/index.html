@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script src="/assets/consent.js"></script>
+
+    <title>Contact | Bruno Reis</title>
+    <meta
+      name="description"
+      content="Get in touch with Bruno Reis about design, motion, video and photography projects."
+    />
+    <link rel="canonical" href="https://www.brunoreis.work/contact/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Contact | Bruno Reis" />
+    <meta
+      property="og:description"
+      content="Get in touch with Bruno Reis about design, motion, video and photography projects."
+    />
+    <meta property="og:url" content="https://www.brunoreis.work/contact/" />
+    <meta
+      property="og:image"
+      content="https://www.brunoreis.work/assets/og-image.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/assets/fonts/montserrat-latin.woff" as="font" type="font/woff" crossorigin />
+    <link rel="stylesheet" href="/assets/fonts.css" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      :root {
+        --bg: #fff;
+        --fg: #111;
+        --muted: #555;
+        --accent: #ffed00;
+      }
+      /* Dark by default, same as the rest of the site (see the Mode button) */
+      body.dark-mode {
+        --bg: #121212;
+        --fg: #f2f2f2;
+        --muted: #b5b5b5;
+      }
+      body {
+        font-family: "Montserrat", Arial, sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+        line-height: 1.65;
+      }
+      nav {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        padding: 20px 16px;
+        max-width: 760px;
+        margin: 0 auto;
+      }
+      nav a {
+        color: var(--fg);
+        font-weight: 700;
+        text-decoration: none;
+        border-bottom: 3px solid var(--accent);
+      }
+      .dark-toggle {
+        margin-left: auto;
+        align-self: center;
+        background: #111;
+        color: #fff;
+        border: none;
+        padding: 7px 14px;
+        border-radius: 30px;
+        font: inherit;
+        font-size: 0.9rem;
+        cursor: pointer;
+      }
+      body.dark-mode .dark-toggle {
+        background: #eee;
+        color: #111;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 16px 16px 48px;
+      }
+      h1 {
+        font-size: 2rem;
+        margin: 12px 0 8px;
+      }
+      h2 {
+        font-size: 1.2rem;
+        margin: 32px 0 8px;
+      }
+      p,
+      li {
+        margin-bottom: 10px;
+      }
+      ul {
+        padding-left: 22px;
+      }
+      a {
+        color: var(--fg);
+      }
+      .updated {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      button.linklike {
+        font: inherit;
+        color: var(--fg);
+        background: none;
+        border: 0;
+        padding: 0;
+        text-decoration: underline;
+        cursor: pointer;
+      }
+      footer {
+        text-align: center;
+        padding: 24px 16px 40px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+    
+      label { display: block; font-weight: 700; margin: 18px 0 6px; }
+      input, textarea {
+        width: 100%; font: inherit; color: var(--fg); background: transparent;
+        border: 2px solid var(--muted); border-radius: 10px; padding: 11px 13px;
+      }
+      textarea { min-height: 160px; resize: vertical; }
+      input:focus-visible, textarea:focus-visible, .btn:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
+      .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+      .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; align-items: center; }
+      .btn {
+        font: inherit; font-weight: 700; cursor: pointer; text-decoration: none;
+        border-radius: 30px; padding: 12px 24px; border: 2px solid var(--fg);
+        background: var(--accent); color: #111; display: inline-block;
+      }
+      .btn.ghost { background: transparent; color: var(--fg); }
+      .btn[disabled] { opacity: .6; cursor: wait; }
+      #status { margin-top: 16px; font-weight: 700; min-height: 1.6em; }
+      .note { color: var(--muted); font-size: .9rem; margin-top: 18px; }
+    </style>
+      <link rel="stylesheet" href="/assets/project-nav.css" />
+  </head>
+  <body>
+    <script>try{if(localStorage.getItem('theme')!=='light')document.body.classList.add('dark-mode')}catch(e){}</script>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/portfolio/">Portfolio</a>
+      <a href="/cv/">CV</a>
+      <button class="dark-toggle" type="button" aria-label="Switch between light and dark mode" onclick="toggleDarkMode()"><span aria-hidden="true">🌓</span> Mode</button>
+    </nav>
+
+    <main>
+      <h1>Let&rsquo;s talk</h1>
+      <p>Tell me a little about what you have in mind: a project, a collaboration or just a question. I usually reply within a couple of days.</p>
+
+      <form id="contact-form" novalidate>
+        <label for="f-name">Name</label>
+        <input id="f-name" name="name" autocomplete="name" required maxlength="120" />
+        <label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200" />
+        <label for="f-msg">Message</label>
+        <textarea id="f-msg" name="message" required maxlength="4000"></textarea>
+        <div class="hp" aria-hidden="true"><label>Leave this empty <input name="botcheck" tabindex="-1" autocomplete="off" /></label></div>
+        <div class="actions">
+          <button class="btn" type="submit" id="send">Send message</button>
+          <a class="btn ghost" id="book" href="#" hidden target="_blank" rel="noopener">Book a 20-min call</a>
+        </div>
+        <p id="status" role="status" aria-live="polite"></p>
+      </form>
+
+      <p class="note">
+        Prefer email? Write to <a id="mail" href="mailto:brunomiguelsantosreis@gmail.com">brunomiguelsantosreis@gmail.com</a>.
+        Messages sent here go through <a href="https://web3forms.com" rel="noopener">Web3Forms</a>, which delivers them to my inbox; see the
+        <a href="/privacy/">privacy page</a>. Nothing is sent until you press the button.
+      </p>
+    </main>
+
+    <footer>© 2026 Bruno Reis</footer>
+
+    <script src="/assets/site-config.js"></script>
+    <script>
+      function toggleDarkMode() {
+        document.body.classList.toggle("dark-mode");
+        try { localStorage.setItem("theme", document.body.classList.contains("dark-mode") ? "dark" : "light"); } catch (e) {}
+      }
+      (function () {
+        var cfg = window.SITE || {};
+        var form = document.getElementById("contact-form");
+        var status = document.getElementById("status");
+        var send = document.getElementById("send");
+        var book = document.getElementById("book");
+        if (cfg.bookingUrl) { book.href = cfg.bookingUrl; book.hidden = false; }
+        var params = new URLSearchParams(location.search);
+        if (params.get("project")) {
+          document.getElementById("f-msg").value = "About: " + params.get("project").slice(0, 120) + "\n\n";
+        }
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var data = new FormData(form);
+          if (data.get("botcheck")) return;
+          var name = (data.get("name") || "").trim(), email = (data.get("email") || "").trim(), msg = (data.get("message") || "").trim();
+          if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !msg) {
+            status.textContent = "Please fill in your name, a valid email and a message.";
+            return;
+          }
+          if (!cfg.web3formsKey) {
+            // No form service configured yet: open the visitor's email app, prefilled.
+            location.href = "mailto:brunomiguelsantosreis@gmail.com?subject=" + encodeURIComponent("Message from " + name) +
+              "&body=" + encodeURIComponent(msg + "\n\n" + name + " (" + email + ")");
+            status.textContent = "Opening your email app\u2026";
+            return;
+          }
+          send.disabled = true; status.textContent = "Sending\u2026";
+          fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({ access_key: cfg.web3formsKey, subject: "Message from brunoreis.work", name: name, email: email, message: msg, botcheck: "" })
+          }).then(function (r) { return r.json(); }).then(function (j) {
+            if (j && j.success) { form.reset(); status.textContent = "Thank you! Your message was sent."; }
+            else throw new Error("fail");
+          }).catch(function () {
+            status.textContent = "Something went wrong. Please email me directly instead.";
+          }).then(function () { send.disabled = false; });
+        });
+      })();
+    </script>
+  </body>
+</html>
