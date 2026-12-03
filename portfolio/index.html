@@ -580,6 +580,26 @@
       <link rel="stylesheet" href="/assets/weather-tune.css" />
       <link rel="stylesheet" href="/assets/ui.css" />
     <script src="/assets/ui.js"></script>
+  
+    <style>
+      /* Search + quiz */
+      .tools-bar { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:14px auto 6px; max-width:760px; }
+      .tools-bar input[type=search] { flex:1 1 260px; font:inherit; color:inherit; background:transparent; border:2px solid #767676; border-radius:30px; padding:10px 18px; min-width:0; }
+      .tools-bar input[type=search]:focus-visible { outline:3px solid #1a1a1a; outline-offset:2px; }
+      .dark-mode .tools-bar input[type=search]:focus-visible { outline-color:#ffed00; }
+      .explored, .search-note { text-align:center; font-size:.9rem; margin:6px 0 18px; min-height:1.2em; }
+      .quiz-panel { max-width:640px; margin:14px auto; padding:20px 22px; border:2px solid #767676; border-radius:18px; }
+      .quiz-panel[hidden], .search-note[hidden] { display:none; }
+      .quiz-panel h2 { font-size:1.15rem; margin:0 0 12px; }
+      .quiz-opts { display:flex; flex-wrap:wrap; gap:10px; }
+      .quiz-opts button, .quiz-close { font:inherit; font-weight:600; cursor:pointer; color:inherit; background:transparent; border:2px solid #767676; border-radius:30px; padding:9px 16px; }
+      .quiz-opts button:hover, .quiz-opts button:focus-visible { background:#ffed00; color:#111; border-color:#8a7d00; }
+      .quiz-opts button:focus-visible, .quiz-close:focus-visible { outline:3px solid #1a1a1a; outline-offset:2px; }
+      .dark-mode .quiz-opts button:focus-visible, .dark-mode .quiz-close:focus-visible { outline-color:#ffed00; }
+      .quiz-step { font-size:.85rem; margin:0 0 6px; opacity:.8; }
+      .quiz-close { margin-top:14px; font-size:.85rem; padding:6px 14px; }
+      @media (prefers-reduced-motion: reduce) { .quiz-opts button { transition:none; } }
+    </style>
   </head>
 
   <body>
@@ -641,6 +661,14 @@
           <span aria-hidden="true">📸</span> Photography
         </button>
       </div>
+      <div class="tools-bar">
+        <label class="visually-hidden" for="project-search" style="position:absolute;left:-9999px">Search projects</label>
+        <input id="project-search" type="search" placeholder="Search projects (e.g. branding, Porto, video)" autocomplete="off" />
+        <button type="button" class="filter-btn" id="quiz-open" aria-expanded="false" aria-controls="quiz"><span aria-hidden="true">🧭</span> Not sure where to start?</button>
+      </div>
+      <section class="quiz-panel" id="quiz" aria-label="Project finder" hidden></section>
+      <p class="search-note" id="search-note" role="status" aria-live="polite" hidden></p>
+      <p class="explored" id="explored" aria-live="polite"></p>
       <div class="filter-bar series-bar" id="series-bar" role="group" aria-label="Photography series" hidden>
         <button class="series-btn active" data-series="all">All photography</button>
         <button class="series-btn" data-series="commercial">Commercial</button>
@@ -1572,7 +1600,7 @@
     <section class="cta-section">
       <h2>Want to work with me?</h2>
       <p>Get in touch for projects, partnerships, or questions!</p>
-      <a href="mailto:brunomiguelsantosreis@gmail.com" class="cta-btn"
+      <a href="/contact/" class="cta-btn"
         >Contact</a
       >
     </section>
@@ -1647,8 +1675,111 @@
         }
       }
 
+      // ---- Search + project finder quiz ----
+      let searchQuery = "";
+      let quizSet = null;
+      const CATWORDS = {
+        design: "branding brand design graphic identity",
+        "ux-ui": "ux ui app website web interface",
+        "motion-graphics": "motion animation graphics video",
+        video: "video film motion",
+        photography: "photography photo photos",
+        editorial: "editorial photography magazine",
+      };
+      const plain = (t) =>
+        t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      function searchText(item) {
+        if (!item._text) {
+          item._text = plain(
+            (item.querySelector(".portfolio-info") || item).textContent + " " + item.getAttribute("data-category").split(" ").map((c) => CATWORDS[c] || "").join(" ") + " " + item.getAttribute("data-category") + " " +
+            (item.getAttribute("data-year") || "").slice(0, 4) + " " +
+            Array.from(item.querySelectorAll("img")).map((i) => i.alt).join(" ")
+          );
+        }
+        return item._text;
+      }
+      function updateNote() {
+        const note = document.getElementById("search-note");
+        if (!searchQuery && !quizSet) { note.hidden = true; return; }
+        const n = Array.from(portfolioItems).filter((i) => i.style.display !== "none").length;
+        note.hidden = false;
+        if (quizSet) {
+          note.innerHTML = "Suggestions for you (" + n + "). <button type=\"button\" class=\"quiz-close\" id=\"quiz-clear\">Show all projects</button>";
+          document.getElementById("quiz-clear").onclick = () => { quizSet = null; applyFilters(); };
+        } else {
+          note.textContent = n ? n + (n === 1 ? " project" : " projects") + " found for \u201c" + searchQuery + "\u201d." : "No projects found for \u201c" + searchQuery + "\u201d. Try another word.";
+        }
+      }
+      document.getElementById("project-search").addEventListener("input", (e) => {
+        searchQuery = plain(e.target.value.trim());
+        if (searchQuery) quizSet = null;
+        applyFilters();
+      });
+
+      const quiz = document.getElementById("quiz");
+      const quizBtn = document.getElementById("quiz-open");
+      const NEEDS = {
+        "Branding or graphic design": ["design"],
+        "An app or website": ["ux-ui"],
+        "Motion graphics or video": ["motion-graphics", "video"],
+        "Photography": ["photography", "editorial"],
+      };
+      const CONTEXTS = {
+        "A company or brand": /brand|identity|company|business|bank|corporate|packag|logo/,
+        "An event or culture": /event|forum|festival|magazine|theatre|theater|club|culture|exhibition|conference/,
+        "A product or startup": /app|website|landing|platform|interface|delivery|startup|product/,
+        "Something personal": /personal|travel|trip|portrait|street|series/,
+      };
+      let needChoice = null;
+      function quizStep(n, title, options, onPick) {
+        quiz.innerHTML = '<p class="quiz-step">Question ' + n + " of 2</p><h2></h2><div class=\"quiz-opts\"></div>";
+        quiz.querySelector("h2").textContent = title;
+        const box = quiz.querySelector(".quiz-opts");
+        options.forEach((label) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = label;
+          b.addEventListener("click", () => onPick(label));
+          box.appendChild(b);
+        });
+        const c = document.createElement("button");
+        c.type = "button"; c.className = "quiz-close"; c.textContent = "Close";
+        c.addEventListener("click", closeQuiz);
+        quiz.appendChild(c);
+        box.querySelector("button").focus();
+      }
+      function closeQuiz() {
+        quiz.hidden = true; quizBtn.setAttribute("aria-expanded", "false"); quizBtn.focus();
+      }
+      function runQuiz(ctxLabel) {
+        const cats = NEEDS[needChoice], re = CONTEXTS[ctxLabel];
+        const scored = Array.from(portfolioItems).map((item) => {
+          const itemCats = item.getAttribute("data-category").split(" ");
+          let score = 0;
+          if (itemCats.some((c) => cats.includes(c))) score += 3;
+          if (re.test(searchText(item))) score += 2;
+          if (ctxLabel === "Something personal" && item.getAttribute("data-series") === "personal") score += 2;
+          if (item.hasAttribute("data-rank")) score += 1;
+          return { item, score };
+        }).filter((x) => x.score >= 3).sort((a, b) => b.score - a.score).slice(0, 3);
+        quizSet = scored.map((x) => x.item.getAttribute("href"));
+        if (!quizSet.length) quizSet = null;
+        document.getElementById("project-search").value = "";
+        searchQuery = "";
+        quiz.hidden = true; quizBtn.setAttribute("aria-expanded", "false");
+        applyFilters();
+        document.getElementById("search-note").scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      quizBtn.addEventListener("click", () => {
+        quiz.hidden = false; quizBtn.setAttribute("aria-expanded", "true");
+        quizStep(1, "What do you need?", Object.keys(NEEDS), (label) => {
+          needChoice = label;
+          quizStep(2, "What is it for?", Object.keys(CONTEXTS), runQuiz);
+        });
+      });
+
       // Filters (main category + photography series)
-      const filterButtons = document.querySelectorAll(".filter-btn");
+      const filterButtons = document.querySelectorAll(".filter-btn[data-filter]");
       const seriesButtons = document.querySelectorAll(".series-btn");
       const seriesBar = document.getElementById("series-bar");
       const portfolioItems = document.querySelectorAll(".portfolio-item");
@@ -1682,17 +1813,24 @@
             currentFilter !== "photography" ||
             currentSeries === "all" ||
             item.getAttribute("data-series") === currentSeries;
-          const show = matchCategory && matchSeries;
+          let show = matchCategory && matchSeries;
+          if (quizSet) {
+            show = quizSet.indexOf(item.getAttribute("href")) !== -1;
+          } else if (searchQuery) {
+            show = searchText(item).indexOf(searchQuery) !== -1;
+          }
           item.style.display = show ? "" : "none";
           // Selected view follows a curated order; other views keep shuffle/date order
-          item.style.order = selectedView ? item.getAttribute("data-rank") || "" : "";
+          item.style.order = selectedView && !searchQuery && !quizSet ? item.getAttribute("data-rank") || "" : "";
           if (show && item.hasAttribute("data-more")) moreVisible++;
         });
-        document.getElementById("more-title").hidden = selectedView || !moreVisible;
-        document.getElementById("see-all").hidden = !selectedView;
+        const filtering = !!(searchQuery || quizSet);
+        document.getElementById("more-title").hidden = filtering || selectedView || !moreVisible;
+        document.getElementById("see-all").hidden = !selectedView || filtering;
+        updateNote();
         // Shuffle/sort only make sense when many projects are shown
-        document.getElementById("sortBtn").hidden = selectedView;
-        document.getElementById("order-status").hidden = selectedView;
+        document.getElementById("sortBtn").hidden = selectedView && !filtering;
+        document.getElementById("order-status").hidden = selectedView && !filtering;
       }
 
       filterButtons.forEach((button) => {
@@ -1762,6 +1900,10 @@
         }
         shufflePortfolio();
         applyFilters();
+        // Deep link: /portfolio/?filter=photography
+        const wantedFilter = new URLSearchParams(location.search).get("filter");
+        const wantedBtn = wantedFilter && document.querySelector('.filter-btn[data-filter="' + wantedFilter.replace(/[^a-z-]/g, "") + '"]');
+        if (wantedBtn) wantedBtn.click();
       });
 
       // Google Analytics events
@@ -1785,5 +1927,6 @@
     </script>
       <script src="/assets/lazy-video.js" defer></script>
       <script src="/assets/weather-tune.js" defer></script>
+  <script src="/assets/fun.js" defer></script>
   </body>
 </html>

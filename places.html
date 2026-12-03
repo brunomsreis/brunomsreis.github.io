@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script src="/assets/consent.js"></script>
+
+    <title>Places | Bruno Reis</title>
+    <meta
+      name="description"
+      content="A small map of the places I photograph, and a game: can you guess where each photo was taken?"
+    />
+    <link rel="canonical" href="https://www.brunoreis.work/places.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Places | Bruno Reis" />
+    <meta
+      property="og:description"
+      content="A small map of the places I photograph, and a game: can you guess where each photo was taken?"
+    />
+    <meta property="og:url" content="https://www.brunoreis.work/places.html" />
+    <meta
+      property="og:image"
+      content="https://www.brunoreis.work/assets/og-image.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/assets/fonts/montserrat-latin.woff" as="font" type="font/woff" crossorigin />
+    <link rel="stylesheet" href="/assets/fonts.css" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      :root {
+        --bg: #fff;
+        --fg: #111;
+        --muted: #555;
+        --accent: #ffed00;
+      }
+      /* Dark by default, same as the rest of the site (see the Mode button) */
+      body.dark-mode {
+        --bg: #121212;
+        --fg: #f2f2f2;
+        --muted: #b5b5b5;
+      }
+      body {
+        font-family: "Montserrat", Arial, sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+        line-height: 1.65;
+      }
+      nav {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        padding: 20px 16px;
+        max-width: 760px;
+        margin: 0 auto;
+      }
+      nav a {
+        color: var(--fg);
+        font-weight: 700;
+        text-decoration: none;
+        border-bottom: 3px solid var(--accent);
+      }
+      .dark-toggle {
+        margin-left: auto;
+        align-self: center;
+        background: #111;
+        color: #fff;
+        border: none;
+        padding: 7px 14px;
+        border-radius: 30px;
+        font: inherit;
+        font-size: 0.9rem;
+        cursor: pointer;
+      }
+      body.dark-mode .dark-toggle {
+        background: #eee;
+        color: #111;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 16px 16px 48px;
+      }
+      h1 {
+        font-size: 2rem;
+        margin: 12px 0 8px;
+      }
+      h2 {
+        font-size: 1.2rem;
+        margin: 32px 0 8px;
+      }
+      p,
+      li {
+        margin-bottom: 10px;
+      }
+      ul {
+        padding-left: 22px;
+      }
+      a {
+        color: var(--fg);
+      }
+      .updated {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      button.linklike {
+        font: inherit;
+        color: var(--fg);
+        background: none;
+        border: 0;
+        padding: 0;
+        text-decoration: underline;
+        cursor: pointer;
+      }
+      footer {
+        text-align: center;
+        padding: 24px 16px 40px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+    
+      main { max-width: 900px; }
+      .map-box { position: relative; border: 2px solid var(--muted); border-radius: 16px; overflow: hidden; background: #cfd8dc; }
+      .map-box[hidden] { display: none; }
+      .map-tiles { display: grid; line-height: 0; }
+      .map-tiles img { width: 100%; height: auto; display: block; }
+      body.dark-mode .map-tiles img { filter: invert(1) hue-rotate(180deg) brightness(.9) contrast(.9); }
+      .pin { position: absolute; transform: translate(-50%, -100%); text-decoration: none; text-align: center; }
+      .pin span { display: block; background: var(--accent); color: #111; font-weight: 700; font-size: .8rem; line-height: 1.2; padding: 5px 10px; border-radius: 30px; border: 2px solid #111; white-space: nowrap; }
+      .pin::after { content: ""; display: block; width: 2px; height: 10px; background: #111; margin: 0 auto; }
+      .pin:hover span, .pin:focus-visible span { background: #fff; }
+      .pin:focus-visible { outline: 3px solid #111; outline-offset: 3px; border-radius: 30px; }
+      .map-credit { position: absolute; right: 6px; bottom: 4px; font-size: .7rem; line-height: 1; background: rgba(255,255,255,.85); color: #111; padding: 3px 6px; border-radius: 6px; }
+      .map-credit a { color: #111; }
+      .btn { font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; border-radius: 30px; padding: 12px 24px; border: 2px solid var(--fg); background: var(--accent); color: #111; display: inline-block; }
+      .btn.ghost { background: transparent; color: var(--fg); }
+      .btn:focus-visible, .opts button:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
+      .places-list { margin-top: 16px; }
+      .game { margin-top: 12px; }
+      .game figure { margin: 0 0 14px; }
+      .game img { width: 100%; max-width: 640px; height: auto; border-radius: 14px; display: block; background: #222; aspect-ratio: 3 / 2; object-fit: cover; }
+      .opts { display: flex; flex-wrap: wrap; gap: 10px; }
+      .opts button { font: inherit; font-weight: 600; color: var(--fg); background: transparent; border: 2px solid var(--muted); border-radius: 30px; padding: 10px 18px; cursor: pointer; }
+      .opts button:hover:not([disabled]) { background: var(--accent); color: #111; border-color: #8a7d00; }
+      .opts button.right { background: #1d7a3c; color: #fff; border-color: #1d7a3c; }
+      .opts button.wrong { background: #b3261e; color: #fff; border-color: #b3261e; }
+      .opts button[disabled] { cursor: default; }
+      #game-msg { min-height: 1.7em; font-weight: 700; margin: 12px 0; }
+      .score { color: var(--muted); font-size: .9rem; }
+    </style>
+      <link rel="stylesheet" href="/assets/project-nav.css" />
+  </head>
+  <body>
+    <script>try{if(localStorage.getItem('theme')!=='light')document.body.classList.add('dark-mode')}catch(e){}</script>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/portfolio/">Portfolio</a>
+      <a href="/cv/">CV</a>
+      <button class="dark-toggle" type="button" aria-label="Switch between light and dark mode" onclick="toggleDarkMode()"><span aria-hidden="true">🌓</span> Mode</button>
+    </nav>
+
+    <main>
+      <h1>Places</h1>
+      <p>I like recording the places I visit. This is where some of them are, and a small game to go with it.</p>
+
+      <h2>Map</h2>
+      <p>The map loads tiles from OpenStreetMap, so your browser only contacts them if you ask for it.</p>
+      <p><button class="btn" type="button" id="show-map" aria-expanded="false">Show the map</button></p>
+      <div class="map-box" id="map" hidden>
+        <div class="map-tiles" id="tiles"></div>
+        <div id="pins"></div>
+        <div class="map-credit">&copy; <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> contributors</div>
+      </div>
+      <ul class="places-list">
+        <li><a href="/gran-canaria.html">Gran Canaria</a>: volcanic coast, dunes and golden light.</li>
+        <li><a href="/camino-de-santiago.html">Camino de Santiago</a>: pilgrims, rural paths and quiet moments.</li>
+        <li><a href="/acores.html">Açores</a>: the nature and atmosphere of the islands.</li>
+        <li>Porto: home base.</li>
+      </ul>
+
+      <h2>Guess where it was taken</h2>
+      <div class="game" id="game">
+        <p><button class="btn" type="button" id="start">Play (6 photos)</button></p>
+      </div>
+    </main>
+
+    <footer>© 2026 Bruno Reis</footer>
+
+    <script>
+      function toggleDarkMode() {
+        document.body.classList.toggle("dark-mode");
+        try { localStorage.setItem("theme", document.body.classList.contains("dark-mode") ? "dark" : "light"); } catch (e) {}
+      }
+
+      /* ---------- Map: plain OpenStreetMap tiles (zoom 5), no library ---------- */
+      (function () {
+        var Z = 5, N = Math.pow(2, Z);
+        var PLACES = [
+          { name: "Camino de Santiago", lat: 42.88, lon: -8.54, href: "/camino-de-santiago.html" },
+          { name: "Açores", lat: 37.74, lon: -25.67, href: "/acores.html" },
+          { name: "Gran Canaria", lat: 27.96, lon: -15.58, href: "/gran-canaria.html" }
+        ];
+        function tx(lon) { return (lon + 180) / 360 * N; }
+        function ty(lat) { var r = lat * Math.PI / 180; return (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * N; }
+        var x0 = Math.floor(tx(-29)), x1 = Math.floor(tx(-4)), y0 = Math.floor(ty(44.5)), y1 = Math.floor(ty(26));
+        var cols = x1 - x0 + 1, rows = y1 - y0 + 1;
+        var btn = document.getElementById("show-map");
+        var done = false;
+        btn.addEventListener("click", function () {
+          var box = document.getElementById("map");
+          var open = box.hidden;
+          box.hidden = !open;
+          btn.setAttribute("aria-expanded", String(open));
+          btn.textContent = open ? "Hide the map" : "Show the map";
+          if (!open || done) return;
+          done = true;
+          var tiles = document.getElementById("tiles");
+          tiles.style.gridTemplateColumns = "repeat(" + cols + ", 1fr)";
+          for (var y = y0; y <= y1; y++) for (var x = x0; x <= x1; x++) {
+            var im = document.createElement("img");
+            im.alt = ""; im.width = 256; im.height = 256; im.referrerPolicy = "no-referrer";
+            im.src = "https://tile.openstreetmap.org/" + Z + "/" + x + "/" + y + ".png";
+            tiles.appendChild(im);
+          }
+          var pins = document.getElementById("pins");
+          PLACES.forEach(function (p) {
+            var el = document.createElement(p.href ? "a" : "div");
+            el.className = "pin";
+            if (p.href) el.href = p.href;
+            el.style.left = (tx(p.lon) - x0) / cols * 100 + "%";
+            el.style.top = (ty(p.lat) - y0) / rows * 100 + "%";
+            var s = document.createElement("span"); s.textContent = p.name; el.appendChild(s);
+            pins.appendChild(el);
+          });
+        });
+      })();
+
+      /* ---------- Game ---------- */
+      (function () {
+        var PLACES = ["Gran Canaria", "Camino de Santiago", "Açores", "Porto"];
+        var PHOTOS = [
+          { src: "gran-canaria/01-thumb.jpg", place: "Gran Canaria", alt: "Red and dark crabs on wet volcanic rock beside the breaking sea" },
+          { src: "gran-canaria/02-thumb.jpg", place: "Gran Canaria", alt: "A small butterfly resting on a white and purple daisy at the edge of a stone ledge" },
+          { src: "gran-canaria/03-thumb.jpg", place: "Gran Canaria", alt: "One man photographs the coast with his phone while another sits on a bench along a curved viewpoint boardwalk" },
+          { src: "gran-canaria/05-thumb.jpg", place: "Gran Canaria", alt: "Two people walk barefoot along a wet beach at dusk, reflected in the sand, in deep blue tones" },
+          { src: "gran-canaria/07-thumb.jpg", place: "Gran Canaria", alt: "Backlit golden sunset over a beach, with a lighthouse and buildings in silhouette" },
+          { src: "places/camino-1.jpg", place: "Camino de Santiago", alt: "Collage of small photos: country paths, pilgrims walking at sunrise, vineyards and wild flowers" },
+          { src: "places/camino-2.jpg", place: "Camino de Santiago", alt: "Collage of small photos: forest tracks, stone bridges, autumn leaves and walkers with backpacks" },
+          { src: "places/camino-3.jpg", place: "Camino de Santiago", alt: "Collage of small photos: green fields, a long dirt road, pilgrims resting and river views" },
+          { src: "places/camino-4.jpg", place: "Camino de Santiago", alt: "Collage of small photos: misty morning paths, chestnuts, village houses and a pilgrim in an orange jacket" }
+        ];
+        var box = document.getElementById("game");
+        var ROUNDS = 6;
+        function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+        function play() {
+          var deck = shuffle(PHOTOS.slice()).slice(0, ROUNDS), i = 0, score = 0;
+          function round() {
+            var ph = deck[i];
+            box.innerHTML = '<p class="score">Photo ' + (i + 1) + " of " + ROUNDS + ' &middot; Score ' + score + '</p><figure><img width="900" height="600"></figure><div class="opts" role="group" aria-label="Where was this photo taken?"></div><p id="game-msg" role="status" aria-live="polite"></p>';
+            var img = box.querySelector("img"); img.src = ph.src; img.alt = "Mystery photo: " + ph.alt;
+            var opts = box.querySelector(".opts"), msg = box.querySelector("#game-msg");
+            PLACES.forEach(function (name) {
+              var b = document.createElement("button"); b.type = "button"; b.textContent = name;
+              b.addEventListener("click", function () {
+                var ok = name === ph.place;
+                if (ok) score++;
+                opts.querySelectorAll("button").forEach(function (x) {
+                  x.disabled = true;
+                  if (x.textContent === ph.place) x.classList.add("right");
+                  else if (x === b) x.classList.add("wrong");
+                });
+                msg.textContent = ok ? "Yes! It was " + ph.place + "." : "Not quite, it was " + ph.place + ".";
+                var next = document.createElement("button");
+                next.type = "button"; next.className = "btn"; next.textContent = i + 1 < ROUNDS ? "Next photo" : "See my score";
+                next.addEventListener("click", function () { i++; if (i < ROUNDS) round(); else end(); });
+                box.appendChild(next); next.focus();
+              });
+              opts.appendChild(b);
+            });
+            opts.querySelector("button").focus();
+          }
+          function end() {
+            var line = score === ROUNDS ? "Perfect! You know my photos." : score >= ROUNDS / 2 ? "Nice eye!" : "Tricky ones. Have another go.";
+            box.innerHTML = '<h3>' + score + " out of " + ROUNDS + '</h3><p>' + line + '</p><p><button class="btn" type="button" id="again">Play again</button> <a class="btn ghost" href="/portfolio/?filter=photography">See the photography</a></p>';
+            document.getElementById("again").addEventListener("click", play);
+            document.getElementById("again").focus();
+          }
+          round();
+        }
+        document.getElementById("start").addEventListener("click", play);
+      })();
+    </script>
+  </body>
+</html>
