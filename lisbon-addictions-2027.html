@@ -22,116 +22,150 @@
     <link rel="stylesheet" href="/assets/fonts.css" />
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      body { font-family: "Montserrat", sans-serif; background: #fff; color: #111; overflow-x: hidden; transition: background 0.3s, color 0.3s; }
-      a { text-decoration: none; color: inherit; }
+      :root { --bg: #fff; --fg: #111; --muted: #555; --navy: #23244f; --coral: #e44464; --lav: #c7c6e5; --teal: #66adb4; --deep: #046c86; --cut: 64px; }
+      body.dark-mode { --bg: #121212; --fg: #f0f0f0; --muted: #bbb; }
+      body { font-family: "Montserrat", sans-serif; background: var(--bg); color: var(--fg); overflow-x: hidden; transition: background .3s, color .3s; }
+      a { color: inherit; }
       nav {
-        position: fixed; top: 20px; right: 30px; background: rgba(255, 255, 255, 0.85);
-        backdrop-filter: blur(8px); border-radius: 30px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        z-index: 1000; padding: 8px 20px; font-weight: 600; display: flex; gap: 30px;
-        transition: background 0.3s, color 0.3s;
+        position: fixed; top: 20px; right: 30px; background: rgba(255,255,255,.88);
+        backdrop-filter: blur(8px); border-radius: 30px; box-shadow: 0 4px 12px rgba(0,0,0,.18);
+        z-index: 1000; padding: 8px 20px; font-weight: 600; display: flex; gap: 30px; text-decoration: none;
       }
-      nav a { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.1em; color: #111; padding: 8px 12px; border-radius: 20px; transition: background-color 0.3s, color 0.3s; }
+      nav a { font-size: 1rem; text-transform: uppercase; letter-spacing: .1em; text-decoration: none; color: #111; padding: 8px 12px; border-radius: 20px; transition: background-color .3s, color .3s; }
       nav a:hover, nav a.active { background-color: #000; color: #fff; }
-      main { max-width: 1100px; margin: 100px auto 120px; padding: 0 20px; }
-      h1 { font-weight: 700; font-size: 2.8rem; margin-bottom: 15px; color: #111; transition: color 0.3s; }
-      h2 { font-weight: 700; font-size: 1.5rem; margin: 64px 0 14px; color: #23244f; }
-      h2::after { content: ""; display: block; width: 56px; height: 4px; margin-top: 10px; background: #e44464; border-radius: 2px; }
-      p, li, dd { line-height: 1.6; }
-      .description { font-size: 1.2rem; color: #555; margin-bottom: 32px; line-height: 1.5; max-width: 760px; transition: color 0.3s; }
-      .text { font-size: 1rem; color: #333; max-width: 760px; margin-bottom: 14px; }
-
-      .hero { display: grid; grid-template-columns: minmax(200px, 300px) 1fr; gap: 32px; align-items: center; margin-bottom: 8px; }
-      .logo-panel { background: #23244f; border-radius: 16px; padding: 28px; display: grid; place-items: center; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
-      .logo-panel img { width: 100%; max-width: 220px; height: auto; display: block; }
-      dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 10px 22px; font-size: 1rem; }
-      dl.facts dt { font-weight: 700; color: #23244f; }
-      dl.facts dd { color: #333; }
-      dl.facts dd a { text-decoration: underline; text-underline-offset: 3px; }
-      dl.facts dd a:hover { text-decoration-thickness: 2px; }
-
-      .swatches { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin: 18px 0 8px; }
-      .swatches li { border-radius: 12px; padding: 14px 14px 16px; min-height: 84px; display: flex; flex-direction: column; justify-content: flex-end; font-size: 0.85rem; border: 1px solid rgba(0,0,0,.12); }
-      .swatches li strong { font-weight: 700; margin-bottom: 4px; }
-      .note { font-size: .9rem; color: #555; max-width: 760px; }
-
-      /* Gallery: natural proportions, masonry columns */
-      .mosaic { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
-      .tile {
-        display: block; width: 100%; margin: 0; padding: 0; border: 0;
-        background: #ddd; overflow: hidden; cursor: zoom-in; border-radius: 12px;
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
-      }
-      .tile img { width: 100%; height: auto; display: block; transition: transform 0.6s ease; }
-      .tile:hover img, .tile:focus-visible img { transform: scale(1.04); }
-      .tile:focus-visible { outline: 3px solid #046c86; outline-offset: 3px; }
-
-      figure.fig { margin: 22px 0 0; }
-      figure.fig img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid rgba(0, 0, 0, 0.1); }
-      figure.fig figcaption { font-size: 0.85rem; color: #555; margin-top: 8px; max-width: 760px; }
-      .skills { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
-      .skills li { border: 1px solid #ddd; border-radius: 14px; padding: 18px; font-size: 0.95rem; color: #222; }
-      .skills strong { display: block; margin-bottom: 6px; color: #23244f; font-size: 1rem; }
-      footer { text-align: center; padding: 40px 20px 20px; font-size: 0.9rem; color: #666; font-weight: 500; user-select: none; transition: color 0.3s; }
-      .dark-toggle { position: fixed; top: 20px; left: 30px; background: #111; color: #fff; border: none; padding: 8px 16px; border-radius: 30px; font-size: 0.9rem; cursor: pointer; z-index: 1001; transition: background 0.3s, color 0.3s; }
-      .dark-mode .dark-toggle { background: #eee; color: #111; }
-      .dark-mode { background: #121212; color: #f0f0f0; }
-      .dark-mode nav { background: rgba(30, 30, 30, 0.85); }
+      .dark-mode nav { background: rgba(30,30,30,.88); }
       .dark-mode nav a { color: #ccc; }
       .dark-mode nav a:hover, .dark-mode nav a.active { background-color: #f0f0f0; color: #000; }
-      .dark-mode h1 { color: #ffb3b3; }
-      .dark-mode h2 { color: #c7c6e5; }
-      .dark-mode .description, .dark-mode .note { color: #bbb; }
-      .dark-mode .text, .dark-mode dl.facts dd { color: #ddd; }
-      .dark-mode dl.facts dt { color: #c7c6e5; }
+      .dark-toggle { position: fixed; top: 20px; left: 30px; background: #111; color: #fff; border: none; box-shadow: 0 0 0 1px rgba(255,255,255,.45); padding: 8px 16px; border-radius: 30px; font: inherit; font-size: .9rem; cursor: pointer; z-index: 1001; }
+      .dark-mode .dark-toggle { background: #eee; color: #111; }
+
+      main { display: block; }
+      .band { position: relative; padding: calc(var(--cut) + 56px) 20px calc(var(--cut) + 72px); margin-top: calc(var(--cut) * -1); }
+      .band:first-child { margin-top: 0; padding-top: 130px; }
+      .band.last { padding-bottom: 96px; }
+      .wrap { max-width: 1100px; margin: 0 auto; }
+      .cut-down { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), 0 100%); }
+      .cut-up { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - var(--cut))); }
+      .on-navy { background: var(--navy); color: #fff; }
+      .on-lav { background: var(--lav); color: var(--navy); }
+      .on-neutral { background: var(--bg); color: var(--fg); transition: background .3s, color .3s; }
+      .on-deep { background: var(--deep); color: #fff; }
+      .eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 14px; }
+      .on-navy .eyebrow { color: var(--teal); }
+      .on-lav .eyebrow { color: #7a1b32; }
+      .on-neutral .eyebrow { color: #b8294a; }
+      .dark-mode .on-neutral .eyebrow { color: #ff8aa0; }
+      .on-deep .eyebrow { color: #c7f0f2; }
+      h1 { font-size: clamp(2.7rem, 8vw, 5.6rem); line-height: .98; font-weight: 800; letter-spacing: -.03em; }
+      h1 span { color: var(--coral); }
+      h2 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); line-height: 1.12; font-weight: 800; letter-spacing: -.02em; max-width: 22ch; }
+      .lead { font-size: 1.15rem; line-height: 1.55; max-width: 52ch; margin-top: 22px; opacity: .92; }
+      .copy { font-size: 1.02rem; line-height: 1.65; max-width: 56ch; margin-top: 18px; }
+
+      /* Hero */
+      .hero { display: grid; grid-template-columns: 1.25fr .75fr; gap: 40px; align-items: center; }
+      .mark { position: relative; width: min(100%, 340px); aspect-ratio: 530 / 730; justify-self: center; cursor: default; }
+      .mark i { position: absolute; inset: 0; background: url("lisbon-addictions-2027/logo.png") center / 100% 100% no-repeat; transition: transform .5s cubic-bezier(.2,.8,.2,1); animation: assemble .9s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--i) * 110ms + 150ms); }
+      .mark i:nth-child(1) { --x: -26px; --y: -26px; --i: 0; clip-path: polygon(7.9% 21.9%, 50% 4.1%, 50% 39.5%); }
+      .mark i:nth-child(2) { --x: 26px; --y: -26px; --i: 1; clip-path: polygon(50% 4.1%, 91.9% 21.9%, 50% 39.5%); }
+      .mark i:nth-child(3) { --x: 36px; --y: 0px; --i: 2; clip-path: polygon(91.9% 21.9%, 91.9% 56.8%, 50% 39.5%); }
+      .mark i:nth-child(4) { --x: 26px; --y: 26px; --i: 3; clip-path: polygon(91.9% 56.8%, 50% 74.4%, 50% 39.5%); }
+      .mark i:nth-child(5) { --x: -26px; --y: 26px; --i: 4; clip-path: polygon(50% 74.4%, 7.9% 56.8%, 50% 39.5%); }
+      .mark i:nth-child(6) { --x: -36px; --y: 0px; --i: 5; clip-path: polygon(7.9% 56.8%, 7.9% 21.9%, 50% 39.5%); }
+      .mark i:nth-child(7) { --x: 0px; --y: 16px; --i: 6; clip-path: polygon(0 76.5%, 100% 76.5%, 100% 100%, 0 100%); }
+      .mark:hover i { transform: translate(var(--x), var(--y)); }
+      @keyframes assemble { from { transform: translate(calc(var(--x) * 5), calc(var(--y) * 5)) scale(.7); opacity: 0; } to { transform: none; opacity: 1; } }
+
+      .follow-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+      .chip { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: .92rem; text-decoration: none; padding: 11px 18px; border-radius: 40px; border: 2px solid currentColor; transition: background .25s, color .25s, transform .25s; }
+      .chip svg { width: 20px; height: 20px; flex: none; }
+      .on-navy .chip:hover, .on-navy .chip:focus-visible { background: #fff; color: var(--navy); transform: translateY(-3px); }
+      .on-deep .chip:hover, .on-deep .chip:focus-visible { background: #fff; color: var(--deep); transform: translateY(-3px); }
+      .chip.main { background: var(--coral); border-color: var(--coral); color: #000; }
+      .on-navy .chip.main:hover, .on-deep .chip.main:hover, .on-navy .chip.main:focus-visible, .on-deep .chip.main:focus-visible { background: #fff; border-color: #fff; }
+      a:focus-visible, button:focus-visible, input:focus-visible + .ba-handle { outline: 3px solid #ffed00; outline-offset: 3px; }
+      .on-lav a:focus-visible, .on-lav button:focus-visible, .on-neutral a:focus-visible, .on-neutral button:focus-visible { outline-color: var(--navy); }
+      .dark-mode .on-neutral a:focus-visible, .dark-mode .on-neutral button:focus-visible { outline-color: #ffed00; }
+
+      dl.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px; margin-top: 64px; border-top: 1px solid rgba(255,255,255,.28); }
+      dl.facts div { padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,.28); }
+      dl.facts dt { font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--teal); margin-bottom: 4px; }
+      dl.facts dd { font-size: .98rem; line-height: 1.45; }
+      dl.facts a { text-underline-offset: 3px; }
+
+      /* Before / after */
+      .ba { position: relative; margin-top: 40px; border-radius: 18px; overflow: hidden; aspect-ratio: 2 / 1; background: #fff; box-shadow: 0 18px 40px rgba(35,36,79,.28); user-select: none; --p: 50%; }
+      .ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+      .ba .before { clip-path: inset(0 calc(100% - var(--p)) 0 0); }
+      .ba input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+      .ba-handle { position: absolute; top: 0; bottom: 0; left: var(--p); width: 4px; margin-left: -2px; background: var(--navy); pointer-events: none; }
+      .ba-handle::after { content: "\2194"; position: absolute; top: 50%; left: 50%; width: 46px; height: 46px; margin: -23px; border-radius: 50%; background: var(--coral); color: #000; display: grid; place-items: center; font-size: 1.3rem; font-weight: 700; box-shadow: 0 4px 14px rgba(0,0,0,.3); }
+      .ba:focus-within { outline: 3px solid var(--navy); outline-offset: 4px; }
+      .ba .tag { position: absolute; bottom: 14px; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; background: var(--navy); color: #fff; padding: 6px 12px; border-radius: 20px; pointer-events: none; }
+      .ba .t-before { left: 14px; } .ba .t-after { right: 14px; }
+      .hint { font-size: .85rem; margin-top: 12px; opacity: .85; }
+
+      /* The system */
+      .system { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px 56px; margin-top: 44px; counter-reset: n; }
+      .system li { counter-increment: n; position: relative; padding-top: 58px; }
+      .system li:nth-child(even) { margin-top: 36px; }
+      .system li::before { content: counter(n, decimal-leading-zero); position: absolute; top: 0; left: 0; font-size: 2.8rem; line-height: 1; font-weight: 800; color: var(--coral); }
+      .system strong { display: block; font-size: 1.15rem; margin-bottom: 8px; }
+      .system span { color: var(--muted); line-height: 1.6; font-size: .98rem; }
+      .palette { display: flex; gap: 8px; margin-top: 56px; height: 190px; }
+      .sw { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; text-align: left; font: inherit; font-size: .85rem; border: 0; border-radius: 14px; padding: 14px; cursor: pointer; transition: flex .45s cubic-bezier(.2,.8,.2,1); }
+      .sw strong { font-weight: 700; } .sw small { font-size: .78rem; opacity: .9; margin-top: 2px; }
+      .palette:hover .sw, .palette:focus-within .sw { flex: .7; }
+      .palette .sw:hover, .palette .sw:focus-visible { flex: 2.4; }
+      .note { color: var(--muted); font-size: .9rem; margin-top: 14px; max-width: 70ch; line-height: 1.55; }
+
+      /* Posts feed */
+      .big { font-size: clamp(1.5rem, 3.4vw, 2.4rem); font-weight: 800; line-height: 1.2; letter-spacing: -.015em; max-width: 26ch; }
+      .big em { font-style: normal; color: var(--coral); }
+      .feed { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 26px; margin-top: 52px; align-items: start; }
+      .feed-item { will-change: transform; }
+      .feed-item:nth-child(3n+2) { margin-top: 56px; }
+      .feed-item:nth-child(3n+3) { margin-top: 20px; }
+      .tile { display: block; width: 100%; padding: 0; border: 0; background: #1a1b3a; overflow: hidden; cursor: zoom-in; border-radius: 14px; box-shadow: 0 16px 36px rgba(0,0,0,.45); }
+      .feed-item:nth-child(odd) .tile { transform: rotate(-1.2deg); } .feed-item:nth-child(even) .tile { transform: rotate(1.2deg); }
+      .tile { transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+      .tile:hover, .tile:focus-visible { transform: rotate(0) scale(1.03) !important; }
+      .tile img { width: 100%; height: auto; display: block; }
+
+      footer { text-align: center; padding: 40px 20px 20px; font-size: .9rem; color: #666; font-weight: 500; user-select: none; }
       .dark-mode footer { color: #bbb; }
-      .dark-mode figure.fig img { border-color: #333; }
-      .dark-mode figure.fig figcaption { color: #bbb; }
-      .dark-mode .skills li { border-color: #444; color: #e6e6e6; }
-      .dark-mode .skills strong { color: #c7c6e5; }
-      .dark-mode .tile { background: #2a2a2a; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5); }
 
       /* Lightbox */
-      #lightbox {
-        position: fixed; inset: 0; z-index: 2000; display: none;
-        align-items: center; justify-content: center; flex-direction: column;
-        background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(6px);
-      }
+      #lightbox { position: fixed; inset: 0; z-index: 2000; display: none; align-items: center; justify-content: center; flex-direction: column; background: rgba(0,0,0,.9); backdrop-filter: blur(6px); }
       #lightbox.show { display: flex; }
       #lightbox figure { margin: 0; max-width: 94vw; max-height: 92vh; display: flex; flex-direction: column; align-items: center; }
-      #lightbox img {
-        max-width: 94vw; max-height: 82vh; object-fit: contain; border-radius: 8px;
-        box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
-      }
-      #lightbox figcaption { color: #eee; margin-top: 14px; font-size: 0.95rem; text-align: center; }
-      #lightbox button {
-        position: absolute; background: rgba(255, 255, 255, 0.12); color: #fff;
-        border: 0; width: 48px; height: 48px; border-radius: 50%;
-        font-size: 1.6rem; line-height: 1; cursor: pointer;
-        transition: background 0.2s;
-      }
-      #lightbox button:hover, #lightbox button:focus-visible { background: rgba(255, 255, 255, 0.3); outline: 2px solid #8fd3da; }
-      #lbClose { top: 18px; right: 22px; }
-      #lbPrev { left: 18px; top: 50%; transform: translateY(-50%); }
-      #lbNext { right: 18px; top: 50%; transform: translateY(-50%); }
+      #lightbox img { max-width: 94vw; max-height: 82vh; object-fit: contain; border-radius: 8px; box-shadow: 0 0 40px rgba(0,0,0,.6); }
+      #lightbox figcaption { color: #eee; margin-top: 14px; font-size: .95rem; text-align: center; }
+      #lightbox button { position: absolute; background: rgba(255,255,255,.12); color: #fff; border: 0; width: 48px; height: 48px; border-radius: 50%; font-size: 1.6rem; line-height: 1; cursor: pointer; transition: background .2s; }
+      #lightbox button:hover, #lightbox button:focus-visible { background: rgba(255,255,255,.3); outline: 2px solid #8fd3da; }
+      #lbClose { top: 18px; right: 22px; } #lbPrev { left: 18px; top: 50%; transform: translateY(-50%); } #lbNext { right: 18px; top: 50%; transform: translateY(-50%); }
 
       @media (max-width: 800px) {
-        .hero { grid-template-columns: 1fr; }
-        .logo-panel { max-width: 300px; }
-        .swatches { grid-template-columns: repeat(3, 1fr); }
-          .mosaic { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-        h1 { font-size: 2.2rem; }
-        .description { font-size: 1.05rem; }
-        #lbPrev, #lbNext { top: auto; bottom: 18px; transform: none; }
-        #lbPrev { left: 28%; }
-        #lbNext { right: 28%; }
+        :root { --cut: 40px; }
+        .hero { grid-template-columns: 1fr; gap: 28px; }
+        .mark { width: 200px; order: -1; justify-self: start; }
+        dl.facts { grid-template-columns: 1fr 1fr; }
+        .system { grid-template-columns: 1fr; gap: 28px; } .system li:nth-child(even) { margin-top: 0; }
+        .palette { height: auto; display: grid; grid-template-columns: repeat(2, 1fr); }
+        .sw { min-height: 96px; } .palette:hover .sw, .palette .sw:hover { flex: none; }
+        .feed { grid-template-columns: repeat(2, 1fr); gap: 22px 14px; }
+        .feed-item:nth-child(3n+2), .feed-item:nth-child(3n+3) { margin-top: 0; } .feed-item:nth-child(even) { margin-top: 36px; }
+        #lbPrev, #lbNext { top: auto; bottom: 18px; transform: none; } #lbPrev { left: 28%; } #lbNext { right: 28%; }
       }
       @media (max-width: 600px) {
-        .swatches { grid-template-columns: repeat(2, 1fr); }
+        .band { padding-left: 16px; padding-right: 16px; }
         nav { top: 10px; right: 10px; gap: 2px; padding: 4px 8px; }
-        nav a { font-size: 0.75rem; padding: 6px 8px; letter-spacing: 0.06em; }
-        .dark-toggle { top: 10px; left: 10px; font-size: 0.85rem; padding: 7px 13px; }
+        nav a { font-size: .75rem; padding: 6px 8px; letter-spacing: .06em; }
+        .dark-toggle { top: 10px; left: 10px; font-size: .85rem; padding: 7px 13px; }
+        dl.facts { grid-template-columns: 1fr; }
+        .chip { font-size: .85rem; padding: 10px 14px; }
       }
-      @media (prefers-reduced-motion: reduce) { .tile img { transition: none; } }
+      @media (prefers-reduced-motion: reduce) { .mark i, .sw, .tile, .chip { transition: none; animation: none; } .feed-item { will-change: auto; } }
     </style>
       <link rel="stylesheet" href="/assets/weather-tune.css" />
     <link rel="stylesheet" href="/assets/project-nav.css" />
@@ -154,65 +188,105 @@
     </nav>
 
     <main>
-      <h1>Lisbon Addictions 2027</h1>
-      <p class="description">Visual identity and communication system for the 6th European Conference on Addictive Behaviours and Dependencies, taking place in Lisbon in October 2027.</p>
+      <section class="band on-navy cut-down" style="z-index:5">
+        <div class="wrap">
+          <div class="hero">
+            <div>
+              <p class="eyebrow">Visual identity &middot; Magellan Circle</p>
+              <h1>Lisbon Addictions <span>2027</span></h1>
+              <p class="lead">Visual identity and communication for the 6th European Conference on Addictive Behaviours and Dependencies, in Lisbon, October 2027.</p>
+              <div class="follow-row">
+          <a class="chip main" href="https://www.instagram.com/lxaddictions/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"/></svg>Follow @lxaddictions</a>
+              </div>
+            </div>
+            <div class="mark" role="img" aria-label="Lisbon Addictions logo: a hexagon made of six triangular facets in lavender, teal, deep teal, blue, mint and coral, above the words Lisbon Addictions"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <dl class="facts">
+            <div><dt>Client</dt><dd>European Union Drugs Agency (EUDA), with ICAD, SSA and ISAJE</dd></div>
+            <div><dt>Company</dt><dd>Magellan Circle</dd></div>
+            <div><dt>My role</dt><dd>Visual identity design and its application; content creation for Instagram and the website</dd></div>
+            <div><dt>Deliverables</dt><dd>Logo, brand book, social media and web templates</dd></div>
+            <div><dt>Year</dt><dd>2026</dd></div>
+            <div><dt>Website</dt><dd><a href="https://2027.lisbonaddictions.eu/" target="_blank" rel="noopener">2027.lisbonaddictions.eu</a></dd></div>
+          </dl>
+        </div>
+      </section>
 
-      <div class="hero">
-        <div class="logo-panel"><img src="lisbon-addictions-2027/logo.png" width="530" height="730" alt="Lisbon Addictions logo: a hexagon made of six triangular facets in lavender, teal, deep teal, blue, mint and coral, above the words Lisbon Addictions" /></div>
-        <dl class="facts">
-          <dt>Client</dt><dd>European Union Drugs Agency (EUDA), with ICAD, SSA and ISAJE</dd>
-          <dt>Company</dt><dd>Magellan Circle</dd>
-          <dt>My role</dt><dd>Visual identity design and its application</dd>
-          <dt>Deliverables</dt><dd>Logo, brand book, social media and web templates</dd>
-          <dt>Year</dt><dd>2026</dd>
-          <dt>Website</dt><dd><a href="https://2027.lisbonaddictions.eu/" target="_blank" rel="noopener">2027.lisbonaddictions.eu</a></dd>
-        </dl>
-      </div>
+      <section class="band on-lav cut-up" style="z-index:4">
+        <div class="wrap">
+          <p class="eyebrow">The challenge</p>
+          <h2>One identity for four institutions and a sensitive subject.</h2>
+          <p class="copy">It had to feel credible, modern and human, avoid stigma, sit beside four partner logos and work from a phone screen to the main stage. The previous logo, a 3D polyhedron with heavy shading, was cluttered and hard to scale. I redrew it as six equal triangles.</p>
+          <div class="ba" id="ba">
+            <img class="after" src="lisbon-addictions-2027/after.jpg" width="1200" height="600" loading="lazy" alt="The new logo: a flat hexagon made of six coloured triangles above the words Lisbon Addictions" />
+            <img class="before" src="lisbon-addictions-2027/before.jpg" width="1200" height="600" loading="lazy" alt="The previous logo: a red and blue 3D polyhedron next to the words Lisbon Addictions in dark red" />
+            <span class="tag t-before">Before</span><span class="tag t-after">After</span>
+            <span class="ba-handle" aria-hidden="true"></span>
+            <input type="range" min="0" max="100" value="50" aria-label="Compare the previous and the new logo: move to reveal more of each" />
+          </div>
+          <p class="hint">Drag to compare the previous 3D polyhedron with the flat hexagon.</p>
+        </div>
+      </section>
 
-      <h2>The challenge</h2>
-      <p class="text">A scientific conference on a sensitive subject, organised by four institutions, needed one identity that feels credible, modern and human. It had to avoid stigma, sit comfortably beside four partner logos, and work from a phone screen to the main stage. The previous logo, a 3D polyhedron with heavy shading, was cluttered and hard to scale.</p>
+      <section class="band on-neutral cut-down" style="z-index:3">
+        <div class="wrap">
+          <p class="eyebrow">The system</p>
+          <h2>A system, not just a logo.</h2>
+          <ul class="system">
+            <li><strong>A mark that scales</strong><span>A flat hexagon of six equal triangles, recognisable from a favicon to a stage backdrop.</span></li>
+            <li><strong>A graphic language</strong><span>Logo versions, palette, typefaces and a triangle-based visual language, documented in a brand book any team can apply.</span></li>
+            <li><strong>Accessible by design</strong><span>Contrast and legibility rules aligned with WCAG 2.1 AA, and photography guidelines that avoid stigmatising imagery.</span></li>
+            <li><strong>Easy to use</strong><span>Social media and web templates, plus co-branding rules for working beside the partners&rsquo; logos.</span></li>
+          </ul>
+          <div class="palette" role="group" aria-label="Brand colour palette. Press a colour to copy its code.">
+            <button type="button" class="sw" style="background:#23244F;color:#fff" data-hex="#23244F"><strong>Navy</strong><small>#23244F</small></button>
+            <button type="button" class="sw" style="background:#3775BA;color:#fff" data-hex="#3775BA"><strong>Blue</strong><small>#3775BA</small></button>
+            <button type="button" class="sw" style="background:#046C86;color:#fff" data-hex="#046C86"><strong>Deep teal</strong><small>#046C86</small></button>
+            <button type="button" class="sw" style="background:#66ADB4;color:#111" data-hex="#66ADB4"><strong>Teal</strong><small>#66ADB4</small></button>
+            <button type="button" class="sw" style="background:#C7C6E5;color:#111" data-hex="#C7C6E5"><strong>Lavender</strong><small>#C7C6E5</small></button>
+            <button type="button" class="sw" style="background:#E44464;color:#000" data-hex="#E44464"><strong>Coral</strong><small>#E44464</small></button>
+          </div>
+          <p class="note" id="palette-note" role="status" aria-live="polite">Press a colour to copy its code. Montserrat for titles, Arial for body text. The coral comes from the first logo, so the new identity keeps a link to the old one.</p>
+        </div>
+      </section>
 
-      <h2>What I did</h2>
-      <ul class="skills">
-        <li><strong>Redesigned the symbol</strong>I redrew the 3D polyhedron as a flat hexagon of six equal triangles, a mark that stays recognisable from a favicon to a stage backdrop.</li>
-        <li><strong>Built a system, not just a logo</strong>Logo versions, palette, typefaces and a triangle-based graphic language, documented in a brand book so any team can apply them consistently.</li>
-        <li><strong>Designed for accessibility</strong>Contrast and legibility rules aligned with WCAG 2.1 AA, and photography guidelines that avoid stigmatising imagery.</li>
-        <li><strong>Made it easy to use</strong>Social media and web templates, plus co-branding rules for working alongside the partners&rsquo; logos.</li>
-      </ul>
-      <figure class="fig">
-        <img src="lisbon-addictions-2027/evolution.jpg" width="1500" height="363" loading="lazy" alt="Before and after: the previous red and blue 3D polyhedron logo on the left, an arrow, and the new flat hexagon logo with six coloured triangular facets on the right" />
-        <figcaption>From the previous 3D polyhedron to the flat hexagon.</figcaption>
-      </figure>
-
-      <h2>The palette</h2>
-      <ul class="swatches" aria-label="Brand colour palette">
-        <li style="background:#23244F;color:#fff"><strong>Navy</strong><span>#23244F</span></li>
-        <li style="background:#3775BA;color:#fff"><strong>Blue</strong><span>#3775BA</span></li>
-        <li style="background:#046C86;color:#fff"><strong>Deep teal</strong><span>#046C86</span></li>
-        <li style="background:#66ADB4;color:#111"><strong>Teal</strong><span>#66ADB4</span></li>
-        <li style="background:#C7C6E5;color:#111"><strong>Lavender</strong><span>#C7C6E5</span></li>
-        <li style="background:#E44464;color:#111"><strong>Coral</strong><span>#E44464</span></li>
-      </ul>
-      <p class="note">Montserrat for titles, Arial for body text. The coral is inherited from the first logo, so the new identity keeps a link to the old one.</p>
-
-      <h2>Outcome</h2>
-      <p class="text">The identity was formally approved by the European Union Drugs Agency on 21 August 2026 and is now used across the conference&rsquo;s social media communication, as shown below.</p>
-
-      <h2>The identity in use</h2>
-      <p class="text">Social media posts for the conference campaign. Tap a piece to enlarge it.</p>
-      <section class="mosaic" aria-label="Lisbon Addictions 2027 communication pieces">
-        <button type="button" class="tile" data-index="0" aria-label="Enlarge: Theme: Addictions in times of disruption">
+      <section class="band on-navy cut-up" style="z-index:2">
+        <div class="wrap">
+          <p class="eyebrow">The identity in use</p>
+          <p class="big">Formally approved by the European Union Drugs Agency on <em>21 August 2026</em> and now in use across the conference&rsquo;s social media. Tap a post to enlarge it.</p>
+          <div class="feed" aria-label="Lisbon Addictions 2027 communication pieces">
+        <div class="feed-item" data-speed="-0.05"><button type="button" class="tile" data-index="0" aria-label="Enlarge: Theme: Addictions in times of disruption">
           <img src="lisbon-addictions-2027/02-thumb.jpg" width="576" height="720" loading="lazy" alt="Blue and purple post with the silhouette of a researcher at a microscope and the headline Addictions in times of disruption" />
-        </button>
-        <button type="button" class="tile" data-index="1" aria-label="Enlarge: Research or implementation?">
+        </button></div>
+        <div class="feed-item" data-speed="0.05"><button type="button" class="tile" data-index="1" aria-label="Enlarge: Research or implementation?">
           <img src="lisbon-addictions-2027/03-thumb.jpg" width="576" height="720" loading="lazy" alt="Coral pink post explaining the difference between research and implementation submissions, with a triangular photo of a seminar audience" />
-        </button>
-        <button type="button" class="tile" data-index="2" aria-label="Enlarge: Indicate your preferred format">
+        </button></div>
+        <div class="feed-item" data-speed="-0.05"><button type="button" class="tile" data-index="2" aria-label="Enlarge: Indicate your preferred format">
           <img src="lisbon-addictions-2027/04-thumb.jpg" width="576" height="720" loading="lazy" alt="Blurred conference photo under a navy overlay listing the formats: oral presentation, rapid communication, e-poster and e-short communication" />
-        </button>
-        <button type="button" class="tile" data-index="3" aria-label="Enlarge: Call for abstracts">
+        </button></div>
+        <div class="feed-item" data-speed="0.05"><button type="button" class="tile" data-index="3" aria-label="Enlarge: Call for abstracts">
           <img src="lisbon-addictions-2027/10-thumb.jpg" width="576" height="720" loading="lazy" alt="White post with the logo announcing the call for abstracts for Track 2, Neuroscience of addiction: from mechanisms to recovery, by the International Society of Addiction Medicine" />
-        </button>
+        </button></div>
+        <div class="feed-item" data-speed="-0.05"><button type="button" class="tile" data-index="4" aria-label="Enlarge: Submission FAQ">
+          <img src="lisbon-addictions-2027/05-thumb.jpg" width="576" height="720" loading="lazy" alt="Submission FAQ post: two smiling colleagues reviewing a document, with the Lisbon Addictions logo and the text Answers to common questions before you submit your abstract for Lisbon Addictions 2027" />
+        </button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band on-deep last" style="z-index:1">
+        <div class="wrap">
+          <p class="eyebrow">Follow the campaign</p>
+          <h2>Find Lisbon Addictions online.</h2>
+          <p class="copy">I take part in creating the content for the conference&rsquo;s Instagram and website. Follow the campaign and the call for abstracts on the official channels:</p>
+          <div class="follow-row">
+          <a class="chip main" href="https://www.instagram.com/lxaddictions/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"/></svg>Instagram @lxaddictions</a>
+          <a class="chip" href="https://www.facebook.com/LxAddictions/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8h2.7l.5-3.2h-3.2V7.8c0-.9.4-1.7 1.8-1.7h1.5V3.3S15.1 3 13.9 3C11.3 3 9.7 4.6 9.7 7.4v2.4H7V13h2.7v8z"/></svg>Facebook</a>
+          <a class="chip" href="https://x.com/LxAddictions" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5l15 15M19.5 4.5l-15 15"/></svg>X @LxAddictions</a>
+          <a class="chip" href="https://www.linkedin.com/company/lisbon-addictions/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h3.4v11H4zM5.7 3.5a2 2 0 110 4 2 2 0 010-4zM9.8 9h3.2v1.5c.5-.9 1.7-1.8 3.4-1.8 3.4 0 4 2.2 4 5.100V20h-3.400v-5.300c0-1.300 0-2.900-1.800-2.900s-2 1.400-2 2.800V20H9.800z"/></svg>LinkedIn</a>
+          <a class="chip" href="https://2027.lisbonaddictions.eu/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Conference website</a>
+          </div>
+        </div>
       </section>
     </main>
 
@@ -275,6 +349,11 @@
     "src": "lisbon-addictions-2027/10.jpg",
     "alt": "White post with the logo announcing the call for abstracts for Track 2, Neuroscience of addiction: from mechanisms to recovery, by the International Society of Addiction Medicine",
     "title": "Call for abstracts"
+  },
+  {
+    "src": "lisbon-addictions-2027/05.jpg",
+    "alt": "Submission FAQ post: two smiling colleagues reviewing a document, with the Lisbon Addictions logo and the text Answers to common questions before you submit your abstract for Lisbon Addictions 2027",
+    "title": "Submission FAQ"
   }
 ];
         var tiles = [].slice.call(document.querySelectorAll(".tile"));
@@ -358,5 +437,39 @@
     </script>
       <script src="/assets/weather-tune.js" defer></script>
   <script src="/assets/fun.js" defer></script>
+    <script>
+      /* Before/after slider, palette copy, posts parallax */
+      (function () {
+        var ba = document.getElementById("ba");
+        if (ba) {
+          var r = ba.querySelector("input");
+          var set = function () { ba.style.setProperty("--p", r.value + "%"); };
+          r.addEventListener("input", set); set();
+        }
+        var note = document.getElementById("palette-note"), base = note ? note.textContent : "";
+        document.querySelectorAll(".sw").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var hex = b.getAttribute("data-hex");
+            var done = function () { note.textContent = hex + " copied."; setTimeout(function () { note.textContent = base; }, 2200); };
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(hex).then(done, function () { note.textContent = hex; });
+            else note.textContent = hex;
+          });
+        });
+        if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var items = [].slice.call(document.querySelectorAll(".feed-item")), tick = false;
+        function move() {
+          var mid = window.innerHeight / 2;
+          items.forEach(function (el) {
+            var rc = el.getBoundingClientRect();
+            if (rc.bottom < -200 || rc.top > window.innerHeight + 200) return;
+            var d = (rc.top + rc.height / 2 - mid) * parseFloat(el.getAttribute("data-speed"));
+            el.style.transform = "translateY(" + d.toFixed(1) + "px)";
+          });
+          tick = false;
+        }
+        window.addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(move); } }, { passive: true });
+        move();
+      })();
+    </script>
 </body>
 </html>
