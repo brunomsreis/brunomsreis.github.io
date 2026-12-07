@@ -87,20 +87,28 @@
         line-height: 1.5;
         transition: color 0.3s;
       }
+      /* Pieces stacked edge to edge so they read as one continuous page */
       .gallery {
         display: flex;
         flex-direction: column;
-        gap: 30px;
+        gap: 0;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      }
+      .gallery video,
+      .gallery video.anim {
+        border-radius: 0;
+        box-shadow: none;
+        display: block;
+        width: 100%;
+        height: auto;
       }
       .gallery img {
+        display: block;
         width: 100%;
-        border-radius: 14px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
         transition: transform 0.4s ease;
         cursor: pointer;
-      }
-      .gallery img:hover {
-        transform: scale(1.04);
       }
       footer {
         text-align: center;
