@@ -9,8 +9,8 @@
  *                Empty = the "Book a call" buttons stay hidden.
  */
 window.SITE = {
-  web3formsKey: "",
-  bookingUrl: ""
+  web3formsKey: "abb03fe2-873b-4c2c-9545-8146a8426a9e",
+  bookingUrl: "https://cal.com/bruno-reis-axxevz"
 };
 
 /* Reveal every [data-book] link once a booking page is configured. */
