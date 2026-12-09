@@ -196,7 +196,37 @@
         padding: 7px 13px;
       }
     }
-  </style>
+  
+  /* Redesign */
+  main { max-width: none; margin: 0; padding: 0 0 60px; }
+  .mg-head { background: #151515; color: #fff; padding: 130px 20px 90px; position: relative; overflow: hidden; }
+  .mg-head::before { content: ""; position: absolute; right: -60px; top: 90px; width: 360px; height: 360px; border-radius: 50%; background: conic-gradient(from 0deg, #ffed00 0 25%, transparent 0 50%, #ffed00 0 75%, transparent 0); opacity: .95; animation: mg-spin 24s linear infinite; }
+  @keyframes mg-spin { to { transform: rotate(360deg); } }
+  .mg-wrap { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+  .mg-eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #ffed00; margin-bottom: 14px; }
+  .mg-head h1, .dark-mode .mg-head h1 { color: #fff; font-size: clamp(2.5rem, 7vw, 5rem); line-height: 1; font-weight: 800; letter-spacing: -.03em; max-width: 11ch; margin: 0; }
+  .mg-lead { font-size: 1.15rem; line-height: 1.55; max-width: 52ch; margin-top: 22px; color: #e6e6e6; }
+  .mg-count { margin-top: 28px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .85rem; }
+  .mg-count b { font-size: 3rem; color: #ffed00; letter-spacing: 0; margin-right: 8px; vertical-align: -6px; }
+  .mg-grid { max-width: 1000px; margin: -30px auto 0; padding: 0 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; position: relative; z-index: 2; }
+  .mg { margin: 0; background: #151515; border-radius: 14px; overflow: hidden; box-shadow: 0 16px 36px rgba(0,0,0,.3); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+  .mg.feature, .mg:last-child { grid-column: 1 / -1; }
+  .mg:hover { transform: translateY(-4px); }
+  .mg-frame { aspect-ratio: 16 / 9; background: #000; }
+  .mg-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .mg figcaption { color: #fff; font-weight: 700; font-size: .95rem; padding: 12px 16px 14px; }
+  .mg figcaption b { display: inline-block; background: #ffed00; color: #111; font-size: .75rem; border-radius: 20px; padding: 3px 9px; margin-right: 8px; }
+  .mg figcaption span { opacity: .7; font-weight: 500; margin-left: 6px; }
+  .mg-note { max-width: 1000px; margin: 28px auto 0; padding: 0 20px; font-size: .9rem; line-height: 1.55; color: #555; }
+  .dark-mode .mg-note { color: #bbb; }
+  .mg-more { max-width: 1000px; margin: 36px auto 0; padding: 0 20px; }
+  .mg-btn { display: inline-block; background: #ffed00; color: #111; font-weight: 700; padding: 14px 26px; border-radius: 40px; border: 2px solid #111; transition: transform .25s, box-shadow .25s; }
+  .mg-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,.25); }
+  .mg-btn:focus-visible { outline: 3px solid #111; outline-offset: 3px; }
+  .dark-mode .mg-btn:focus-visible { outline-color: #ffed00; }
+  @media (max-width: 700px) { .mg-wrap { padding: 0 4px; } .mg-head { padding: 110px 16px 80px; } .mg-head::before { width: 220px; height: 220px; right: -70px; top: 70px; } .mg-grid { grid-template-columns: 1fr; padding: 0 12px; } .mg-note, .mg-more { padding: 0 16px; } }
+  @media (prefers-reduced-motion: reduce) { .mg-head::before { animation: none; } .mg, .mg-btn { transition: none; } }
+</style>
     <link rel="stylesheet" href="/assets/weather-tune.css" />
   </head>
 <body>
@@ -220,130 +250,56 @@
 
 
 <main>
-  <h1>Motion Graphics @ ebankIT</h1>
-  <p class="description">
-    Dynamic animations and graphic storytelling for brand promotion on social media and website. This project includes a series of visually compelling motion graphics designed to elevate brand messaging and engage audiences effectively.
-  </p>
+      <header class="mg-head">
+        <div class="mg-wrap">
+          <p class="mg-eyebrow">ebankIT &middot; Motion graphics</p>
+          <h1>Motion Graphics @ ebankIT</h1>
+          <p class="mg-lead">Dynamic animations and graphic storytelling for brand promotion on social media and the website: motion graphics designed to elevate the brand&rsquo;s message and engage audiences.</p>
+          <p class="mg-count" aria-hidden="true"><b>8</b> animations</p>
+        </div>
+      </header>
 
-<div class="video-alert">
-  <strong>Note:</strong> Archive.org videos do not replay automatically. When a video ends, <b>click inside the video area</b> to watch it again.<br>
-  <strong>Audio:</strong> These videos cannot be muted automatically. Please <b>mute the video manually</b> if you do not want sound.
-</div>
+      <section class="mg-grid" aria-label="Motion graphics gallery">
+        <figure class="mg feature">
+          <div class="mg-frame"><iframe loading="lazy" src="https://archive.org/embed/academia_202506" class="archive-iframe" title="Motion graphics: Academy" frameborder="0" allow="autoplay" allowfullscreen></iframe></div>
+          <figcaption><b>01</b> Academy <span>2025</span></figcaption>
+        </figure>
+        <figure class="mg">
+          <div class="mg-frame"><iframe loading="lazy" src="https://archive.org/embed/animLogo" class="archive-iframe" title="Motion graphics: Animated logo" frameborder="0" allow="autoplay" allowfullscreen></iframe></div>
+          <figcaption><b>02</b> Animated logo </figcaption>
+        </figure>
+        <figure class="mg">
+          <div class="mg-frame"><iframe loading="lazy" src="https://archive.org/embed/diadamae" class="archive-iframe" title="Motion graphics: Mother's Day" frameborder="0" allow="autoplay" allowfullscreen></iframe></div>
+          <figcaption><b>03</b> Mother's Day </figcaption>
+        </figure>
+        <figure class="mg">
+          <div class="mg-frame"><iframe loading="lazy" src="https://archive.org/embed/canada_202506" class="archive-iframe" title="Motion graphics: Canada" frameborder="0" allow="autoplay" allowfullscreen></iframe></div>
+          <figcaption><b>04</b> Canada <span>2025</span></figcaption>
+        </figure>
+        <figure class="mg">
+          <div class="mg-frame"><iframe loading="lazy" src="https://archive.org/embed/happy-easter-2022" class="archive-iframe" title="Motion graphics: Happy Easter" frameborder="0" allow="autoplay" allowfullscreen></iframe></div>
+          <figcaption><b>05</b> Happy Easter <span>2022</span></figcaption>
+        </figure>
+        <figure class="mg">
+          <div class="mg-frame"><iframe loading="lazy" src="https://archive.org/embed/halloweenvd" class="archive-iframe" title="Motion graphics: Halloween" frameborder="0" allow="autoplay" allowfullscreen></iframe></div>
+          <figcaption><b>06</b> Halloween </figcaption>
+        </figure>
+        <figure class="mg">
+          <div class="mg-frame"><iframe loading="lazy" src="https://archive.org/embed/passagemdeano" class="archive-iframe" title="Motion graphics: New Year's Eve" frameborder="0" allow="autoplay" allowfullscreen></iframe></div>
+          <figcaption><b>07</b> New Year's Eve </figcaption>
+        </figure>
+        <figure class="mg">
+          <div class="mg-frame"><iframe loading="lazy" src="https://archive.org/embed/hb_20250625" class="archive-iframe" title="Motion graphics: Animation" frameborder="0" allow="autoplay" allowfullscreen></iframe></div>
+          <figcaption><b>08</b> Animation <span>June 2025</span></figcaption>
+        </figure>
+      </section>
 
-  <section class="gallery" aria-label="Motion Graphics Gallery">
-  <!-- Archive.org embed, autoplay e loop -->
-  <div class="video-wrapper">
-    <iframe loading="lazy"
-      src="https://archive.org/embed/academia_202506"
-  class="archive-iframe"
-  title="Archive.org video player"
-  frameborder="0"
-  allow="autoplay"
-  allowfullscreen>
-    </iframe>
-  </div>
+      <p class="mg-note">The videos are hosted on Archive.org. They do not replay by themselves: click inside the video to watch it again. They also cannot be muted automatically, so mute them manually if you prefer.</p>
 
-  <div class="video-wrapper">
-    <iframe loading="lazy"
-      src="https://archive.org/embed/animLogo"
-      class="archive-iframe"
-      title="Archive.org video player"
-      frameborder="0"
-      allow="autoplay"
-      allowfullscreen>
-    </iframe>
-  </div>
-
-   <div class="video-wrapper">
-    <iframe loading="lazy"
-      src="https://archive.org/embed/diadamae"
-      class="archive-iframe"
-      title="Archive.org video player"
-      frameborder="0"
-      allow="autoplay"
-      allowfullscreen>
-    </iframe>
-  </div>
-
-   <div class="video-wrapper">
-    <iframe loading="lazy"
-      src="https://archive.org/embed/canada_202506"
-      class="archive-iframe"
-      title="Archive.org video player"
-      frameborder="0"
-      allow="autoplay"
-      allowfullscreen>
-    </iframe>
-  </div>
-
-   <div class="video-wrapper">
-    <iframe loading="lazy"
-      src="https://archive.org/embed/happy-easter-2022"
-      class="archive-iframe"
-      title="Archive.org video player"
-      frameborder="0"
-      allow="autoplay"
-      allowfullscreen>
-    </iframe>
-  </div>
-
-  <!-- <div class="video-wrapper">
-    <iframe loading="lazy"
-      src="https://archive.org/embed/diadascriancas"
-      class="archive-iframe"
-      title="Archive.org video player"
-      frameborder="0"
-      allow="autoplay"
-      allowfullscreen>
-    </iframe>
-  </div> -->
-
-
- <div class="video-wrapper">
-    <iframe loading="lazy"
-      src="https://archive.org/embed/halloweenvd"
-      class="archive-iframe"
-      title="Archive.org video player"
-      frameborder="0"
-      allow="autoplay"
-      allowfullscreen>
-    </iframe>
-  </div>
-
-  <div class="video-wrapper">
-    <iframe loading="lazy"
-      src="https://archive.org/embed/passagemdeano"
-      class="archive-iframe"
-      title="Archive.org video player"
-      frameborder="0"
-      allow="autoplay"
-      allowfullscreen>
-    </iframe>
-  </div>
-
-  <div class="video-wrapper">
-    <iframe loading="lazy"
-      src="https://archive.org/embed/hb_20250625"
-      class="archive-iframe"
-      title="Archive.org video player"
-      frameborder="0"
-      allow="autoplay"
-      allowfullscreen>
-    </iframe>
-  </div>
-
- <!-- <div class="video-wrapper">
-    <iframe loading="lazy"
-      src="https://archive.org/embed/natal3d"
-      class="archive-iframe"
-      title="Archive.org video player"
-      frameborder="0"
-      allow="autoplay"
-      allowfullscreen>
-    </iframe>
-  </div>
-</section>
-</main> -->
+      <div class="mg-more">
+        <a class="mg-btn" href="work-ebankit.html">&larr; See the multimedia design from ebankIT</a>
+      </div>
+    </main>
 
 <footer>
     © 2026 Bruno Reis | brunomiguelsantosreis@gmail.com
