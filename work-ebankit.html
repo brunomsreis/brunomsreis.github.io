@@ -212,6 +212,32 @@
           padding: 7px 13px;
         }
       }
+    
+      /* Redesign: one continuous page made of the pieces, stacked edge to edge */
+      main { max-width: none; margin: 0; padding: 0 0 60px; }
+      .eb-head { background: #151515; color: #fff; padding: 130px 20px 120px; position: relative; overflow: hidden; }
+      .eb-head::before { content: ""; position: absolute; width: 520px; height: 520px; right: -140px; top: -180px; background: #ffed00; border-radius: 50%; opacity: .95; }
+      .eb-head::after { content: ""; position: absolute; width: 260px; height: 260px; right: 6%; bottom: -150px; border: 34px solid #ffed00; border-radius: 50%; opacity: .9; }
+      .eb-wrap { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; }
+      .eb-eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #ffed00; margin-bottom: 14px; }
+      .eb-head h1, .dark-mode .eb-head h1 { color: #fff; font-size: clamp(2.5rem, 7vw, 5rem); line-height: 1; font-weight: 800; letter-spacing: -.03em; max-width: 13ch; margin: 0; }
+      .eb-lead { font-size: 1.15rem; line-height: 1.55; max-width: 54ch; margin-top: 22px; color: #e6e6e6; }
+      .eb-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
+      .eb-chips li { border: 2px solid #fff; color: #fff; border-radius: 30px; padding: 7px 16px; font-weight: 700; font-size: .85rem; }
+      .stack { position: relative; z-index: 2; max-width: 1000px; margin: -56px auto 0; padding: 0; display: block; border-radius: 16px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.35); background: #000; }
+      .piece { position: relative; margin: 0; line-height: 0; }
+      .piece video, .piece video.anim { display: block; width: 100%; height: auto; border-radius: 0; box-shadow: none; }
+      .piece figcaption { position: absolute; left: 14px; bottom: 14px; line-height: 1; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; background: #ffed00; color: #111; padding: 6px 11px; border-radius: 20px; opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; pointer-events: none; }
+      .piece:hover figcaption { opacity: 1; transform: none; }
+      @media (hover: none) { .piece figcaption { opacity: .95; transform: none; } }
+      .eb-more { max-width: 1000px; margin: 56px auto 0; padding: 0 20px; text-align: left; }
+      .eb-more p { font-size: 1.3rem; font-weight: 800; margin-bottom: 16px; color: inherit; }
+      .eb-btn { display: inline-block; background: #ffed00; color: #111; font-weight: 700; padding: 14px 26px; border-radius: 40px; border: 2px solid #111; transition: transform .25s, box-shadow .25s; }
+      .eb-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,.25); }
+      .eb-btn:focus-visible { outline: 3px solid #111; outline-offset: 3px; }
+      .dark-mode .eb-btn:focus-visible { outline-color: #ffed00; }
+      @media (max-width: 700px) { .eb-head { padding: 110px 16px 96px; } .eb-head::before { width: 340px; height: 340px; right: -120px; top: -140px; } .stack { margin: -40px 12px 0; } .eb-more { padding: 0 16px; } }
+      @media (prefers-reduced-motion: reduce) { .piece figcaption, .eb-btn { transition: none; } }
     </style>
       <link rel="stylesheet" href="/assets/anim.css" />
       <link rel="stylesheet" href="/assets/weather-tune.css" />
@@ -235,27 +261,33 @@
     </nav>
 
     <main>
-      <h1>Multimedia Design @ ebankIT</h1>
-      <p class="description">
-        Multimedia design developed while working at ebankIT: motion graphics, animated menus, social media content, storyboards, presentations and e-learning design.
-      </p>
+      <header class="eb-head">
+        <div class="eb-wrap">
+          <p class="eb-eyebrow">ebankIT &middot; Multimedia design</p>
+          <h1>Multimedia Design @ ebankIT</h1>
+          <p class="eb-lead">Multimedia design developed while working at ebankIT: motion graphics, animated menus, social media content, storyboards, presentations and e-learning design.</p>
+          <ul class="eb-chips" aria-label="Disciplines">
+            <li>Motion graphics</li><li>Animated menus</li><li>Social media</li><li>Storyboards</li><li>Presentations</li><li>E-learning</li>
+          </ul>
+        </div>
+      </header>
 
-      <section class="gallery" aria-label="ebankit Design Previews">
-        <!-- Example of animated GIF previews -->
-        <video class="anim" data-src="project36/Comp-2_2.mp4" poster="project36/Comp-2_2.jpg" width="1400" height="350" muted loop playsinline preload="none" role="img" aria-label="ebankIT multimedia design, animation 1"></video>
-        <video class="anim" data-src="project36/ebankit_new1.mp4" poster="project36/ebankit_new1.jpg" width="1400" height="400" muted loop playsinline preload="none" role="img" aria-label="motion graphics"></video>
-        <video class="anim" data-src="project36/Comp-1_3.mp4" poster="project36/Comp-1_3.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="presentation with videos"></video>
-        <video class="anim" data-src="project36/ebankit2.mp4" poster="project36/ebankit2.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="graphic design"></video>
-        <video class="anim" data-src="project36/ebankit3.mp4" poster="project36/ebankit3.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="social media"></video>
-        <video class="anim" data-src="project36/ebankit3_2.mp4" poster="project36/ebankit3_2.jpg" width="1400" height="400" muted loop playsinline preload="none" role="img" aria-label="social media"></video>
-        <video class="anim" data-src="project36/ebankit4.mp4" poster="project36/ebankit4.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="story boards"></video>
-        <video class="anim" data-src="project36/ebankit5_2.mp4" poster="project36/ebankit5_2.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="motion design"></video>
-
-        <video class="anim" data-src="project36/ebankit6.mp4" poster="project36/ebankit6.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="e-learning design"></video>
+      <section class="stack" aria-label="ebankIT design previews. The pieces are shown one after the other, as designed.">
+        <figure class="piece"><video class="anim" data-src="project36/Comp-2_2.mp4" poster="project36/Comp-2_2.jpg" width="1400" height="350" muted loop playsinline preload="none" role="img" aria-label="ebankIT multimedia design, animation 1"></video><figcaption>Multimedia design</figcaption></figure>
+        <figure class="piece"><video class="anim" data-src="project36/ebankit_new1.mp4" poster="project36/ebankit_new1.jpg" width="1400" height="400" muted loop playsinline preload="none" role="img" aria-label="motion graphics"></video><figcaption>Motion graphics</figcaption></figure>
+        <figure class="piece"><video class="anim" data-src="project36/Comp-1_3.mp4" poster="project36/Comp-1_3.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="presentation with videos"></video><figcaption>Presentation with videos</figcaption></figure>
+        <figure class="piece"><video class="anim" data-src="project36/ebankit2.mp4" poster="project36/ebankit2.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="graphic design"></video><figcaption>Graphic design</figcaption></figure>
+        <figure class="piece"><video class="anim" data-src="project36/ebankit3.mp4" poster="project36/ebankit3.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="social media"></video><figcaption>Social media</figcaption></figure>
+        <figure class="piece"><video class="anim" data-src="project36/ebankit3_2.mp4" poster="project36/ebankit3_2.jpg" width="1400" height="400" muted loop playsinline preload="none" role="img" aria-label="social media"></video><figcaption>Social media</figcaption></figure>
+        <figure class="piece"><video class="anim" data-src="project36/ebankit4.mp4" poster="project36/ebankit4.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="story boards"></video><figcaption>Storyboards</figcaption></figure>
+        <figure class="piece"><video class="anim" data-src="project36/ebankit5_2.mp4" poster="project36/ebankit5_2.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="motion design"></video><figcaption>Motion design</figcaption></figure>
+        <figure class="piece"><video class="anim" data-src="project36/ebankit6.mp4" poster="project36/ebankit6.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="e-learning design"></video><figcaption>E-learning design</figcaption></figure>
       </section>
-      <p class="description">
-        More from ebankIT: <a href="motion-graphics-ebankit.html">animated videos and motion graphics</a>.
-      </p>
+
+      <div class="eb-more">
+        <p>There is more from ebankIT in motion.</p>
+        <a class="eb-btn" href="motion-graphics-ebankit.html">See the animated videos and motion graphics &rarr;</a>
+      </div>
     </main>
 
     <!-- Lightbox HTML -->
