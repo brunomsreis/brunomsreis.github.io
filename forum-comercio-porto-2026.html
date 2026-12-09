@@ -74,7 +74,7 @@
       .pi dd, .pi span { font-size: 1rem; line-height: 1.45; font-weight: 600; }
       .pi a { text-underline-offset: 3px; }
       .facts-list { grid-template-columns: repeat(3, 1fr); margin: 0; }
-      .what { grid-template-columns: repeat(4, 1fr); margin-top: 48px; }
+      .what { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-top: 48px; }
       .what .pi { padding-top: 32px; min-height: 230px; }
       .what strong { font-size: 1.05rem; letter-spacing: 0; text-transform: none; color: #111; margin-bottom: 10px; }
       .what span { font-weight: 500; font-size: .95rem; }
@@ -139,9 +139,13 @@
         .facts-list, .what { grid-template-columns: 1fr; }
       }
       @media (prefers-reduced-motion: reduce) { .photo-hero img { animation: none; } .pi, .tile { transition: none; } }
+          .bk-copy { margin: 18px 0 44px; }
+      .on-navy h2 { max-width: 28ch; }
+      @media (max-width: 700px) { #book .wrap { padding: 0 14px; } }
     </style>
       <link rel="stylesheet" href="/assets/weather-tune.css" />
     <link rel="stylesheet" href="/assets/project-nav.css" />
+      <link rel="stylesheet" href="/assets/flipbook.css" />
   </head>
   <body>
     <script>try{if(localStorage.getItem('theme')!=='light')document.body.classList.add('dark-mode')}catch(e){}</script>
@@ -185,7 +189,7 @@
             <div class="pi"><dt>Event</dt><dd>Fórum Comércio do Porto, 3rd edition</dd></div>
             <div class="pi"><dt>Company</dt><dd>Magellan Circle</dd></div>
             <div class="pi"><dt>My role</dt><dd>Event photography, video and communication design</dd></div>
-            <div class="pi"><dt>Deliverables</dt><dd>Event photography, videos shown on MUPIs, social media posts and website banners</dd></div>
+            <div class="pi"><dt>Deliverables</dt><dd>Event photography, videos shown on MUPIs, social media posts, website banners and a small book</dd></div>
             <div class="pi"><dt>Year</dt><dd>2026</dd></div>
             <div class="pi"><dt>Website</dt><dd><a href="https://retailforum.porto.pt/3a-edicao/" target="_blank" rel="noopener">retailforum.porto.pt</a></dd></div>
           </dl>
@@ -194,6 +198,7 @@
             <li class="pi"><strong>Photographed the event</strong><span>I covered the day: the installations, the ideas written by the participants and the atmosphere of the venue.</span></li>
             <li class="pi"><strong>Made videos</strong><span>Videos of the event, shown on the MUPIs around the city and published on YouTube.</span></li>
             <li class="pi"><strong>Designed for social media</strong><span>Posts to announce and report on the forum, in the event&rsquo;s blue and yellow identity.</span></li>
+            <li class="pi"><strong>Created a small book</strong><span>&ldquo;Mapa do Futuro do Comércio do Porto&rdquo;, a booklet that gathers the ideas and learnings of the forum.</span></li>
             <li class="pi"><strong>Designed for the web</strong><span>Banners for the event website, adapted to each format.</span></li>
           </ul>
         </div>
@@ -226,6 +231,16 @@
         </div>
       </section>
 
+
+      <section class="band on-navy" id="book">
+        <div class="wrap">
+          <p class="eyebrow">The booklet</p>
+          <h2>Mapa do Futuro do Comércio do Porto</h2>
+          <p class="copy bk-copy">A small book I created for the 3rd edition: <em>Da rua ao &lt;algoritmo&gt;</em>. It gathers what was heard and learned at the forum, from the post-its on the wall to the debates and workshops, with the live sketching by Joel Faria recorded on 19 and 20 May 2026. It is written in Portuguese.</p>
+          <div class="flipbook" data-src="forum-comercio-porto-2026/book/%n.jpg" data-count="36" data-alt="book-alts" data-label="Mapa do Futuro do Comércio do Porto, booklet"></div>
+          <script type="application/json" id="book-alts">["Front cover: Mapa do Futuro do Comércio do Porto, 3.ª edição, Da rua ao <algoritmo>, Linhas de…", "Divisão Municipal da Atividade Comercial Câmara Municipal do Porto Rua de Antero de Quental, 367…", "Mapa do Futuro do Comércio do Porto", "", "Índice O que é o Mapa do Futuro 7 do Comércio do Porto? 11 O que ouvimos 16 O que aprendemos…", "", "O comércio de proximidade vai muito além de um setor económico; é o próprio termómetro da vida de…", "Mapa do Futuro do Comércio do Porto", "9", "", "O que Ouvimos Se as paredes da cidade falassem, ouvir-se-iam as conversas registadas na 3ª edição…", "Destas mensagens destacam-se três grandes ideias A Ameaça da Descaracterização O \"Sotaque\" Vende…", "Como imagina o comércio do futuro? O que Ouvimos 13 Enquanto a dinâmica da cabine telefónica…", "Como imagina o comércio do futuro? O que dizem os Post-its sobre Como imagina o comércio do futuro?…", "As 5 Mensagens-chave do Público e dos Participantes Da análise de todos os contributos e post-its…", "As Grandes Ideias Que Cruzaram os Dois Dias de Debate O comércio de proximidade do Porto faz-se da…", "Conversa de Abertura “Quando a Cidade Faz Parte do Negócio” 17 CENTROS VIVOS As ruas comerciais são…", "Painel #1: “Ferramentas Digitais, IA e Comércio do Futuro” GANHAR TEMPO A IA serve para automatizar…", "Painel #2: Comércio em Rede: do caso de Bilbau à cooperação local 19 O que Aprendemos O papel da…", "Comércio com Futuro: Visão da Academia O RISCO DA INAÇÃO O comércio de proximidade não corre o…", "Laboratórios do Futuro: tecnologia como aliado 21 de assistentes digitais capazes de responder de…", "A Nova Dimensão do Comércio de Proximidade Tal como referido, os estabelecimentos comerciais fazem…", "A IA no dia a dia do comércio de proximidade: 23 1 2 3 4 5 7 6 tratar a IA como um novo colega,…", "", "Mapa do Futuro do Comércio do Porto 25 A atividade “Mapa do Futuro do Comércio do Porto” marcou o…", "Mapa do Futuro do Comércio do Porto", "27 Os Eixos do Futuro Eixo 1: Ligações Digitais – Simples e Úteis O Que Já Existe: O Que Falta…", "Mapa do Futuro do Comércio do Porto", "29 Os Eixos do Futuro Eixo 2: Identidade – Proteger a Alma do Porto O Que Já Existe: O Que Falta…", "Mapa do Futuro do Comércio do Porto", "31 Os Eixos do Futuro Eixo 3: Cooperação – A Força do Trabalho em Rede O Que Já Existe: O Que Falta…", "Mapa do Futuro do Comércio do Porto", "33 Os Eixos do Futuro Eixo 4: Fidelização – O Segredo Para Fazer o Cliente O Que Já Existe: O Que…", "NOTAS Mapa do Futuro do Comércio do Porto", "35", "Back cover with the Porto logo"]</script>
+        </div>
+      </section>
       <section class="band on-blue">
         <div class="wrap">
           <p class="eyebrow">The event on video</p>
@@ -421,7 +436,8 @@
       });
     </script>
       <script src="/assets/weather-tune.js" defer></script>
-  <script src="/assets/fun.js" defer></script>
+  <script src="/assets/flipbook.js" defer></script>
+    <script src="/assets/fun.js" defer></script>
     <script>
       /* Post-its stick on as they scroll into view */
       (function () {
