@@ -220,6 +220,26 @@
           padding: 7px 13px;
         }
       }
+    
+      /* Redesign, consistent with the other project pages */
+      :root { --bg: #fff; --fg: #111; } body.dark-mode { --bg: #121212; --fg: #f0f0f0; }
+      main { max-width: none; margin: 0; padding: 0 0 70px; }
+      .wm-wrap { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+      .wm-head { background: #212123; color: #ece8df; padding: 140px 0 120px; position: relative; overflow: hidden; }
+      .wm-route { display: block; margin-top: 36px; width: min(560px, 100%); height: auto; opacity: .9; overflow: visible; }
+      .wm-route path { stroke-dashoffset: 0; animation: wm-draw 2.2s ease-out both; }
+      @keyframes wm-draw { from { stroke-dasharray: 0 1; } to { stroke-dasharray: 0.018 0.022; } }
+      .wm-eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #a9bfa3; margin-bottom: 14px; }
+      .wm-head h1, .dark-mode .wm-head h1 { color: #ece8df; font-size: clamp(3.2rem, 10vw, 7.5rem); line-height: .95; font-weight: 800; letter-spacing: -.04em; margin: 0; }
+      .wm-lead { font-size: 1.2rem; line-height: 1.55; max-width: 44ch; margin-top: 24px; }
+      .gallery.stackw { position: relative; z-index: 2; max-width: 1000px; margin: -60px auto 0; }
+      .wm-about { padding: 84px 0 10px; color: var(--fg); }
+      .wm-about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: start; }
+      .wm-quote { font-size: clamp(1.5rem, 3.2vw, 2.4rem); line-height: 1.2; font-weight: 800; letter-spacing: -.02em; border-left: 6px solid #a9bfa3; padding-left: 22px; }
+      .wm-text { font-size: 1.05rem; line-height: 1.75; }
+      .wm-text em { font-style: italic; }
+      @media (max-width: 800px) { .wm-head { padding: 120px 0 100px; } .wm-about-grid { grid-template-columns: 1fr; gap: 28px; } .gallery.stackw { margin: -48px 12px 0; } }
+      @media (prefers-reduced-motion: reduce) { .wm-route path { animation: none; } }
     </style>
       <link rel="stylesheet" href="/assets/anim.css" />
       <link rel="stylesheet" href="/assets/weather-tune.css" />
@@ -243,20 +263,22 @@
     </nav>
 
     <main>
-      <h1><span aria-hidden="true">🎨</span> WAIT Magazine — Editorial & Photography</h1>
-      <p class="description">
-        <em>WAIT</em> is an independent photography magazine created from scratch,
-        blending travel, storytelling, and visual culture. Each issue is
-        dedicated to a journey — from the Camino de Santiago to the landscapes
-        of Sardinia — and explores the intersections between people, places, and
-        memory. This collection showcases editorial spreads, triptychs,
-        interviews, and collaborative features, with a focus on photography as
-        both documentation and creative expression. Designed as both print and
-        digital, <em>WAIT</em> is a space where images breathe, stories unfold, and
-        journeys continue beyond the page.
-      </p>
+      <header class="wm-head">
+        
+        <div class="wm-wrap">
+          <p class="wm-eyebrow">Editorial design &amp; photography</p>
+          <h1>WAIT Magazine</h1>
+          <p class="wm-lead"><em>WAIT</em> is an independent photography magazine created from scratch, blending travel, storytelling and visual culture.</p>
+          <svg class="wm-route" viewBox="0 0 600 300" aria-hidden="true" focusable="false">
+          <path id="wm-path" d="M40 250 C 140 230, 160 90, 270 120 S 430 230, 540 60" fill="none" stroke="#ece8df" stroke-width="3" stroke-dasharray="0.018 0.022" stroke-linecap="round" pathLength="1"/>
+          <circle cx="40" cy="250" r="9" fill="#a9bfa3"/><circle cx="540" cy="60" r="9" fill="#a9bfa3"/>
+          <text x="40" y="282" fill="#ece8df" font-size="15" font-weight="700" letter-spacing="2">CAMINO DE SANTIAGO</text>
+          <text x="470" y="40" fill="#ece8df" font-size="15" font-weight="700" letter-spacing="2">SARDINIA</text>
+        </svg>
+        </div>
+      </header>
 
-      <section class="gallery" aria-label="WAIT Magazine Previews">
+      <section class="gallery stackw" aria-label="WAIT Magazine Previews">
         <!-- Example of animated GIF previews -->
         <video class="anim" data-src="project35/logo_revista_2.mp4" poster="project35/logo_revista_2.jpg" width="1400" height="350" muted loop playsinline preload="none" role="img" aria-label="Wait Magazine editorial design, animation 1"></video>
         <video class="anim" data-src="project35/behance2_1.mp4" poster="project35/behance2_1.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="Wait Magazine editorial design, animation 2"></video>
@@ -269,6 +291,13 @@
         <video class="anim" data-src="project35/behance8.mp4" poster="project35/behance8.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="Wait Magazine editorial design, animation 8"></video>
         <video class="anim" data-src="project35/behance9.mp4" poster="project35/behance9.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="Wait Magazine editorial design, animation 9"></video>
         <video class="anim" data-src="project35/behance10_1.mp4" poster="project35/behance10_1.jpg" width="1400" height="350" muted loop playsinline preload="none" role="img" aria-label="Wait Magazine editorial design, animation 10"></video>
+      </section>
+
+      <section class="wm-about">
+        <div class="wm-wrap wm-about-grid">
+          <p class="wm-quote">Each issue is dedicated to a journey, from the Camino de Santiago to the landscapes of Sardinia.</p>
+          <p class="wm-text">The magazine explores the intersections between people, places and memory. This collection showcases editorial spreads, triptychs, interviews and collaborative features, with a focus on photography as both documentation and creative expression. Designed as both print and digital, <em>WAIT</em> is a space where images breathe, stories unfold, and journeys continue beyond the page.</p>
+        </div>
       </section>
     </main>
 
