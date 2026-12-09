@@ -226,6 +226,17 @@
   .dark-mode .mg-btn:focus-visible { outline-color: #ffed00; }
   @media (max-width: 700px) { .mg-wrap { padding: 0 4px; } .mg-head { padding: 110px 16px 80px; } .mg-head::before { width: 220px; height: 220px; right: -70px; top: 70px; } .mg-grid { grid-template-columns: 1fr; padding: 0 12px; } .mg-note, .mg-more { padding: 0 16px; } }
   @media (prefers-reduced-motion: reduce) { .mg-head::before { animation: none; } .mg, .mg-btn { transition: none; } }
+
+      /* Shared switcher between the two ebankIT pages */
+      .eb-tabs { display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 5px; border: 2px solid #fff; border-radius: 40px; margin: 0 0 26px; }
+      .eb-tabs a { color: #fff; font-weight: 700; font-size: .85rem; letter-spacing: .04em; padding: 9px 18px; border-radius: 30px; transition: background .25s, color .25s; }
+      .eb-tabs a b { color: #ffed00; margin-right: 6px; }
+      .eb-tabs a:hover { background: rgba(255,255,255,.18); }
+      .eb-tabs a[aria-current="page"] { background: #ffed00; color: #111; }
+      .eb-tabs a[aria-current="page"] b { color: #111; }
+      .eb-tabs a:focus-visible { outline: 3px solid #ffed00; outline-offset: 3px; }
+      .eb-tabs a[aria-current="page"]:focus-visible { outline-color: #fff; }
+      @media (prefers-reduced-motion: reduce) { .eb-tabs a { transition: none; } }
 </style>
     <link rel="stylesheet" href="/assets/weather-tune.css" />
   </head>
@@ -252,7 +263,11 @@
 <main>
       <header class="mg-head">
         <div class="mg-wrap">
-          <p class="mg-eyebrow">ebankIT &middot; Motion graphics</p>
+          <div class="eb-tabs" role="navigation" aria-label="ebankIT work: two parts">
+            <a href="work-ebankit.html"><b>01</b>Multimedia design</a>
+            <a href="motion-graphics-ebankit.html" aria-current="page"><b>02</b>Motion graphics</a>
+          </div>
+          <p class="mg-eyebrow">ebankIT &middot; Part 2 of 2</p>
           <h1>Motion Graphics @ ebankIT</h1>
           <p class="mg-lead">Dynamic animations and graphic storytelling for brand promotion on social media and the website: motion graphics designed to elevate the brand&rsquo;s message and engage audiences.</p>
           <p class="mg-count" aria-hidden="true"><b>8</b> animations</p>
@@ -297,7 +312,7 @@
       <p class="mg-note">The videos are hosted on Archive.org. They do not replay by themselves: click inside the video to watch it again. They also cannot be muted automatically, so mute them manually if you prefer.</p>
 
       <div class="mg-more">
-        <a class="mg-btn" href="work-ebankit.html">&larr; See the multimedia design from ebankIT</a>
+        <a class="mg-btn" href="work-ebankit.html">&larr; Back to part 1: the multimedia design</a>
       </div>
     </main>
 

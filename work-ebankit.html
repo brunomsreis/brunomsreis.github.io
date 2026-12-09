@@ -238,6 +238,17 @@
       .dark-mode .eb-btn:focus-visible { outline-color: #ffed00; }
       @media (max-width: 700px) { .eb-head { padding: 110px 16px 96px; } .eb-head::before { width: 340px; height: 340px; right: -120px; top: -140px; } .stack { margin: -40px 12px 0; } .eb-more { padding: 0 16px; } }
       @media (prefers-reduced-motion: reduce) { .piece figcaption, .eb-btn { transition: none; } }
+    
+      /* Shared switcher between the two ebankIT pages */
+      .eb-tabs { display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 5px; border: 2px solid #fff; border-radius: 40px; margin: 0 0 26px; }
+      .eb-tabs a { color: #fff; font-weight: 700; font-size: .85rem; letter-spacing: .04em; padding: 9px 18px; border-radius: 30px; transition: background .25s, color .25s; }
+      .eb-tabs a b { color: #ffed00; margin-right: 6px; }
+      .eb-tabs a:hover { background: rgba(255,255,255,.18); }
+      .eb-tabs a[aria-current="page"] { background: #ffed00; color: #111; }
+      .eb-tabs a[aria-current="page"] b { color: #111; }
+      .eb-tabs a:focus-visible { outline: 3px solid #ffed00; outline-offset: 3px; }
+      .eb-tabs a[aria-current="page"]:focus-visible { outline-color: #fff; }
+      @media (prefers-reduced-motion: reduce) { .eb-tabs a { transition: none; } }
     </style>
       <link rel="stylesheet" href="/assets/anim.css" />
       <link rel="stylesheet" href="/assets/weather-tune.css" />
@@ -263,7 +274,11 @@
     <main>
       <header class="eb-head">
         <div class="eb-wrap">
-          <p class="eb-eyebrow">ebankIT &middot; Multimedia design</p>
+          <div class="eb-tabs" role="navigation" aria-label="ebankIT work: two parts">
+            <a href="work-ebankit.html" aria-current="page"><b>01</b>Multimedia design</a>
+            <a href="motion-graphics-ebankit.html"><b>02</b>Motion graphics</a>
+          </div>
+          <p class="eb-eyebrow">ebankIT &middot; Part 1 of 2</p>
           <h1>Multimedia Design @ ebankIT</h1>
           <p class="eb-lead">Multimedia design developed while working at ebankIT: motion graphics, animated menus, social media content, storyboards, presentations and e-learning design.</p>
           <ul class="eb-chips" aria-label="Disciplines">
@@ -285,8 +300,8 @@
       </section>
 
       <div class="eb-more">
-        <p>There is more from ebankIT in motion.</p>
-        <a class="eb-btn" href="motion-graphics-ebankit.html">See the animated videos and motion graphics &rarr;</a>
+        <p>Part 2 of 2: the same work, in motion.</p>
+        <a class="eb-btn" href="motion-graphics-ebankit.html">Continue to the motion graphics &rarr;</a>
       </div>
     </main>
 
