@@ -212,6 +212,73 @@
           padding: 7px 13px;
         }
       }
+    
+      /* Redesign */
+      main { max-width: none; margin: 0; padding: 0 0 60px; }
+      .ch-wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+      .ch-head { background: #005373; color: #fff; padding: 130px 0 90px; position: relative; overflow: hidden; }
+      .ch-head::before { content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%; background: #c74755; right: -80px; top: 60px; }
+      .ch-head::after { content: ""; position: absolute; width: 230px; height: 230px; border-radius: 50%; background: #90e0c0; right: 190px; top: 330px; mix-blend-mode: normal; opacity: .95; }
+      .ch-head .ch-wrap { position: relative; z-index: 1; }
+      .ch-eyebrow, .ch-tag { font-size: .8rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+      .ch-eyebrow { color: #90e0c0; margin-bottom: 14px; }
+      .ch-head h1, .dark-mode .ch-head h1 { color: #fff; font-size: clamp(3.4rem, 11vw, 8rem); line-height: .95; font-weight: 800; letter-spacing: -.04em; margin: 0; }
+      .ch-lead { font-size: 1.2rem; line-height: 1.55; max-width: 46ch; margin-top: 22px; }
+      .ch-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin-top: 52px; max-width: 620px; border-top: 1px solid rgba(255,255,255,.4); }
+      .ch-facts div { padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.4); }
+      .ch-facts dt { font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #90e0c0; margin-bottom: 4px; }
+      .ch-facts dd { font-size: .95rem; line-height: 1.4; }
+
+      .ch-split { display: grid; grid-template-columns: 1fr 1fr; }
+      .ch-card { padding: 72px 40px 80px; }
+      .ch-card.prob { background: #c74755; color: #000; }
+      .ch-card.sol { background: #90e0c0; color: #0a2a22; }
+      .ch-card .ch-tag { margin-bottom: 18px; }
+      .ch-big { font-size: clamp(1.05rem, 1.7vw, 1.3rem); line-height: 1.6; font-weight: 600; max-width: 38ch; }
+
+      .ch-band { background: var(--bg-soft, #f2f4f7); color: #111; padding: 84px 0; }
+      .dark-mode .ch-band { background: #1b1d22; color: #f0f0f0; }
+      .ch-tag.dark { color: #005373; margin-bottom: 14px; } .dark-mode .ch-tag.dark { color: #90e0c0; }
+      .ch-band h2 { font-size: clamp(1.7rem, 4vw, 2.8rem); line-height: 1.1; font-weight: 800; letter-spacing: -.02em; max-width: 20ch; }
+      .ch-process { list-style: none; display: flex; gap: 6px; margin-top: 44px; counter-reset: ph; }
+      .ch-process li { counter-increment: ph; position: relative; min-width: 0; background: #005373; color: #fff; border-radius: 12px; padding: 54px 14px 16px; display: flex; flex-direction: column; justify-content: flex-end; min-height: 140px; }
+      .ch-process li:nth-child(even) { background: #c74755; color: #000; }
+      .ch-process li:nth-child(4) { background: #005373; color: #fff; }
+      .ch-process li::before { content: counter(ph, decimal-leading-zero); position: absolute; top: 14px; left: 14px; font-weight: 800; font-size: 1.4rem; }
+      .ch-process span { font-weight: 800; font-size: .95rem; overflow-wrap: anywhere; } .ch-process b { font-weight: 500; font-size: .8rem; }
+
+      .ch-how { padding: 84px 0; background: var(--bg); color: var(--fg); transition: background .3s, color .3s; }
+      .ch-how-grid { display: grid; grid-template-columns: 1.4fr .8fr; gap: 56px; align-items: center; }
+      .ch-text { font-size: 1.05rem; line-height: 1.7; margin-top: 14px; max-width: 56ch; }
+      .ch-score { aspect-ratio: 1; border-radius: 50%; background: #90e0c0; color: #0a2a22; display: grid; place-content: center; text-align: center; box-shadow: 0 0 0 14px rgba(144,224,192,.3), 0 0 0 30px rgba(144,224,192,.15); width: min(100%, 280px); justify-self: center; }
+      .ch-score b { font-size: 4rem; line-height: 1; font-weight: 800; letter-spacing: -.03em; } .ch-score span { font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; }
+
+      .ch-id-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+      .ch-id-card { background: #fff; color: #111; border-radius: 16px; padding: 24px; box-shadow: 0 10px 26px rgba(0,0,0,.1); }
+      .dark-mode .ch-id-card { background: #26282e; color: #f0f0f0; }
+      .ch-id-card strong { display: block; font-size: 1.05rem; margin: 12px 0 8px; }
+      .ch-id-card p { font-size: .92rem; line-height: 1.6; }
+      .ch-id-card .aa { display: block; font-size: 3.6rem; line-height: 1; font-weight: 800; color: #005373; } .dark-mode .ch-id-card .aa { color: #90e0c0; }
+      .dots { display: flex; gap: 8px; height: 58px; align-items: center; } .dots i { width: 46px; height: 46px; border-radius: 50%; display: block; }
+      .dots i.sq { border-radius: 14px; background: #005373; } .dots i.rd { background: #c74755; border-radius: 50% 50% 50% 8px; }
+
+      .stacklabel { max-width: 1000px; margin: 56px auto 18px; padding: 0 20px; color: #005373; } .dark-mode .stacklabel { color: #90e0c0; }
+      .stacklabel small { font-weight: 500; letter-spacing: .04em; text-transform: none; font-size: .85rem; opacity: .85; }
+      /* The panels were designed as one long page: stack them with no gaps */
+      .gallery { max-width: 990px; margin: 0 auto; display: block; border-radius: 16px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.3); line-height: 0; }
+      .gallery img, .gallery video, .gallery video.anim { display: block; width: 100%; height: auto; border-radius: 0; box-shadow: none; transition: none; }
+      .gallery img:hover { transform: none; }
+      a:focus-visible, button:focus-visible { outline: 3px solid #ffed00; outline-offset: 3px; }
+
+      @media (max-width: 800px) {
+        .ch-head { padding: 110px 0 80px; } .ch-head::before { width: 260px; height: 260px; right: -90px; top: 40px; } .ch-head::after { width: 140px; height: 140px; right: 20px; top: 250px; }
+        .ch-split { grid-template-columns: 1fr; } .ch-card { padding: 56px 20px 60px; }
+        .ch-how-grid { grid-template-columns: 1fr; gap: 40px; } .ch-id-grid { grid-template-columns: 1fr; }
+        .ch-facts { grid-template-columns: 1fr; }
+        .ch-process { flex-wrap: wrap; } .ch-process li { flex: 1 1 40% !important; min-height: 110px; }
+        .gallery { margin: 0 12px; border-radius: 12px; }
+      }
+          :root { --bg: #fff; --fg: #111; } body.dark-mode { --bg: #121212; --fg: #f0f0f0; }
     </style>
       <link rel="stylesheet" href="/assets/case-study.css" />
       <link rel="stylesheet" href="/assets/anim.css" />
@@ -236,60 +303,81 @@
     </nav>
 
     <main>
-      <h1><span aria-hidden="true">📱</span> coHabit App — UX/UI Design</h1>
-      <p class="description">
-        coHabit is a roommate-finding and home-sharing app that focuses on compatibility, trust, and community — helping you feel at home from the very first match.
-      </p>
+      <header class="ch-head">
+        <div class="ch-wrap">
+          <p class="ch-eyebrow">UX/UI design &middot; Mobile app concept</p>
+          <h1>coHabit</h1>
+          <p class="ch-lead">A roommate-finding and home-sharing app that focuses on compatibility, trust and community, helping you feel at home from the very first match.</p>
+          <dl class="ch-facts">
+            <div><dt>Type</dt><dd>Mobile app concept (UX/UI and branding)</dd></div>
+            <div><dt>Scope</dt><dd>User research, problem definition, branding, wireframes and UI design</dd></div>
+            <div><dt>Timeline</dt><dd>9 weeks, in 5 phases</dd></div>
+            <div><dt>Focus</dt><dd>Emotion-driven, accessible interfaces</dd></div>
+          </dl>
+        </div>
+      </header>
 
-      <section class="case-study">
-        <dl class="facts">
-          <div><dt>Type</dt><dd>Mobile app concept (UX/UI and branding)</dd></div>
-          <div><dt>Scope</dt><dd>User research, problem definition, branding, wireframes and UI design</dd></div>
-          <div><dt>Timeline</dt><dd>9 weeks, in 5 phases</dd></div>
-          <div><dt>Focus</dt><dd>Emotion-driven, accessible interfaces</dd></div>
-        </dl>
-        <h2>The problem</h2>
-        <p>Finding a compatible flatmate is often stressful and unreliable. Existing platforms focus mainly on price and location and ignore the human side of co-living: personality, habits and lifestyle. The result is mismatched expectations and uncomfortable living situations.</p>
-        <h2>The solution</h2>
-        <p>coHabit helps people find flatmates who truly fit their lifestyle. It matches users on shared values, routines and preferences, not just on rent or location, and combines smart matching and verified profiles with a warm visual design to turn the flatmate search into a more comfortable, human-centred journey.</p>
-        <h2>Process</h2>
-        <ol>
-          <li><strong>Research</strong> (1 week)</li>
-          <li><strong>Sketch</strong> (2 weeks)</li>
-          <li><strong>Wireframe</strong> (1 week)</li>
-          <li><strong>UX/UI design</strong> (4 weeks)</li>
-          <li><strong>Close study</strong> (1 week)</li>
-        </ol>
-        <h2>How it works</h2>
-        <p>People log in or sign up and choose a role, depending on whether they are offering a room or looking for one, and fill in a profile. Those offering a room create a listing, browse matches and chat; those searching browse listings and get matched. Both paths end the same way: a match, a conversation and the confirmation of a flatmate.</p>
-        <p>Profiles show a compatibility score (for example 93%), and the app includes filters, with price range among them, and a map view of available rooms.</p>
-        <h2>Visual identity</h2>
-        <ul>
-          <li><strong>Typography:</strong> Nunito Sans for headlines, buttons and key navigation labels, chosen for its rounded terminals that give a friendly, trustworthy and modern look, paired with Lato for descriptions and body text, which is legible and neutral yet warm.</li>
-          <li><strong>Colour and layout:</strong> deep blue, coral and mint accents on dark interface screens, built on a 4-column grid with 16 px side margins.</li>
-          <li><strong>Brand applications:</strong> logo, app icon and an outdoor poster (“New city? New people?”).</li>
-        </ul>
+      <section class="ch-split">
+        <article class="ch-card prob"><p class="ch-tag">The problem</p><p class="ch-big">Finding a compatible flatmate is often stressful and unreliable. Existing platforms focus mainly on price and location and ignore the human side of co-living: personality, habits and lifestyle. The result is mismatched expectations and uncomfortable living situations.</p></article>
+        <article class="ch-card sol"><p class="ch-tag">The solution</p><p class="ch-big">coHabit helps people find flatmates who truly fit their lifestyle. It matches users on shared values, routines and preferences, not just on rent or location, and combines smart matching and verified profiles with a warm visual design to turn the flatmate search into a more comfortable, human-centred journey.</p></article>
       </section>
 
+      <section class="ch-band">
+        <div class="ch-wrap">
+          <p class="ch-tag dark">Process</p>
+          <h2>Nine weeks, five phases.</h2>
+          <ol class="ch-process" aria-label="Process phases and their length in weeks">
+            <li style="flex:1"><span>Research</span><b>1 week</b></li>
+            <li style="flex:2"><span>Sketch</span><b>2 weeks</b></li>
+            <li style="flex:1"><span>Wireframe</span><b>1 week</b></li>
+            <li style="flex:4"><span>UX/UI design</span><b>4 weeks</b></li>
+            <li style="flex:1"><span>Close study</span><b>1 week</b></li>
+          </ol>
+        </div>
+      </section>
 
+      <section class="ch-how">
+        <div class="ch-wrap ch-how-grid">
+          <div>
+            <p class="ch-tag dark">How it works</p>
+            <p class="ch-text">People log in or sign up and choose a role, depending on whether they are offering a room or looking for one, and fill in a profile. Those offering a room create a listing, browse matches and chat; those searching browse listings and get matched. Both paths end the same way: a match, a conversation and the confirmation of a flatmate.</p>
+            <p class="ch-text">Profiles show a compatibility score (for example 93%), and the app includes filters, with price range among them, and a map view of available rooms.</p>
+          </div>
+          <div class="ch-score" role="img" aria-label="A compatibility score of 93 percent"><b>93%</b><span>compatible</span></div>
+        </div>
+      </section>
+
+      <section class="ch-band ch-id">
+        <div class="ch-wrap">
+          <p class="ch-tag dark">Visual identity</p>
+          <h2>Friendly, trustworthy, modern.</h2>
+          <div class="ch-id-grid">
+            <div class="ch-id-card"><span class="aa" aria-hidden="true">Aa</span><strong>Typography</strong><p>Nunito Sans for headlines, buttons and key navigation labels, chosen for its rounded terminals that give a friendly, trustworthy and modern look, paired with Lato for descriptions and body text, which is legible and neutral yet warm.</p></div>
+            <div class="ch-id-card"><span class="dots" aria-hidden="true"><i style="background:#005373"></i><i style="background:#c74755"></i><i style="background:#90e0c0"></i></span><strong>Colour and layout</strong><p>Deep blue, coral and mint accents on dark interface screens, built on a 4-column grid with 16 px side margins.</p></div>
+            <div class="ch-id-card"><span class="dots" aria-hidden="true"><i class="sq"></i><i class="rd"></i></span><strong>Brand applications</strong><p>Logo, app icon and an outdoor poster (&ldquo;New city? New people?&rdquo;).</p></div>
+          </div>
+        </div>
+      </section>
+
+      <p class="ch-tag stacklabel">The full case study<br><small>Tap a panel to enlarge it.</small></p>
       <section class="gallery" aria-label="coHabit app case study panels">
-        <img src="project39\1.png" alt="coHabit introduction: a roommate and home-sharing app design to connect people looking for flatmates" />
-        <img src="project39\2.png" alt="coHabit case study, panel 2 of 17" />
-        <img src="project39\3.png" alt="coHabit case study, panel 3 of 17" />
-        <img src="project39\4.png" alt="coHabit case study, panel 4 of 17" />
-        <img src="project39\5.png" alt="coHabit case study, panel 5 of 17" />
-        <img src="project39\6.png" alt="coHabit case study, panel 6 of 17" />
-        <img src="project39\7.png" alt="coHabit case study, panel 7 of 17" />
-        <img src="project39\8.png" alt="coHabit on a phone showing room details, and two flatmates smiling at a tablet" />
-        <img src="project39\9.png" alt="coHabit case study, panel 9 of 17" />
-        <img src="project39\10.png" alt="coHabit case study, panel 10 of 17" />
-        <img src="project39\11.png" alt="coHabit case study, panel 11 of 17" />
-        <img src="project39\12.png" alt="coHabit case study, panel 12 of 17" />
-        <img src="project39\13.png" alt="coHabit case study, panel 13 of 17" />
-        <img src="project39\14.png" alt="coHabit case study, panel 14 of 17" />
-        <img src="project39\15.png" alt="coHabit case study, panel 15 of 17" />
+        <img src="project39/1.png" alt="coHabit introduction: a roommate and home-sharing app design to connect people looking for flatmates" />
+        <img src="project39/2.png" alt="coHabit case study, panel 2 of 17" />
+        <img src="project39/3.png" alt="coHabit case study, panel 3 of 17" />
+        <img src="project39/4.png" alt="coHabit case study, panel 4 of 17" />
+        <img src="project39/5.png" alt="coHabit case study, panel 5 of 17" />
+        <img src="project39/6.png" alt="coHabit case study, panel 6 of 17" />
+        <img src="project39/7.png" alt="coHabit case study, panel 7 of 17" />
+        <img src="project39/8.png" alt="coHabit on a phone showing room details, and two flatmates smiling at a tablet" />
+        <img src="project39/9.png" alt="coHabit case study, panel 9 of 17" />
+        <img src="project39/10.png" alt="coHabit case study, panel 10 of 17" />
+        <img src="project39/11.png" alt="coHabit case study, panel 11 of 17" />
+        <img src="project39/12.png" alt="coHabit case study, panel 12 of 17" />
+        <img src="project39/13.png" alt="coHabit case study, panel 13 of 17" />
+        <img src="project39/14.png" alt="coHabit case study, panel 14 of 17" />
+        <img src="project39/15.png" alt="coHabit case study, panel 15 of 17" />
         <video class="anim" data-src="project39/16.mp4" poster="project39/16.jpg" width="990" height="840" muted loop playsinline preload="none" role="img" aria-label="coHabit case study, panel 16 of 17"></video>
-        <img src="project39\17.png" alt="coHabit case study, panel 17 of 17" />
+        <img src="project39/17.png" alt="coHabit case study, panel 17 of 17" />
       </section>
     </main>
 
