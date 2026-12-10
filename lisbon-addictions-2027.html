@@ -84,6 +84,10 @@
       .chip.main { background: var(--coral); border-color: var(--coral); color: #000; }
       .on-navy .chip.main:hover, .on-deep .chip.main:hover, .on-navy .chip.main:focus-visible, .on-deep .chip.main:focus-visible { background: #fff; border-color: #fff; }
       a:focus-visible, button:focus-visible, input:focus-visible + .ba-handle { outline: 3px solid #ffed00; outline-offset: 3px; }
+      .bk-copy { max-width: 62ch; line-height: 1.6; margin-top: 18px; }
+      .book-wrap { margin-top: 38px; }
+      .on-lav .fb-stage:focus-visible { outline-color: var(--navy); }
+      .on-lav .fb-controls button:focus-visible { outline-color: var(--navy); }
       .on-lav a:focus-visible, .on-lav button:focus-visible, .on-neutral a:focus-visible, .on-neutral button:focus-visible { outline-color: var(--navy); }
       .dark-mode .on-neutral a:focus-visible, .dark-mode .on-neutral button:focus-visible { outline-color: #ffed00; }
 
@@ -169,6 +173,7 @@
     </style>
       <link rel="stylesheet" href="/assets/weather-tune.css" />
     <link rel="stylesheet" href="/assets/project-nav.css" />
+    <link rel="stylesheet" href="/assets/flipbook.css" />
   </head>
   <body>
     <script>try{if(localStorage.getItem('theme')!=='light')document.body.classList.add('dark-mode')}catch(e){}</script>
@@ -205,7 +210,7 @@
             <div><dt>Client</dt><dd>European Union Drugs Agency (EUDA), with ICAD, SSA and ISAJE</dd></div>
             <div><dt>Company</dt><dd>Magellan Circle</dd></div>
             <div><dt>My role</dt><dd>Visual identity design and its application; content creation for Instagram and the website</dd></div>
-            <div><dt>Deliverables</dt><dd>Logo, brand book, social media and web templates</dd></div>
+            <div><dt>Deliverables</dt><dd>Logo, 33-page brand book, social media and web templates</dd></div>
             <div><dt>Year</dt><dd>2026</dd></div>
             <div><dt>Website</dt><dd><a href="https://2027.lisbonaddictions.eu/" target="_blank" rel="noopener">2027.lisbonaddictions.eu</a></dd></div>
           </dl>
@@ -274,7 +279,18 @@
         </div>
       </section>
 
-      <section class="band on-deep last" style="z-index:1">
+      <section class="band on-lav cut-down" id="book" style="z-index:1">
+        <div class="wrap">
+          <p class="eyebrow">The brand book</p>
+          <h2>Visual Identity Manual</h2>
+          <p class="bk-copy">The 33-page manual I helped design so that organisers, partners and vendors apply the identity the same way. Turn the pages to read it. It is written in English.</p>
+          <div class="book-wrap">
+            <div class="flipbook" data-mode="single" data-ratio="1.7778" data-w="1400" data-h="788" data-lang="en" data-src="lisbon-addictions-2027/book/%n.jpg" data-count="33" data-alt="book-alts" data-label="Lisbon Addictions 2027 brand book"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band on-deep last" style="z-index:0">
         <div class="wrap">
           <p class="eyebrow">Follow the campaign</p>
           <h2>Find Lisbon Addictions online.</h2>
@@ -289,6 +305,7 @@
         </div>
       </section>
     </main>
+    <script type="application/json" id="book-alts">["Cover of the Lisbon Addictions 2027 brand book: the hexagonal symbol in coral, teal and blue over the words Lisbon Addictions.", "Contents page.", "Introduction and strategic concept: scope and purpose, and the approval and contractual selection record.", "Co-branding alignment with the European Union Drugs Agency, ICAD, the journal Addiction and the other co-organisers.", "Section divider: Logo.", "Anatomy of the symbol and its visual evolution, from the original polyhedron to the new geometric hexagon.", "Logo variations and lock-ups: the full vertical logo.", "Logo versions: isolated symbol, vertical and horizontal lock-ups in full colour.", "Negative and positive versions of the logo on black and white backgrounds.", "Logo lock-ups on dark backgrounds: vertical and horizontal, with and without subtitle.", "Safety zones: the clear space around the logo, measured in triangular facets of the symbol.", "Size variations: minimum sizes for print and digital use.", "Incorrect use: six prohibited distortions of the logo.", "Logo placement on imagery and backdrops, with two photographs showing placement and co-branding logos.", "Background contrast and version selection for light, dark and busy photographs.", "Allowed and forbidden logo uses on photographs, with four examples.", "Section divider: Colours.", "Primary and secondary colour palette: navy, blues, teal, lavender and coral red, with their codes.", "Gradients and decorative rules, with a vertical blue, navy and coral gradient.", "Colour application and opacity: tints of each brand colour.", "Section divider: Typography.", "Primary brand font, Montserrat, with its weights and roles.", "Directives for capital letters and minimum title sizes.", "Secondary system font, Arial, with its weights and roles.", "Mandatory body text sizes and accessibility directives.", "Section divider: Graphic elements and motifs.", "Polygonal mesh, constellation nodes, photo masking and density, with six sample tiles.", "Section divider: Imagery and photography.", "Photographic direction and tone, with three example photographs.", "Strict anti-stigma directives, with examples of forbidden imagery.", "Section divider: Brand applications and touchpoints.", "Brand applications: app splash screen, favicon, website header, delegate badges, polo shirts and social media templates.", "Back cover with the Lisbon Addictions logo on a navy background."]</script>
 
     <div id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
       <button type="button" id="lbClose" aria-label="Close">&times;</button>
@@ -436,6 +453,7 @@
       });
     </script>
       <script src="/assets/weather-tune.js" defer></script>
+  <script src="/assets/flipbook.js" defer></script>
   <script src="/assets/fun.js" defer></script>
     <script>
       /* Before/after slider, palette copy, posts parallax */
