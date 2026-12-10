@@ -10,7 +10,7 @@
     <script src="/assets/consent.js"></script>
 
     <title>CarMine Branding | Bruno Reis</title>
-    <meta name="description" content="Visual identity I designed for CarMine, a Horizon Europe project that turns end-of-life electric vehicle waste into strategic European raw materials." />
+    <meta name="description" content="Visual identity and brand book I designed for CarMine, a Horizon Europe project that turns end-of-life electric vehicle waste into strategic European raw materials." />
     <link rel="canonical" href="https://www.brunoreis.work/carmine-branding.html" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="CarMine Branding | Bruno Reis" />
@@ -22,65 +22,80 @@
     <link rel="stylesheet" href="/assets/fonts.css" />
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      body { font-family: "Montserrat", sans-serif; background: #fff; color: #111; overflow-x: hidden; transition: background 0.3s, color 0.3s; }
-      a { text-decoration: none; color: inherit; }
-      nav {
-        position: fixed; top: 20px; right: 30px; background: rgba(255, 255, 255, 0.85);
-        backdrop-filter: blur(8px); border-radius: 30px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        z-index: 1000; padding: 8px 20px; font-weight: 600; display: flex; gap: 30px;
-        transition: background 0.3s, color 0.3s;
-      }
-      nav a { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.1em; color: #111; padding: 8px 12px; border-radius: 20px; transition: background-color 0.3s, color 0.3s; }
+      :root { --bg: #fff; --fg: #111; --muted: #555; --cobalt: #264595; --green: #6fb62e; --cyan: #0a9dd5; --navy: #151a3d; --grad: linear-gradient(110deg, #264595 0%, #3f7a6a 55%, #6fb62e 100%); }
+      body.dark-mode { --bg: #121212; --fg: #f0f0f0; --muted: #bbb; }
+      body { font-family: "Montserrat", sans-serif; background: var(--bg); color: var(--fg); overflow-x: hidden; transition: background .3s, color .3s; }
+      a { color: inherit; }
+      nav { position: fixed; top: 20px; right: 30px; background: rgba(255,255,255,.88); backdrop-filter: blur(8px); border-radius: 30px; box-shadow: 0 4px 12px rgba(0,0,0,.18); z-index: 1000; padding: 8px 20px; font-weight: 600; display: flex; gap: 30px; text-decoration: none; }
+      nav a { font-size: 1rem; text-transform: uppercase; letter-spacing: .1em; text-decoration: none; color: #111; padding: 8px 12px; border-radius: 20px; transition: background-color .3s, color .3s; }
       nav a:hover, nav a.active { background-color: #000; color: #fff; }
-      main { max-width: 1100px; margin: 100px auto 120px; padding: 0 20px; }
-      h1 { font-weight: 700; font-size: 2.8rem; margin-bottom: 15px; color: #111; transition: color 0.3s; }
-      h2 { font-weight: 700; font-size: 1.5rem; margin: 64px 0 14px; color: #22254e; }
-      h2::after { content: ""; display: block; width: 56px; height: 4px; margin-top: 10px; background: linear-gradient(90deg, #264595, #6fb62e); border-radius: 2px; }
-      p, li, dd { line-height: 1.6; }
-      .description { font-size: 1.2rem; color: #555; margin-bottom: 32px; line-height: 1.5; max-width: 760px; transition: color 0.3s; }
-      .text { font-size: 1rem; color: #333; max-width: 760px; margin-bottom: 14px; }
-
-      .hero { display: grid; grid-template-columns: minmax(240px, 380px) 1fr; gap: 32px; align-items: center; margin-bottom: 8px; }
-      .logo-panel { background: #fff; border: 1px solid rgba(0,0,0,.1); border-radius: 16px; padding: 28px; display: grid; place-items: center; box-shadow: 0 10px 30px rgba(0,0,0,.12); }
-      .logo-panel img { width: 100%; height: auto; display: block; }
-      dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 10px 22px; font-size: 1rem; }
-      dl.facts dt { font-weight: 700; color: #22254e; }
-      dl.facts dd { color: #333; }
-
-
-      .skills { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
-      .skills li { border: 1px solid #ddd; border-radius: 14px; padding: 18px; font-size: 0.95rem; color: #222; }
-      .skills strong { display: block; margin-bottom: 6px; color: #264595; font-size: 1rem; }
-      footer { text-align: center; padding: 40px 20px 20px; font-size: 0.9rem; color: #666; font-weight: 500; user-select: none; transition: color 0.3s; }
-      .dark-toggle { position: fixed; top: 20px; left: 30px; background: #111; color: #fff; border: none; padding: 8px 16px; border-radius: 30px; font-size: 0.9rem; cursor: pointer; z-index: 1001; transition: background 0.3s, color 0.3s; }
-      .dark-mode .dark-toggle { background: #eee; color: #111; }
-      .dark-mode { background: #121212; color: #f0f0f0; }
-      .dark-mode nav { background: rgba(30, 30, 30, 0.85); }
+      .dark-mode nav { background: rgba(30,30,30,.88); }
       .dark-mode nav a { color: #ccc; }
       .dark-mode nav a:hover, .dark-mode nav a.active { background-color: #f0f0f0; color: #000; }
-      .dark-mode h1 { color: #ffb3b3; }
-      .dark-mode h2 { color: #b9c9f2; }
-      .dark-mode .description { color: #bbb; }
-      .dark-mode .text, .dark-mode dl.facts dd { color: #ddd; }
-      .dark-mode dl.facts dt { color: #b9c9f2; }
+      .dark-toggle { position: fixed; top: 20px; left: 30px; background: #111; color: #fff; border: none; box-shadow: 0 0 0 1px rgba(255,255,255,.45); padding: 8px 16px; border-radius: 30px; font: inherit; font-size: .9rem; cursor: pointer; z-index: 1000; }
+      .dark-mode .dark-toggle { background: #eee; color: #111; }
+
+      main { display: block; }
+      .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+      .band { padding: 88px 0 96px; }
+      .on-grad { background: var(--grad); color: #fff; }
+      .on-navy { background: var(--navy); color: #fff; }
+      .on-light { background: #eef3f8; color: #151a3d; }
+      .on-neutral { background: var(--bg); color: var(--fg); transition: background .3s, color .3s; }
+      .eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 14px; }
+      .on-grad .eyebrow { color: #fff; opacity: .92; } .on-navy .eyebrow { color: #9fd36b; } .on-light .eyebrow { color: var(--cobalt); } .on-neutral .eyebrow { color: var(--cobalt); } .dark-mode .on-neutral .eyebrow { color: #9fd36b; }
+      h1 { font-size: clamp(3rem, 9vw, 6.4rem); line-height: .95; font-weight: 800; letter-spacing: -.035em; }
+      h2 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); line-height: 1.12; font-weight: 800; letter-spacing: -.02em; max-width: 24ch; }
+
+      .c-head { padding: 130px 0 100px; position: relative; overflow: hidden; }
+      .c-head::before { content: ""; position: absolute; right: -140px; bottom: -190px; width: 520px; height: 520px; border-radius: 50%; border: 56px solid rgba(255,255,255,.12); }
+      .c-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 44px; align-items: center; position: relative; z-index: 1; }
+      .lead { font-size: 1.15rem; line-height: 1.55; max-width: 44ch; margin-top: 22px; }
+      .c-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; margin-top: 40px; max-width: 580px; border-top: 1px solid rgba(255,255,255,.4); }
+      .c-facts div { padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.4); }
+      .c-facts dt { font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 4px; opacity: .85; }
+      .c-facts dd { font-size: .95rem; line-height: 1.4; }
+      .logo-card { background: #fff; border-radius: 22px; padding: 38px 30px; box-shadow: 0 26px 50px rgba(8,14,50,.45); transform: rotate(-3deg); transition: transform .6s cubic-bezier(.2,.8,.2,1); justify-self: center; width: 100%; max-width: 440px; }
+      .logo-card:hover { transform: rotate(0); }
+      .logo-card img { width: 100%; height: auto; display: block; }
+
+      .big { font-size: clamp(1.35rem, 2.8vw, 2.1rem); line-height: 1.3; font-weight: 700; letter-spacing: -.01em; max-width: 32ch; }
+      .big em { font-style: normal; background: linear-gradient(transparent 62%, #b6e08a 62%); }
+      .note { font-size: .95rem; margin-top: 18px; opacity: .85; max-width: 60ch; line-height: 1.55; }
+
+      .anim-card { margin-top: 34px; border-radius: 18px; overflow: hidden; background: #000; box-shadow: 0 26px 50px rgba(0,0,0,.5); line-height: 0; }
+      .anim-card video { width: 100%; height: auto; display: block; }
+
+      .steps { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px 48px; margin-top: 44px; counter-reset: n; }
+      .steps li { counter-increment: n; padding-top: 58px; position: relative; }
+      .steps li::before { content: counter(n, decimal-leading-zero); position: absolute; top: 0; left: 0; font-size: 2.8rem; line-height: 1; font-weight: 800; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .steps strong { display: block; font-size: 1.1rem; margin-bottom: 8px; } .steps span { color: var(--muted); line-height: 1.6; font-size: .98rem; }
+
+      .swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: 52px; border-radius: 16px; overflow: hidden; box-shadow: 0 16px 34px rgba(0,0,0,.18); }
+      .sw { padding: 54px 16px 16px; font-size: .78rem; line-height: 1.5; font-weight: 600; color: #fff; min-height: 150px; display: flex; align-items: flex-end; }
+      .sw b { display: block; font-size: .95rem; font-weight: 800; letter-spacing: .02em; }
+
+      .book-wrap { margin-top: 38px; }
+      .bk-copy { max-width: 62ch; line-height: 1.6; margin-top: 18px; opacity: .92; }
+      a:focus-visible, button:focus-visible, video:focus-visible { outline: 3px solid #ffed00; outline-offset: 3px; }
+      footer { text-align: center; padding: 40px 20px 20px; font-size: .9rem; color: #666; font-weight: 500; user-select: none; }
       .dark-mode footer { color: #bbb; }
-      .dark-mode .skills li { border-color: #444; color: #e6e6e6; }
-      .dark-mode .skills strong { color: #9fd36b; }
 
       @media (max-width: 800px) {
-        .hero { grid-template-columns: 1fr; }
-        .logo-panel { max-width: 300px; }
-            h1 { font-size: 2.2rem; }
-        .description { font-size: 1.05rem; }
+        .band { padding: 64px 0 72px; } .c-head { padding: 112px 0 80px; }
+        .c-grid { grid-template-columns: 1fr; } .logo-card { max-width: 340px; margin-top: 10px; }
+        .steps { grid-template-columns: 1fr; gap: 28px; } .c-facts { grid-template-columns: 1fr; }
+        .swatches { grid-template-columns: repeat(2, 1fr); } .sw:nth-child(5) { grid-column: span 2; }
       }
       @media (max-width: 600px) {
-          nav { top: 10px; right: 10px; gap: 2px; padding: 4px 8px; }
-        nav a { font-size: 0.75rem; padding: 6px 8px; letter-spacing: 0.06em; }
-        .dark-toggle { top: 10px; left: 10px; font-size: 0.85rem; padding: 7px 13px; }
+        nav { top: 10px; right: 10px; gap: 2px; padding: 4px 8px; } nav a { font-size: .75rem; padding: 6px 8px; letter-spacing: .06em; }
+        .dark-toggle { top: 10px; left: 10px; font-size: .85rem; padding: 7px 13px; }
       }
+      @media (prefers-reduced-motion: reduce) { .logo-card { transition: none; transform: none; } }
     </style>
-      <link rel="stylesheet" href="/assets/weather-tune.css" />
+    <link rel="stylesheet" href="/assets/weather-tune.css" />
     <link rel="stylesheet" href="/assets/project-nav.css" />
+    <link rel="stylesheet" href="/assets/flipbook.css" />
   </head>
   <body>
     <script>try{if(localStorage.getItem('theme')!=='light')document.body.classList.add('dark-mode')}catch(e){}</script>
@@ -98,31 +113,76 @@
       <a href="portfolio/">Portfolio</a>
       <a href="/cv/">CV</a>
     </nav>
-
     <main>
-      <h1>CarMine</h1>
-      <p class="description">Branding for a Horizon Europe project that turns end-of-life electric vehicle waste into strategic European raw materials.</p>
+      <header class="band c-head on-grad">
+        <div class="wrap c-grid">
+          <div>
+            <p class="eyebrow">Branding &amp; brand book &middot; Magellan Circle</p>
+            <h1>CarMine</h1>
+            <p class="lead">An identity for a Horizon Europe project that turns end-of-life electric vehicle waste into strategic European raw materials.</p>
+            <dl class="c-facts">
+              <div><dt>Project</dt><dd>CarMine, Horizon Europe</dd></div>
+              <div><dt>Company</dt><dd>Magellan Circle</dd></div>
+              <div><dt>My role</dt><dd>Branding, brand book and presentations</dd></div>
+              <div><dt>Deliverables</dt><dd>Logo system, animated logo, 22-page brand book and PowerPoint presentations</dd></div>
+              <div><dt>Year</dt><dd>2026</dd></div>
+            </dl>
+          </div>
+          <div class="logo-card"><img src="carmine-branding/logo.png" width="860" height="272" fetchpriority="high" alt="CarMine logo: a circular symbol and the wordmark CarMine in a gradient from cobalt blue to green, with the tagline Recovery of Critical and Strategic Raw Materials from End-of-Life Electric Vehicles" /></div>
+        </div>
+      </header>
 
-      <div class="hero">
-        <div class="logo-panel"><img src="carmine-branding/logo.png" width="860" height="272" alt="CarMine logo: a circular symbol and the wordmark CarMine in a gradient from cobalt blue to green, with the tagline Recovery of Critical and Strategic Raw Materials from End-of-Life Electric Vehicles" /></div>
-        <dl class="facts">
-          <dt>Project</dt><dd>CarMine, Horizon Europe</dd>
-          <dt>Company</dt><dd>Magellan Circle</dd>
-          <dt>My role</dt><dd>Branding and brand book</dd>
-        </dl>
-      </div>
+      <section class="band on-light">
+        <div class="wrap">
+          <p class="eyebrow">The challenge</p>
+          <p class="big">CarMine recovers critical raw materials from retired electric vehicle batteries and motors. It needed an identity that feels <em>scientific, modern and collaborative</em>.</p>
+          <p class="note">It had to speak to researchers, industry and policy makers, without the usual electric-car and recycling clichés.</p>
+        </div>
+      </section>
 
-      <h2>The challenge</h2>
-      <p class="text">CarMine recovers critical raw materials from retired electric vehicle batteries and motors. It needed an identity that feels scientific, modern and collaborative for researchers, industry and policy makers, without the usual electric-car and recycling clichés.</p>
+      <section class="band on-navy">
+        <div class="wrap">
+          <p class="eyebrow">The logo in motion</p>
+          <h2>The loop closes.</h2>
+          <p class="note">A short animation of the symbol and wordmark, for videos, presentations and social media.</p>
+          <div class="anim-card">
+            <video class="anim" data-src="carmine-branding/logo-animation.mp4" poster="carmine-branding/logo-animation-poster.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Animation of the CarMine logo: a line draws the circular symbol, which turns and settles next to the CarMine wordmark."></video>
+          </div>
+        </div>
+      </section>
 
-      <h2>What I did</h2>
-      <ul class="skills">
-        <li><strong>A symbol for closed-loop recycling</strong>An abstract &lsquo;e&rsquo; interlocked with an infinity loop, on top of a clear logo system.</li>
-        <li><strong>A colour story</strong>A gradient from cobalt blue to green that moves from recovery to circular rebirth.</li>
-        <li><strong>A brand book</strong>Guidelines so every partner in the project applies the identity consistently.</li>
-      </ul>
+      <section class="band on-neutral">
+        <div class="wrap">
+          <p class="eyebrow">What I did</p>
+          <h2>One identity, from symbol to slides.</h2>
+          <ol class="steps">
+            <li><strong>A symbol for closed-loop recycling</strong><span>An abstract &lsquo;e&rsquo; interlocked with an infinity loop, on top of a clear logo system with full colour, black and white versions.</span></li>
+            <li><strong>A colour story</strong><span>A gradient from cobalt blue to green that moves from recovery to circular rebirth, with tints for charts and documents.</span></li>
+            <li><strong>A brand book</strong><span>Guidelines so every partner in the project applies the identity consistently: logo, colours, typography, photography and the symbol as an image mask.</span></li>
+            <li><strong>PowerPoint presentations</strong><span>I also designed PowerPoint presentations that support the client&rsquo;s development of the project, built on the same identity.</span></li>
+          </ol>
+          <div class="swatches" role="img" aria-label="The CarMine colours: cobalt blue 264595, vibrant green 6fb62e, cyan 0a9dd5, navy 22254e and the blue to green gradient">
+            <div class="sw" style="background:#264595"><span><b>Cobalt</b>#264595</span></div>
+            <div class="sw" style="background:#6fb62e"><span><b>Green</b>#6FB62E</span></div>
+            <div class="sw" style="background:#0a9dd5"><span><b>Cyan</b>#0A9DD5</span></div>
+            <div class="sw" style="background:#22254e"><span><b>Navy</b>#22254E</span></div>
+            <div class="sw" style="background:var(--grad)"><span><b>Gradient</b>Cobalt to green</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band on-navy" id="book">
+        <div class="wrap">
+          <p class="eyebrow">The brand book</p>
+          <h2>Official Brand Guidelines</h2>
+          <p class="bk-copy">The 22-page manual I designed so every partner applies CarMine the same way. Turn the pages to read it. It is written in English.</p>
+          <div class="book-wrap">
+            <div class="flipbook" data-mode="single" data-ratio="1.7778" data-w="1400" data-h="788" data-lang="en" data-src="carmine-branding/book/%n.jpg" data-count="22" data-alt="book-alts" data-label="CarMine brand book"></div>
+          </div>
+        </div>
+      </section>
     </main>
-
+    <script type="application/json" id="book-alts">["Cover of the CarMine brand guidelines: the CarMine logo over a greyscale photo of a battery recycling line, with the title Official Brand Guidelines.", "Index page listing the sections: brand vision and foundation, logo, colours, typography, logo on photographs, imagery guidelines and the symbol image mask.", "Section page: Brand vision and foundation, on a cobalt blue to green gradient. Turning end-of-life electric vehicle waste into strategic European raw materials.", "Mission and core brand pillars: circular urban mining and EU strategic autonomy.", "Section divider: Logo, on the blue to green gradient.", "Primary logo architecture: the CarMine logo with its tagline, the bi-colour gradient and the core usage.", "Logo variations: full colour, monochrome black and reverse white, each with and without the tagline.", "The standalone brand symbol: an abstract e interlocked with an infinity loop, with the outline and icon variants.", "Clear space and minimum scale: the logo inside a safety margin equal to half the symbol.", "Incorrect usage: six examples of what not to do, such as changing the colour, distorting, rotating or adding a shadow.", "Section divider: Colours.", "Colour palette: cobalt blue, vibrant green, cyan and navy with their HEX, RGB and CMYK values, and tints of each.", "Section divider: Typography.", "Typography: Montserrat for titles and Arial for body text, in their weights.", "Section divider: Logo on photographs.", "Rules for placing the logo on photographs: contrast, clear space and no artificial effects, with three examples.", "Section divider: Imagery guidelines.", "Permitted imagery: industrial recycling facilities, laboratory work and close-ups of components, with three photographs.", "Prohibited imagery: abstract light trails, urban lifestyle, scrapyards and unrealistic renders, with three examples.", "Section divider: Graphic device, symbol image mask.", "The symbol used as an image mask, with four photographs cropped into the circular symbol.", "Back cover: the CarMine logo over a greyscale photo of battery cells on a production line."]</script>
     <div class="project-nav" role="navigation" aria-label="More projects">
       <div class="pn-row">
         <a class="pn-back" href="/portfolio/">&larr; Back to portfolio</a>
@@ -154,6 +214,8 @@
       });
     </script>
       <script src="/assets/weather-tune.js" defer></script>
+  <script src="/assets/flipbook.js" defer></script>
+  <script src="/assets/lazy-video.js" defer></script>
   <script src="/assets/fun.js" defer></script>
 </body>
 </html>
