@@ -20,6 +20,7 @@
 .fb-status { min-width: 9.5em; text-align: center; font-weight: 700; font-size: .95rem; }
 .fb-hint { text-align: center; font-size: .85rem; margin-top: 12px; opacity: .8; }
 .flipbook.single { --ratio: .7047; max-width: 440px; }
+.flipbook.wide.single { max-width: 980px; }
 .flipbook.single .fb-leaf { left: 0; width: 100%; }
 .flipbook.single .fb-leaf.flipped { transform: rotateY(-115deg); opacity: 0; pointer-events: none; transition: transform .8s cubic-bezier(.5,.1,.2,1), opacity .8s ease-in; }
 .flipbook.single .fb-leaf:first-child .fb-face.front { box-shadow: none; }
@@ -27,3 +28,4 @@
 .flipbook:fullscreen { background: #0b1747; display: flex; flex-direction: column; justify-content: center; align-items: center; max-width: none; padding: 20px; }
 .flipbook:fullscreen .fb-stage { width: min(100%, calc((100vh - 130px) * var(--ratio))); }
 @media (prefers-reduced-motion: reduce) { .fb-book, .fb-leaf, .flipbook.single .fb-leaf.flipped { transition: none !important; } }
+.flipbook.wide .fb-face { box-shadow: 0 8px 22px rgba(0,0,0,.28); }
