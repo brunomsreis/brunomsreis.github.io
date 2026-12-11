@@ -10,225 +10,113 @@
     <script src="/assets/consent.js"></script>
 
     <title>Qook – Food Delivery App | Bruno Reis</title>
-    <meta name="description" content="Qook, a food delivery app, focusing on an intuitive user experience and a clean, modern interface." />
+    <meta name="description" content="Qook, a food delivery app concept designed in Figma: from user flows and wireframes to the final interface." />
     <link rel="canonical" href="https://www.brunoreis.work/qook-food-delivery.html" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Qook – Food Delivery App | Bruno Reis" />
-    <meta property="og:description" content="Qook, a food delivery app, focusing on an intuitive user experience and a clean, modern interface." />
+    <meta property="og:description" content="Qook, a food delivery app concept designed in Figma: from user flows and wireframes to the final interface." />
     <meta property="og:url" content="https://www.brunoreis.work/qook-food-delivery.html" />
     <meta property="og:image" content="https://www.brunoreis.work/assets/og-image.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" href="/assets/fonts/montserrat-latin.woff" as="font" type="font/woff" crossorigin />
     <link rel="stylesheet" href="/assets/fonts.css" />
     <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      body {
-        font-family: "Montserrat", sans-serif;
-        background: #fff;
-        color: #111;
-        overflow-x: hidden;
-        scroll-behavior: smooth;
-        transition: background 0.3s, color 0.3s;
-      }
-      a {
-        text-decoration: none;
-        color: inherit;
-      }
-      nav {
-        position: fixed;
-        top: 20px;
-        right: 30px;
-        background: rgba(255, 255, 255, 0.85);
-        backdrop-filter: blur(8px);
-        border-radius: 30px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        z-index: 1000;
-        padding: 8px 20px;
-        font-weight: 600;
-        display: flex;
-        gap: 30px;
-        transition: background 0.3s, color 0.3s;
-      }
-      nav a {
-        font-size: 1rem;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: #111;
-        padding: 8px 12px;
-        border-radius: 20px;
-        transition: background-color 0.3s, color 0.3s;
-      }
-      nav a:hover,
-      nav a.active {
-        background-color: #000;
-        color: #fff;
-      }
-      .dark-toggle {
-        position: fixed;
-        left: 30px;
-        top: 20px;
-        z-index: 1001;
-        background: #111;
-        color: #fff;
-        border: none;
-        border-radius: 30px;
-        font-size: 0.9rem;
-        padding: 8px 16px;
-        cursor: pointer;
-        transition: background 0.3s, color 0.3s;
-      }
-      .dark-mode .dark-toggle {
-        background: #eee;
-        color: #111;
-      }
-      main {
-        max-width: 900px;
-        margin: 100px auto 120px;
-        padding: 0 20px;
-      }
-      h1 {
-        font-weight: 700;
-        font-size: 2.8rem;
-        margin-bottom: 15px;
-        color: #111;
-        text-shadow: none;
-        transition: color 0.3s;
-      }
-      .description {
-        font-size: 1.2rem;
-        color: #555;
-        margin-bottom: 40px;
-        line-height: 1.5;
-      }
-      .gallery {
-        display: flex;
-        flex-direction: column;
-        gap: 30px;
-      }
-      .gallery img {
-        width: 100%;
-        border-radius: 14px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-        transition: transform 0.4s ease, box-shadow 0.3s;
-        cursor: pointer;
-      }
-      .gallery img:hover {
-        transform: scale(1.04);
-        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
-      }
-      footer {
-        text-align: center;
-        padding: 40px 20px 20px;
-        font-size: 0.9rem;
-        color: #666;
-        font-weight: 500;
-        user-select: none;
-        transition: color 0.3s;
-      }
-      /* --- DARK MODE --- */
-      .dark-mode {
-        background: #181818;
-        color: #f0f0f0;
-      }
-      .dark-mode nav {
-        background: rgba(30, 30, 30, 0.85);
-      }
-      .dark-mode nav a {
-        color: #ccc;
-      }
-      .dark-mode nav a:hover,
-      .dark-mode nav a.active {
-        background-color: #f0f0f0;
-        color: #000;
-      }
-      .dark-mode h1 {
-        color: #ffb3b3;
-      }
-      .dark-mode .description {
-        color: #bbb;
-      }
-      .dark-mode .gallery img {
-        box-shadow: 0 10px 30px rgba(255, 179, 179, 0.12);
-      }
-      .dark-mode footer {
-        color: #bbb;
-      }
-      /* Lightbox styles */
-      .lightbox {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh;
-        background: rgba(0, 0, 0, 0.85);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 2000;
-        visibility: hidden;
-        opacity: 0;
-        transition: opacity 0.3s;
-      }
-      .lightbox.show {
-        visibility: visible;
-        opacity: 1;
-      }
-      .lightbox img {
-        max-width: 92vw;
-        max-height: 88vh;
-        border-radius: 16px;
-        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
-        transition: box-shadow 0.3s;
-      }
-      .lightbox:after {
-        content: "×";
-        position: absolute;
-        top: 30px;
-        right: 40px;
-        font-size: 2.5rem;
-        color: #fff;
-        cursor: pointer;
-        transition: color 0.3s;
-      }
-      .dark-mode .lightbox {
-        background: rgba(20, 20, 20, 0.93);
-      }
-      .dark-mode .lightbox img {
-        box-shadow: 0 0 30px rgba(255, 179, 179, 0.2);
-      }
-      .dark-mode .lightbox:after {
-        color: #ffb3b3;
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      :root { --bg: #fff; --fg: #111; --muted: #555; --coral: #e85c4f; --deep: #b33328; --peri: #6a73e8; --cream: #fff0ec; --ink: #3b1511; }
+      body.dark-mode { --bg: #121212; --fg: #f0f0f0; --muted: #bbb; }
+      body { font-family: "Montserrat", sans-serif; background: var(--bg); color: var(--fg); overflow-x: hidden; transition: background .3s, color .3s; }
+      a { color: inherit; text-decoration: none; }
+      nav { position: fixed; top: 20px; right: 30px; background: rgba(255,255,255,.88); backdrop-filter: blur(8px); border-radius: 30px; box-shadow: 0 4px 12px rgba(0,0,0,.18); z-index: 1000; padding: 8px 20px; font-weight: 600; display: flex; gap: 30px; }
+      nav a { font-size: 1rem; text-transform: uppercase; letter-spacing: .1em; color: #111; padding: 8px 12px; border-radius: 20px; transition: background-color .3s, color .3s; }
+      nav a:hover, nav a.active { background-color: #000; color: #fff; }
+      .dark-mode nav { background: rgba(30,30,30,.88); } .dark-mode nav a { color: #ccc; }
+      .dark-mode nav a:hover, .dark-mode nav a.active { background-color: #f0f0f0; color: #000; }
+      .dark-toggle { position: fixed; top: 20px; left: 30px; background: #111; color: #fff; border: none; box-shadow: 0 0 0 1px rgba(255,255,255,.45); padding: 8px 16px; border-radius: 30px; font: inherit; font-size: .9rem; cursor: pointer; z-index: 1001; }
+      .dark-mode .dark-toggle { background: #eee; color: #111; }
+
+      main { display: block; }
+      .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+      .band { padding: 88px 0 96px; position: relative; }
+      .on-coral { background: linear-gradient(135deg, #f06a5e 0%, #d4463a 55%, #b33328 100%); color: #fff; }
+      .on-deep { background: var(--deep); color: #fff; }
+      .on-cream { background: var(--cream); color: var(--ink); }
+      .on-neutral { background: var(--bg); color: var(--fg); transition: background .3s, color .3s; }
+      .eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 14px; }
+      .on-coral .eyebrow, .on-deep .eyebrow { color: #ffe3de; } .on-cream .eyebrow { color: var(--deep); }
+      .on-neutral .eyebrow { color: var(--deep); } .dark-mode .on-neutral .eyebrow { color: #ff9e93; }
+      h1 { font-size: clamp(4rem, 12vw, 8.5rem); line-height: .92; font-weight: 800; letter-spacing: -.045em; font-style: italic; }
+      h2 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); line-height: 1.12; font-weight: 800; letter-spacing: -.02em; max-width: 24ch; }
+      .m-head { padding: 130px 0 100px; overflow: hidden; }
+      .m-head::after { content: ""; position: absolute; left: -140px; bottom: -190px; width: 440px; height: 440px; border-radius: 50%; border: 48px solid rgba(255,255,255,.12); }
+      .m-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 44px; align-items: center; position: relative; z-index: 1; }
+      .lead { font-size: 1.15rem; line-height: 1.55; max-width: 44ch; margin-top: 22px; opacity: .94; }
+      .m-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; margin-top: 40px; max-width: 580px; border-top: 1px solid rgba(255,255,255,.4); }
+      .m-facts div { padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.3); }
+      .m-facts dt { font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; opacity: .85; margin-bottom: 4px; }
+      .m-facts dd { font-size: .95rem; line-height: 1.4; }
+      .hero-post { justify-self: center; width: 100%; max-width: 380px; transform: rotate(3deg); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+      .hero-post:hover { transform: rotate(0); }
+
+      .tile { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: #d4463a; overflow: hidden; cursor: zoom-in; }
+      .tile img { width: 100%; height: auto; display: block; transition: transform .6s ease; }
+      .tile:hover img { transform: scale(1.03); }
+      .hero-post .tile { border-radius: 22px; box-shadow: 0 26px 50px rgba(60,10,6,.5); }
+      .on-deep .tile:focus-visible, .on-coral .tile:focus-visible, .on-deep a:focus-visible { outline: 3px solid #ffed00; outline-offset: 3px; }
+      .tile:focus-visible, button:focus-visible { outline: 3px solid var(--deep); outline-offset: 3px; }
+
+      .big { font-size: clamp(1.35rem, 2.8vw, 2.1rem); line-height: 1.3; font-weight: 700; letter-spacing: -.01em; max-width: 30ch; }
+      .big em { font-style: normal; background: linear-gradient(transparent 62%, #ffb3a9 62%); }
+      .note { font-size: .95rem; margin-top: 18px; opacity: .88; max-width: 60ch; line-height: 1.55; }
+
+      .steps { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px 48px; margin-top: 44px; counter-reset: n; }
+      .steps li { counter-increment: n; padding-top: 56px; position: relative; }
+      .steps li::before { content: counter(n, decimal-leading-zero); position: absolute; top: 0; left: 0; font-size: 2.6rem; line-height: 1; font-weight: 800; color: var(--coral); }
+      .steps strong { display: block; font-size: 1.1rem; margin-bottom: 8px; } .steps span { color: var(--muted); line-height: 1.6; font-size: .98rem; }
+
+
+      footer { text-align: center; padding: 40px 20px 20px; font-size: .9rem; color: #666; font-weight: 500; user-select: none; }
+      .dark-mode footer { color: #bbb; }
+
+      #lightbox { position: fixed; inset: 0; z-index: 2000; display: none; align-items: center; justify-content: center; flex-direction: column; background: rgba(0,0,0,.9); backdrop-filter: blur(6px); }
+      #lightbox.show { display: flex; }
+      #lightbox figure { margin: 0; max-width: 94vw; max-height: 92vh; display: flex; flex-direction: column; align-items: center; }
+      #lightbox img { max-width: 94vw; max-height: 82vh; object-fit: contain; border-radius: 8px; box-shadow: 0 0 40px rgba(0,0,0,.6); }
+      #lightbox figcaption { color: #eee; margin-top: 14px; font-size: .95rem; text-align: center; }
+      #lightbox button { position: absolute; background: rgba(255,255,255,.12); color: #fff; border: 0; width: 48px; height: 48px; border-radius: 50%; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+      #lightbox button:hover, #lightbox button:focus-visible { background: rgba(255,255,255,.3); outline: 2px solid #ffb3a9; }
+      #lbClose { top: 18px; right: 22px; } #lbPrev { left: 18px; top: 50%; transform: translateY(-50%); } #lbNext { right: 18px; top: 50%; transform: translateY(-50%); }
+
+      @media (max-width: 800px) {
+        .band { padding: 64px 0 72px; } .m-head { padding: 112px 0 80px; }
+        .m-grid { grid-template-columns: 1fr; } .hero-post { max-width: 300px; margin-top: 10px; }
+        .m-facts { grid-template-columns: 1fr; } .steps { grid-template-columns: 1fr; gap: 28px; }
+        
+        #lbPrev, #lbNext { top: auto; bottom: 18px; transform: none; } #lbPrev { left: 28%; } #lbNext { right: 28%; }
       }
       @media (max-width: 600px) {
-        nav {
-          top: 10px;
-          right: 10px;
-          gap: 15px;
-          padding: 6px 14px;
-        }
-        nav a {
-          font-size: 0.9rem;
-          padding: 6px 10px;
-        }
-        .dark-toggle {
-          left: 10px;
-          top: 10px;
-          font-size: 0.85rem;
-          padding: 7px 13px;
-        }
-        main {
-          margin: 70px auto 60px;
-        }
+        nav { top: 10px; right: 10px; gap: 2px; padding: 4px 8px; } nav a { font-size: .75rem; padding: 6px 8px; letter-spacing: .06em; }
+        .dark-toggle { top: 10px; left: 10px; font-size: .85rem; padding: 7px 13px; }
       }
+      @media (prefers-reduced-motion: reduce) { .tile img, .hero-post { transition: none; } .hero-post { transform: none; } .rail { scroll-behavior: auto; } }
+      .on-cream .steps span { color: var(--ink); opacity: .78; }
     </style>
-      <link rel="stylesheet" href="/assets/case-study.css" />
-      <link rel="stylesheet" href="/assets/weather-tune.css" />
+    <link rel="stylesheet" href="/assets/weather-tune.css" />
     <link rel="stylesheet" href="/assets/project-nav.css" />
-  </head>
+    <style>
+      .m-grid { grid-template-columns: 1.1fr .9fr; }
+      .hero-post { max-width: 420px; transform: rotate(-3deg); }
+      .flow { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+      .flow span { background: #fff; color: var(--deep); border-radius: 999px; padding: 8px 16px; font-weight: 700; font-size: .85rem; box-shadow: 0 6px 14px rgba(179,51,40,.18); }
+      .flow span:not(:last-child)::after { content: "  \2192"; color: var(--coral); }
+      .figma { margin-top: 34px; border-radius: 16px; overflow: hidden; background: #f4f4f5; box-shadow: 0 18px 40px rgba(0,0,0,.2); max-width: 760px; }
+      .figma .tile { background: #f4f4f5; border-radius: 0; }
+      .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 40px; }
+      .trio figure { margin: 0; } .trio .tile { border-radius: 16px; box-shadow: 0 20px 40px rgba(40,5,2,.45); }
+      .trio figcaption { margin-top: 12px; font-weight: 700; font-size: .9rem; letter-spacing: .02em; }
+      .banner { margin-top: 36px; } .banner .tile { border-radius: 16px; box-shadow: 0 18px 40px rgba(0,0,0,.25); }
+      @media (max-width: 800px) { .m-grid { grid-template-columns: 1fr; } .trio { grid-template-columns: 1fr; max-width: 420px; } }
+    </style>
+</head>
   <body>
     <script>try{if(localStorage.getItem('theme')!=='light')document.body.classList.add('dark-mode')}catch(e){}</script>
     <button class="dark-toggle" aria-label="Switch between light and dark mode" onclick="toggleDarkMode()"><span aria-hidden="true">🌓</span> Mode</button>
@@ -247,44 +135,67 @@
     </nav>
 
     <main>
-      <h1><span aria-hidden="true">🎨📲</span> Qook – Food Delivery App</h1>
-      <p class="description">
-        Qook, a food delivery app, focusing on an intuitive user experience and a clean, modern interface.
-      </p>
+      <header class="band m-head on-coral">
+        <div class="wrap m-grid">
+          <div>
+            <p class="eyebrow">UX/UI concept &middot; Food delivery app</p>
+            <h1>Qook</h1>
+            <p class="lead">A food delivery app focused on an intuitive experience and a clean, modern interface, designed in Figma from the first flow to the final screens.</p>
+            <dl class="m-facts">
+              <div><dt>Type</dt><dd>Food delivery app concept</dd></div>
+              <div><dt>Scope</dt><dd>User flows, wireframes, high-fidelity mockups</dd></div>
+              <div><dt>Tools</dt><dd>Figma</dd></div>
+              <div><dt>Focus</dt><dd>Intuitive UX, clean modern interface</dd></div>
+            </dl>
+          </div>
+          <div class="hero-post"><button type="button" class="tile" data-index="0" aria-label="Enlarge: Welcome screen"><img src="project21/web/m1.jpg" width="1200" height="1200" loading="eager" alt="Qook welcome screen on a phone held in a hand, over a coral red background: the fastest food delivery service, with a 3D illustration of a person riding a salmon nigiri" /></button></div>
+        </div>
+      </header>
 
-      <section class="case-study">
-        <dl class="facts">
-          <div><dt>Type</dt><dd>Food delivery app concept</dd></div>
-          <div><dt>Scope</dt><dd>User flows, wireframes, high-fidelity mockups</dd></div>
-          <div><dt>Tools</dt><dd>Figma</dd></div>
-          <div><dt>Focus</dt><dd>Intuitive UX, clean modern interface</dd></div>
-        </dl>
-        <h2>Process</h2>
-        <p>The project involved creating user flows, wireframes and high-fidelity mockups in Figma, ensuring seamless navigation from food selection to checkout.</p>
-        <ol>
-          <li><strong>User flows</strong> to map the path from food selection to checkout</li>
-          <li><strong>Wireframes</strong> to define the structure of each screen</li>
-          <li><strong>High-fidelity mockups</strong> to set the final look and feel</li>
-        </ol>
-        <h2>From wireframe to final UI</h2>
-        <p>The gallery shows three screens taken from low-fidelity wireframe to final design: a welcome screen (“The fastest food delivery service”), a sign-up screen with email and password, and a category screen for browsing food by type, such as vegetables, fish, meat, bowls and desserts.</p>
+      <section class="band on-cream">
+        <div class="wrap">
+          <p class="eyebrow">Process</p>
+          <p class="big">Seamless navigation <em>from food selection to checkout</em>.</p>
+          <ol class="steps">
+            <li><strong>User flows</strong><span>To map the path from food selection to checkout.</span></li>
+            <li><strong>Wireframes</strong><span>To define the structure of each screen before any colour or image.</span></li>
+            <li><strong>High-fidelity mockups</strong><span>To set the final look and feel of the app.</span></li>
+          </ol>
+        </div>
       </section>
 
+      <section class="band on-neutral">
+        <div class="wrap">
+          <p class="eyebrow">From wireframe to final UI</p>
+          <h2>Three screens, from grey boxes to finished design.</h2>
+          <p class="note">A welcome screen (&ldquo;The fastest food delivery service&rdquo;), a sign-up screen with email and password, and a category screen for browsing food by type: vegetables, fish, meat, bowls and desserts. Tap the Figma view to enlarge it.</p>
+          <div class="flow" aria-hidden="true"><span>Welcome</span><span>Sign up</span><span>Categories</span></div>
+          <div class="figma"><button type="button" class="tile" data-index="3" aria-label="Enlarge: From wireframe to final UI"><img src="project21/web/figma.jpg" width="831" height="902" loading="lazy" alt="Figma canvas with three grey wireframes above the three finished Qook screens: welcome, sign-up and categories" /></button></div>
+        </div>
+      </section>
 
-      <section class="gallery" aria-label="Qook app wireframes and mockups">
-        <img
-          src="project21/Captura de ecrã 2025-02-20 215208.png"
-          alt="Motion graphics animation showing dynamic shapes and colors"
-        />
-        <img src="project21/mockup1_food.png" alt="Food app mockup 1" />
-        <img src="project21/mockup2_food.png" alt="Food app mockup 2" />
-        <img src="project21/mockup3_food.png" alt="Food app mockup 3" />
-        <img src="project21/qook_mockup.png" alt="Food app main mockup" />
+      <section class="band on-deep">
+        <div class="wrap">
+          <p class="eyebrow">The final screens</p>
+          <h2>Warm, quick and easy to scan.</h2>
+          <div class="trio">
+            <figure><button type="button" class="tile" data-index="0" aria-label="Enlarge: Welcome screen"><img src="project21/web/m1.jpg" width="1200" height="1200" loading="lazy" alt="Qook welcome screen on a phone held in a hand, over a coral red background: the fastest food delivery service, with a 3D illustration of a person riding a salmon nigiri" /></button><figcaption>Welcome</figcaption></figure>
+            <figure><button type="button" class="tile" data-index="1" aria-label="Enlarge: Sign-up screen"><img src="project21/web/m2.jpg" width="1200" height="1200" loading="lazy" alt="Qook sign-up screen with email and password fields and a Create account button, under the headline Order food at your door" /></button><figcaption>Sign up</figcaption></figure>
+            <figure><button type="button" class="tile" data-index="2" aria-label="Enlarge: Categories screen"><img src="project21/web/m3.jpg" width="1200" height="1200" loading="lazy" alt="Qook categories screen with photos of vegetables, fish, meat, bowls, bio and desserts" /></button><figcaption>Categories</figcaption></figure>
+          </div>
+          <div class="banner"><button type="button" class="tile" data-index="4" aria-label="Enlarge: Qook promo layout"><img src="project21/web/banner.jpg" width="1600" height="900" loading="lazy" alt="Qook promo layout in three panels on coral red, with the Qook logo, the headline Choose, Order, Qook and Google Play and App Store badges" /></button></div>
+        </div>
       </section>
     </main>
 
-    <div class="lightbox" id="lightbox">
-      <img src="" alt="Zoomed image" />
+    <div id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+      <button type="button" id="lbClose" aria-label="Close">&times;</button>
+      <button type="button" id="lbPrev" aria-label="Previous piece">&#8249;</button>
+      <figure>
+        <img id="lbImg" src="" alt="" />
+        <figcaption id="lbCap"></figcaption>
+      </figure>
+      <button type="button" id="lbNext" aria-label="Next piece">&#8250;</button>
     </div>
 
     <div class="project-nav" role="navigation" aria-label="More projects">
@@ -305,53 +216,120 @@
     <footer>© 2026 Bruno Reis</footer>
 
     <script>
-      // Dark mode toggle
       function toggleDarkMode() {
         document.body.classList.toggle("dark-mode");
-        localStorage.setItem(
-          "theme",
-          document.body.classList.contains("dark-mode") ? "dark" : "light"
-        );
+        try {
+          localStorage.setItem("theme", document.body.classList.contains("dark-mode") ? "dark" : "light");
+        } catch (e) {}
       }
-      // Set theme on load
-      window.addEventListener("DOMContentLoaded", () => {
-        if (localStorage.getItem("theme") !== "light") {
-          document.body.classList.add("dark-mode");
-        }
-        // Lightbox logic
-        const lightbox = document.getElementById("lightbox");
-        const lightboxImg = lightbox.querySelector("img");
-        document.querySelectorAll(".gallery img").forEach((img) => {
-          img.addEventListener("click", () => {
-            lightboxImg.src = img.src;
-            lightbox.classList.add("show");
-            document.body.style.overflow = "hidden";
+      window.addEventListener("DOMContentLoaded", function () {
+        try {
+          if (localStorage.getItem("theme") !== "light") document.body.classList.add("dark-mode");
+        } catch (e) {}
+
+        var photos = [
+  {
+    "src": "project21/web/m1.jpg",
+    "alt": "Qook welcome screen on a phone held in a hand, over a coral red background: the fastest food delivery service, with a 3D illustration of a person riding a salmon nigiri",
+    "title": "Welcome screen"
+  },
+  {
+    "src": "project21/web/m2.jpg",
+    "alt": "Qook sign-up screen with email and password fields and a Create account button, under the headline Order food at your door",
+    "title": "Sign-up screen"
+  },
+  {
+    "src": "project21/web/m3.jpg",
+    "alt": "Qook categories screen with photos of vegetables, fish, meat, bowls, bio and desserts",
+    "title": "Categories screen"
+  },
+  {
+    "src": "project21/web/figma.jpg",
+    "alt": "Figma canvas with three grey wireframes above the three finished Qook screens: welcome, sign-up and categories",
+    "title": "From wireframe to final UI"
+  },
+  {
+    "src": "project21/web/banner.jpg",
+    "alt": "Qook promo layout in three panels on coral red, with the Qook logo, the headline Choose, Order, Qook and Google Play and App Store badges",
+    "title": "Qook promo layout"
+  }
+];
+        var tiles = [].slice.call(document.querySelectorAll(".tile"));
+        var lb = document.getElementById("lightbox");
+        var img = document.getElementById("lbImg");
+        var cap = document.getElementById("lbCap");
+        var current = 0, opener = null;
+        var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        function show(i) {
+          current = (i + photos.length) % photos.length;
+          img.src = photos[current].src;
+          img.alt = photos[current].alt;
+          cap.textContent = photos[current].title + "  ·  " + (current + 1) + " / " + photos.length;
+          // preload neighbours
+          [current + 1, current - 1].forEach(function (n) {
+            new Image().src = photos[(n + photos.length) % photos.length].src;
           });
+        }
+        // the photo "grows" from its tile to the centre of the screen
+        function grow(from) {
+          if (reduce || !img.animate || !from) return;
+          var go = function () {
+            var a = from.getBoundingClientRect(), b = img.getBoundingClientRect();
+            if (!b.width) return;
+            img.animate(
+              [
+                { transform: "translate(" + (a.left + a.width / 2 - b.left - b.width / 2) + "px," + (a.top + a.height / 2 - b.top - b.height / 2) + "px) scale(" + a.width / b.width + ")", opacity: 0.6 },
+                { transform: "none", opacity: 1 }
+              ],
+              { duration: 380, easing: "cubic-bezier(.2,.8,.2,1)" }
+            );
+          };
+          if (img.complete && img.naturalWidth) go(); else img.addEventListener("load", go, { once: true });
+        }
+        function open(i, tile) {
+          var from = tile.querySelector("img");
+          opener = tile;
+          lb.hidden = false;
+          lb.classList.add("show");
+          document.body.style.overflow = "hidden";
+          show(i);
+          grow(from);
+          document.getElementById("lbClose").focus();
+        }
+        function close() {
+          lb.classList.remove("show");
+          lb.hidden = true;
+          img.src = "";
+          document.body.style.overflow = "";
+          if (opener) opener.focus();
+        }
+        tiles.forEach(function (t, i) {
+          t.addEventListener("click", function () { open(+t.getAttribute("data-index"), t); });
         });
-        // Close modal on click outside image or on ×
-        lightbox.addEventListener("click", (e) => {
-          if (e.target === lightbox || e.target === lightboxImg) {
-            lightbox.classList.remove("show");
-            lightboxImg.src = "";
-            document.body.style.overflow = "auto";
+        document.getElementById("lbClose").addEventListener("click", close);
+        document.getElementById("lbPrev").addEventListener("click", function () { show(current - 1); });
+        document.getElementById("lbNext").addEventListener("click", function () { show(current + 1); });
+        lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
+        document.addEventListener("keydown", function (e) {
+          if (!lb.classList.contains("show")) return;
+          if (e.key === "Escape") close();
+          else if (e.key === "ArrowLeft") show(current - 1);
+          else if (e.key === "ArrowRight") show(current + 1);
+          else if (e.key === "Tab") {
+            var f = [].slice.call(lb.querySelectorAll("button"));
+            var first = f[0], last = f[f.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
           }
         });
-        // Close modal on ESC
-        document.addEventListener("keydown", (e) => {
-          if (e.key === "Escape" && lightbox.classList.contains("show")) {
-            lightbox.classList.remove("show");
-            lightboxImg.src = "";
-            document.body.style.overflow = "auto";
-          }
-        });
-        // Close modal on clicking the × (using :after pseudo-element)
-        lightbox.addEventListener("click", function (e) {
-          const rect = lightbox.getBoundingClientRect();
-          if (e.clientX > rect.right - 80 && e.clientY < rect.top + 80) {
-            lightbox.classList.remove("show");
-            lightboxImg.src = "";
-            document.body.style.overflow = "auto";
-          }
+        // swipe on touch screens
+        var x0 = null;
+        lb.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+        lb.addEventListener("touchend", function (e) {
+          if (x0 === null) return;
+          var dx = e.changedTouches[0].clientX - x0; x0 = null;
+          if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
         });
       });
     </script>
