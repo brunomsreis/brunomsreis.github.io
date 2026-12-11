@@ -21,200 +21,77 @@
     <link rel="preload" href="/assets/fonts/montserrat-latin.woff" as="font" type="font/woff" crossorigin />
     <link rel="stylesheet" href="/assets/fonts.css" />
     <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      body {
-        font-family: "Montserrat", sans-serif;
-        background: #fff;
-        color: #111;
-        overflow-x: hidden;
-        scroll-behavior: smooth;
-        transition: background 0.3s, color 0.3s;
-      }
-      a {
-        text-decoration: none;
-        color: inherit;
-      }
-      nav {
-        position: fixed;
-        top: 20px;
-        right: 30px;
-        background: rgba(255, 255, 255, 0.85);
-        backdrop-filter: blur(8px);
-        border-radius: 30px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        z-index: 1000;
-        padding: 8px 20px;
-        font-weight: 600;
-        display: flex;
-        gap: 30px;
-        transition: background 0.3s, color 0.3s;
-      }
-      nav a {
-        font-size: 1rem;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: #111;
-        padding: 8px 12px;
-        border-radius: 20px;
-        transition: background-color 0.3s, color 0.3s;
-      }
-      nav a:hover,
-      nav a.active {
-        background-color: #000;
-        color: #fff;
-      }
-      main {
-        max-width: 900px;
-        margin: 100px auto 120px;
-        padding: 0 20px;
-      }
-      h1 {
-        font-weight: 700;
-        font-size: 2.8rem;
-        margin-bottom: 15px;
-        color: #111;
-        text-shadow: none;
-        transition: color 0.3s;
-      }
-      .description {
-        font-size: 1.2rem;
-        color: #555;
-        margin-bottom: 40px;
-        line-height: 1.5;
-        transition: color 0.3s;
-      }
-      .gallery {
-        display: flex;
-        flex-direction: column;
-        gap: 30px;
-      }
-      .gallery img {
-        width: 100%;
-        border-radius: 14px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-        transition: transform 0.4s ease;
-        cursor: pointer;
-      }
-      .gallery img:hover {
-        transform: scale(1.04);
-      }
-      footer {
-        text-align: center;
-        padding: 40px 20px 20px;
-        font-size: 0.9rem;
-        color: #666;
-        font-weight: 500;
-        user-select: none;
-        transition: color 0.3s;
-      }
-      .dark-toggle {
-        position: fixed;
-        top: 20px;
-        left: 30px;
-        background: #111;
-        color: #fff;
-        border: none;
-        padding: 8px 16px;
-        border-radius: 30px;
-        font-size: 0.9rem;
-        cursor: pointer;
-        z-index: 1001;
-        transition: background 0.3s, color 0.3s;
-      }
-      .dark-mode .dark-toggle {
-        background: #eee;
-        color: #111;
-      }
-      /* --- DARK MODE --- */
-      .dark-mode {
-        background: #121212;
-        color: #f0f0f0;
-      }
-      .dark-mode nav {
-        background: rgba(30, 30, 30, 0.85);
-      }
-      .dark-mode nav a {
-        color: #ccc;
-      }
-      .dark-mode nav a:hover,
-      .dark-mode nav a.active {
-        background-color: #f0f0f0;
-        color: #000;
-      }
-      .dark-mode h1 {
-        color: #ffb3b3;
-      }
-      .dark-mode .description {
-        color: #bbb;
-      }
-      .dark-mode footer {
-        color: #bbb;
-      }
-      /* Lightbox styles */
-      .lightbox {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0, 0, 0, 0.85);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 2000;
-        visibility: hidden;
-        opacity: 0;
-        transition: opacity 0.3s ease;
-      }
-      .lightbox img {
-        max-width: 90%;
-        max-height: 80%;
-        border-radius: 10px;
-        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
-        transition: box-shadow 0.3s;
-      }
-      .lightbox.show {
-        visibility: visible;
-        opacity: 1;
-      }
-      .lightbox:after {
-        content: "×";
-        position: absolute;
-        top: 30px;
-        right: 40px;
-        font-size: 2.5rem;
-        color: #fff;
-        cursor: pointer;
-        transition: color 0.3s;
-      }
-      .dark-mode .lightbox:after {
-        color: #ffb3b3;
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      :root { --bg: #fff; --fg: #111; --muted: #555; --ink: #0e0e11; --yellow: #ffed00; --film: #16161a; }
+      body.dark-mode { --bg: #121212; --fg: #f0f0f0; --muted: #bbb; }
+      body { font-family: "Montserrat", sans-serif; background: var(--bg); color: var(--fg); overflow-x: hidden; transition: background .3s, color .3s; }
+      a { color: inherit; text-decoration: none; }
+      nav { position: fixed; top: 20px; right: 30px; background: rgba(255,255,255,.88); backdrop-filter: blur(8px); border-radius: 30px; box-shadow: 0 4px 12px rgba(0,0,0,.18); z-index: 1000; padding: 8px 20px; font-weight: 600; display: flex; gap: 30px; }
+      nav a { font-size: 1rem; text-transform: uppercase; letter-spacing: .1em; color: #111; padding: 8px 12px; border-radius: 20px; transition: background-color .3s, color .3s; }
+      nav a:hover, nav a.active { background-color: #000; color: #fff; }
+      .dark-mode nav { background: rgba(30,30,30,.88); } .dark-mode nav a { color: #ccc; }
+      .dark-mode nav a:hover, .dark-mode nav a.active { background-color: #f0f0f0; color: #000; }
+      .dark-toggle { position: fixed; top: 20px; left: 30px; background: #111; color: #fff; border: none; box-shadow: 0 0 0 1px rgba(255,255,255,.45); padding: 8px 16px; border-radius: 30px; font: inherit; font-size: .9rem; cursor: pointer; z-index: 1001; }
+      .dark-mode .dark-toggle { background: #eee; color: #111; }
+
+      main { display: block; }
+      .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+      .band { padding: 88px 0 96px; position: relative; }
+      .on-ink { background: var(--ink); color: #fff; }
+      .on-neutral { background: var(--bg); color: var(--fg); transition: background .3s, color .3s; }
+      .eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 14px; }
+      .on-ink .eyebrow { color: var(--yellow); } .on-neutral .eyebrow { color: #7a6a00; } .dark-mode .on-neutral .eyebrow { color: var(--yellow); }
+      h1 { font-size: clamp(2.6rem, 7vw, 5.2rem); line-height: .98; font-weight: 800; letter-spacing: -.03em; }
+      h1 span { color: var(--yellow); }
+
+      .p-head { padding: 130px 0 100px; overflow: hidden; }
+      .p-head::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 12px; background: repeating-linear-gradient(90deg, var(--yellow) 0 26px, transparent 26px 46px); }
+      .p-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 44px; align-items: center; }
+      .lead { font-size: 1.15rem; line-height: 1.55; max-width: 44ch; margin-top: 22px; opacity: .94; }
+      .p-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; margin-top: 40px; max-width: 560px; border-top: 1px solid rgba(255,255,255,.3); }
+      .p-facts div { padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.3); }
+      .p-facts dt { font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--yellow); margin-bottom: 4px; }
+      .p-facts dd { font-size: .95rem; line-height: 1.4; }
+      .deck { position: relative; width: min(100%, 430px); aspect-ratio: 2 / 1.25; justify-self: center; }
+      .deck img { position: absolute; left: 0; top: 0; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 22px 44px rgba(0,0,0,.55); border: 6px solid #f4f1e8; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+      .deck img:nth-child(1) { transform: rotate(7deg) translate(30px, 56px); }
+      .deck img:nth-child(2) { transform: rotate(-5deg) translate(-12px, 28px); }
+      .deck img:nth-child(3) { transform: rotate(1deg); }
+      .deck:hover img:nth-child(1) { transform: rotate(11deg) translate(52px, 66px); }
+      .deck:hover img:nth-child(2) { transform: rotate(-9deg) translate(-30px, 30px); }
+
+      .big { font-size: clamp(1.35rem, 2.8vw, 2.1rem); line-height: 1.3; font-weight: 700; letter-spacing: -.01em; max-width: 32ch; }
+      .big em { font-style: normal; background: var(--yellow); color: #111; padding: 0 6px; border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+      .note { font-size: .95rem; margin-top: 18px; opacity: .85; max-width: 60ch; line-height: 1.55; }
+
+      .reel-band { background: var(--film); padding: 70px 0 90px; color: #fff; }
+      .reel-band .wrap { max-width: 1180px; }
+      .reel { position: relative; margin-top: 34px; padding: 0 38px; background: #09090b; border-radius: 6px; box-shadow: 0 30px 60px rgba(0,0,0,.6); }
+      .reel::before, .reel::after { content: ""; position: absolute; top: 0; bottom: 0; width: 16px; background: repeating-linear-gradient(to bottom, #2e2e34 0 14px, transparent 14px 30px); background-position: 0 8px; border-radius: 2px; }
+      .reel::before { left: 11px; } .reel::after { right: 11px; }
+      .frame { position: relative; line-height: 0; border-top: 3px solid #09090b; }
+      .frame:first-child { border-top: 0; padding-top: 14px; } .frame:last-child { padding-bottom: 14px; }
+      .frame video { width: 100%; height: auto; display: block; background: #111; }
+      .frame .no { position: absolute; left: 10px; bottom: 8px; font: 700 .72rem/1 "Montserrat", sans-serif; letter-spacing: .14em; color: var(--yellow); text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+      .frame:last-child .no { bottom: 22px; }
+      .frame:first-child .no { bottom: 8px; }
+      a:focus-visible, button:focus-visible, video:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+      footer { text-align: center; padding: 40px 20px 20px; font-size: .9rem; color: #666; font-weight: 500; user-select: none; }
+      .dark-mode footer { color: #bbb; }
+
+      @media (max-width: 800px) {
+        .band { padding: 64px 0 72px; } .p-head { padding: 112px 0 80px; }
+        .p-grid { grid-template-columns: 1fr; } .deck { margin-top: 28px; width: min(100%, 340px); }
+        .p-facts { grid-template-columns: 1fr; }
+        .reel { padding: 0 24px; } .reel::before { left: 5px; width: 12px; } .reel::after { right: 5px; width: 12px; }
       }
       @media (max-width: 600px) {
-        nav {
-          top: 10px;
-          right: 10px;
-          gap: 15px;
-          padding: 6px 14px;
-        }
-        nav a {
-          font-size: 0.9rem;
-          padding: 6px 10px;
-        }
-        .dark-toggle {
-          top: 10px;
-          left: 10px;
-          font-size: 0.85rem;
-          padding: 7px 13px;
-        }
+        nav { top: 10px; right: 10px; gap: 2px; padding: 4px 8px; } nav a { font-size: .75rem; padding: 6px 8px; letter-spacing: .06em; }
+        .dark-toggle { top: 10px; left: 10px; font-size: .85rem; padding: 7px 13px; }
       }
+      @media (prefers-reduced-motion: reduce) { .deck img { transition: none; } }
     </style>
-      <link rel="stylesheet" href="/assets/anim.css" />
-      <link rel="stylesheet" href="/assets/weather-tune.css" />
+    <link rel="stylesheet" href="/assets/weather-tune.css" />
     <link rel="stylesheet" href="/assets/project-nav.css" />
   </head>
   <body>
@@ -235,28 +112,49 @@
     </nav>
 
     <main>
-      <h1>Photography &amp; Video</h1>
-      <p class="description">
-        This collection showcases freelance projects regarding photography and video.
-      </p>
+      <header class="band p-head on-ink">
+        <div class="wrap p-grid">
+          <div>
+            <p class="eyebrow">Freelance projects</p>
+            <h1>Photography <span>&amp;</span> Video</h1>
+            <p class="lead">This collection showcases freelance projects regarding photography and video.</p>
+            <dl class="p-facts">
+              <div><dt>Type</dt><dd>Freelance projects</dd></div>
+              <div><dt>Medium</dt><dd>Photography and video</dd></div>
+              <div><dt>Format</dt><dd>Seven short animated montages</dd></div>
+              <div><dt>Work with me</dt><dd><a href="/contact/" style="text-decoration:underline;text-underline-offset:3px">Get in touch</a></dd></div>
+            </dl>
+          </div>
+          <div class="deck" aria-hidden="true">
+            <img src="project38/6.jpg" width="1200" height="600" alt="" loading="eager" />
+            <img src="project38/4.jpg" width="1200" height="600" alt="" loading="eager" />
+            <img src="project38/3.jpg" width="1200" height="600" alt="" loading="eager" />
+          </div>
+        </div>
+      </header>
 
-      <section class="gallery" aria-label="Photography and Videography">
-        <!-- Example of animated GIF previews -->
-        <video class="anim" data-src="project38/1.mp4" poster="project38/1.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="Photography and video project, animation 1"></video>
-        <video class="anim" data-src="project38/2.mp4" poster="project38/2.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="Photography and video project, animation 2"></video>
-        <video class="anim" data-src="project38/3.mp4" poster="project38/3.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="Photography and video project, animation 3"></video>
-        <video class="anim" data-src="project38/4.mp4" poster="project38/4.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="Photography and video project, animation 4"></video>
-        <video class="anim" data-src="project38/5.mp4" poster="project38/5.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="Photography and video project, animation 5"></video>
-        <video class="anim" data-src="project38/6.mp4" poster="project38/6.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="Photography and video project, animation 6"></video>
+      <section class="band on-neutral" style="padding-bottom:64px">
+        <div class="wrap">
+          <p class="eyebrow">The reel</p>
+          <p class="big">Seven short montages, from portraits to a garden hose, played <em>like a strip of film</em>.</p>
+          <p class="note">Each frame plays when it comes into view.</p>
+        </div>
+      </section>
 
-        <video class="anim" data-src="project38/7.mp4" poster="project38/7.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="Photography and video project, animation 7"></video>
+      <section class="reel-band" aria-label="Photography and video reel">
+        <div class="wrap">
+          <div class="reel">
+            <div class="frame"><video class="anim" data-src="project38/1.mp4" poster="project38/1.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="Opening title animation with the word Photography over footage of a corn field"></video><span class="no" aria-hidden="true">01</span></div>
+<div class="frame"><video class="anim" data-src="project38/2.mp4" poster="project38/2.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="A man in a purple jacket standing among tall corn plants at dusk"></video><span class="no" aria-hidden="true">02</span></div>
+<div class="frame"><video class="anim" data-src="project38/3.mp4" poster="project38/3.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="Black and white photographs: a cormorant on a rock, a view of a city through an arch and four portraits"></video><span class="no" aria-hidden="true">03</span></div>
+<div class="frame"><video class="anim" data-src="project38/4.mp4" poster="project38/4.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="Colour collage of portraits, a bridge with a lorry, flowers and beach scenes"></video><span class="no" aria-hidden="true">04</span></div>
+<div class="frame"><video class="anim" data-src="project38/5.mp4" poster="project38/5.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="Photographs of people watering a garden with a hose, in colour and black and white"></video><span class="no" aria-hidden="true">05</span></div>
+<div class="frame"><video class="anim" data-src="project38/6.mp4" poster="project38/6.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="Portraits of a pregnant woman in moody blue light and in a bright white glow"></video><span class="no" aria-hidden="true">06</span></div>
+<div class="frame"><video class="anim" data-src="project38/7.mp4" poster="project38/7.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="Four phone screens showing an Instagram profile and feed with photographs"></video><span class="no" aria-hidden="true">07</span></div>
+          </div>
+        </div>
       </section>
     </main>
-
-    <!-- Lightbox HTML -->
-    <div class="lightbox" id="lightbox">
-      <img src="" alt="Expanded view" />
-    </div>
 
     <div class="project-nav" role="navigation" aria-label="More projects">
       <div class="pn-row">
@@ -276,32 +174,12 @@
     <footer>© 2026 Bruno Reis</footer>
 
     <script>
-      // Dark Mode
       function toggleDarkMode() {
         document.body.classList.toggle("dark-mode");
-        localStorage.setItem(
-          "theme",
-          document.body.classList.contains("dark-mode") ? "dark" : "light"
-        );
+        try { localStorage.setItem("theme", document.body.classList.contains("dark-mode") ? "dark" : "light"); } catch (e) {}
       }
-      window.addEventListener("DOMContentLoaded", () => {
-        // Dark mode preference
-        if (localStorage.getItem("theme") !== "light") {
-          document.body.classList.add("dark-mode");
-        }
-
-        // Lightbox logic
-        const lightbox = document.getElementById("lightbox");
-        const lightboxImg = lightbox.querySelector("img");
-        document.querySelectorAll(".gallery img").forEach((img) => {
-          img.addEventListener("click", () => {
-            lightboxImg.src = img.src;
-            lightbox.classList.add("show");
-          });
-        });
-        lightbox.addEventListener("click", () => {
-          lightbox.classList.remove("show");
-        });
+      window.addEventListener("DOMContentLoaded", function () {
+        try { if (localStorage.getItem("theme") !== "light") document.body.classList.add("dark-mode"); } catch (e) {}
       });
     </script>
       <script src="/assets/lazy-video.js" defer></script>
