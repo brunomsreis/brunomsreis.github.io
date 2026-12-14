@@ -76,6 +76,21 @@
       .on-neutral { --brand: #0f6b48; } .on-neutral .eyebrow { color: var(--brand); } .dark-mode .on-neutral .eyebrow { color: var(--accent); }
       @media (max-width: 800px) { .hero { padding-top: 110px; } .hero .grid { grid-template-columns: 1fr; gap: 30px; } .banner { transform: none; } .shorts { grid-template-columns: repeat(2, 1fr); gap: 12px; } .short .play { width: 56px; height: 56px; } .short .n { font-size: 3.4rem; } }
       @media (prefers-reduced-motion: reduce) { .banner { transform: none; } .short .play { transition: none; } }
+      .social { background: #e9efe6; color: #0b2a1f; --accent: #0f6b48; }
+      .dark-mode .social { background: #0e1a14; color: #eee; --accent: #7be0a4; }
+      .social .eyebrow { color: #0f6b48; } .dark-mode .social .eyebrow { color: #7be0a4; }
+      .social h2 { margin-bottom: 8px; } .social .note { margin-bottom: 32px; }
+      .posts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+      .zoom { display: block; width: 100%; padding: 0; border: 0; border-radius: 12px; overflow: hidden; cursor: zoom-in; background: #222; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+      .zoom img { display: block; width: 100%; height: auto; transition: transform .6s ease; }
+      .zoom:hover img { transform: scale(1.04); }
+      .zoom:focus-visible { outline: 3px solid #ffed00; outline-offset: 3px; }
+      #lightbox { position: fixed; inset: 0; z-index: 2000; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.92); backdrop-filter: blur(6px); }
+      #lightbox.show { display: flex; }
+      #lightbox img { max-width: 94vw; max-height: 94vh; object-fit: contain; border-radius: 4px; }
+      #lbClose { position: absolute; top: 18px; right: 22px; background: rgba(255,255,255,.14); color: #fff; border: 0; width: 48px; height: 48px; border-radius: 50%; font-size: 1.6rem; cursor: pointer; }
+      @media (max-width: 800px) { .posts { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+      @media (prefers-reduced-motion: reduce) { .zoom img { transition: none; } }
     </style>
     <link rel="stylesheet" href="/assets/weather-tune.css"/>
     <link rel="stylesheet" href="/assets/project-nav.css"/>
@@ -108,7 +123,7 @@
               <div><dt>Company</dt><dd>Magellan Circle</dd></div>
               <div><dt>Year</dt><dd>2026</dd></div>
               <div><dt>My role</dt><dd>Graphic design and video</dd></div>
-              <div><dt>Deliverables</dt><dd>Digital banner, 300 &times; 600 px, and 9 short videos</dd></div>
+              <div><dt>Deliverables</dt><dd>Digital banner, 9 short videos and social media posts</dd></div>
               <div><dt>Website</dt><dd><a href="https://bioeconomy-at-textiles.com/" target="_blank" rel="noopener">bioeconomy-at-textiles.com</a></dd></div>
             </dl>
           </div>
@@ -135,6 +150,20 @@
         </div>
       </section>
 
+      <section class="band social" aria-label="be@t social media posts">
+        <div class="wrap">
+          <p class="eyebrow">Social media</p>
+          <h2>Posts for the project&rsquo;s channels.</h2>
+          <p class="note">Results, technologies, workshop programme and save the date. Tap a post to enlarge it. The posts are in Portuguese.</p>
+          <div class="posts">
+            <button type="button" class="zoom" data-full="beat/social-01.jpg" aria-label="Enlarge post 1"><img src="beat/social-01.jpg" width="1080" height="1350" alt="be@t social post about technologies: text on the innovative supports made by 3D printing and eucalyptus wood, beside a misty eucalyptus forest with the be@t at-sign" loading="lazy" /></button>
+            <button type="button" class="zoom" data-full="beat/social-02.jpg" aria-label="Enlarge post 2"><img src="beat/social-02.jpg" width="1080" height="1350" alt="be@t results post: a lamp made with bio-based material on a wooden table, with the be@t logo and partner logos" loading="lazy" /></button>
+            <button type="button" class="zoom" data-full="beat/social-03.jpg" aria-label="Enlarge post 3"><img src="beat/social-03.jpg" width="1080" height="1350" alt="be@t workshop programme post: Do Conhecimento à Circularidade, 3 March, 14:30 to 17:30 at CITEVE in Famalicão, with the schedule of talks" loading="lazy" /></button>
+            <button type="button" class="zoom" data-full="beat/social-04.jpg" aria-label="Enlarge post 4"><img src="beat/social-04.jpg" width="1080" height="1350" alt="be@t save the date post for the workshop Do Conhecimento à Circularidade, 3 March, 14:30 to 17:30 at CITEVE in Famalicão" loading="lazy" /></button>
+          </div>
+        </div>
+      </section>
+
       <section class="band on-neutral">
         <div class="wrap">
           <p class="eyebrow">Note</p>
@@ -142,6 +171,8 @@
         </div>
       </section>
     </main>
+
+    <div id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image"><button type="button" id="lbClose" aria-label="Close">&times;</button><img src="" alt="" /></div>
 
     <div class="project-nav" role="navigation" aria-label="More projects">
       <div class="pn-row">
@@ -164,6 +195,11 @@
       function toggleDarkMode(){document.body.classList.toggle("dark-mode");try{localStorage.setItem("theme",document.body.classList.contains("dark-mode")?"dark":"light");}catch(e){}}
       window.addEventListener("DOMContentLoaded",function(){
         try{if(localStorage.getItem("theme")!=="light")document.body.classList.add("dark-mode");}catch(e){}
+        var lb=document.getElementById("lightbox"),img=lb.querySelector("img"),btn=document.getElementById("lbClose"),opener=null;
+        function closeLb(){lb.classList.remove("show");document.body.style.overflow="";if(opener)opener.focus();}
+        document.querySelectorAll(".zoom").forEach(function(z){z.addEventListener("click",function(){opener=z;img.src=z.getAttribute("data-full");img.alt=z.querySelector("img").alt;lb.classList.add("show");document.body.style.overflow="hidden";btn.focus();});});
+        lb.addEventListener("click",closeLb);
+        document.addEventListener("keydown",function(e){if(e.key==="Escape"&&lb.classList.contains("show"))closeLb();});
         document.querySelectorAll(".short button[data-yt]").forEach(function(b){
           b.addEventListener("click",function(){
             var f=document.createElement("iframe");
