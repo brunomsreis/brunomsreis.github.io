@@ -22,85 +22,70 @@
     <link rel="stylesheet" href="/assets/fonts.css" />
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      body { font-family: "Montserrat", sans-serif; background: #fff; color: #111; overflow-x: hidden; transition: background 0.3s, color 0.3s; }
-      a { text-decoration: none; color: inherit; }
-      nav {
-        position: fixed; top: 20px; right: 30px; background: rgba(255, 255, 255, 0.85);
-        backdrop-filter: blur(8px); border-radius: 30px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        z-index: 1000; padding: 8px 20px; font-weight: 600; display: flex; gap: 30px;
-        transition: background 0.3s, color 0.3s;
-      }
-      nav a { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.1em; color: #111; padding: 8px 12px; border-radius: 20px; transition: background-color 0.3s, color 0.3s; }
+      :root { --bg: #fff; --fg: #111; --muted: #555; --yellow: #ffed00; --accent:#8fe3a8; }
+      body.dark-mode { --bg: #121212; --fg: #f0f0f0; --muted: #bbb; }
+      body { font-family: "Montserrat", sans-serif; background: var(--bg); color: var(--fg); overflow-x: hidden; transition: background .3s, color .3s; }
+      a { color: inherit; text-decoration: none; }
+      nav { position: fixed; top: 20px; right: 30px; background: rgba(255,255,255,.88); backdrop-filter: blur(8px); border-radius: 30px; box-shadow: 0 4px 12px rgba(0,0,0,.18); z-index: 1000; padding: 8px 20px; font-weight: 600; display: flex; gap: 30px; }
+      nav a { font-size: 1rem; text-transform: uppercase; letter-spacing: .1em; color: #111; padding: 8px 12px; border-radius: 20px; transition: background-color .3s, color .3s; }
       nav a:hover, nav a.active { background-color: #000; color: #fff; }
-      main { max-width: 1100px; margin: 100px auto 120px; padding: 0 20px; }
-      h1 { font-weight: 700; font-size: 2.8rem; margin-bottom: 15px; color: #111; transition: color 0.3s; }
-      h2 { font-weight: 700; font-size: 1.5rem; margin: 64px 0 14px; color: #1d7a5c; }
-      h2::after { content: ""; display: block; width: 56px; height: 4px; margin-top: 10px; background: #6eba70; border-radius: 2px; }
-      p, li, dd { line-height: 1.6; }
-      .description { font-size: 1.2rem; color: #555; margin-bottom: 32px; line-height: 1.5; max-width: 760px; transition: color 0.3s; }
-      .text { font-size: 1rem; color: #333; max-width: 760px; margin-bottom: 14px; }
-
-      .hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; align-items: center; margin-bottom: 8px; }
-      .hero-photo { margin: 0; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
-      .hero-photo img { width: 100%; height: auto; display: block; }
-      .mosaic.mosaic-wide { grid-template-columns: repeat(2, 1fr); }
-      dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 10px 22px; font-size: 1rem; }
-      dl.facts dt { font-weight: 700; color: #1d7a5c; }
-      dl.facts dd { color: #333; }
-      dl.facts dd a { text-decoration: underline; text-underline-offset: 3px; }
-
-      /* Gallery: natural proportions, masonry columns */
-      .mosaic { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
-      .tile {
-        display: block; width: 100%; margin: 0; padding: 0; border: 0;
-        background: #ddd; overflow: hidden; cursor: zoom-in; border-radius: 12px;
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
-      }
-      .tile img { width: 100%; height: auto; display: block; transition: transform 0.6s ease; }
-      .tile:hover img, .tile:focus-visible img { transform: scale(1.04); }
-      .tile:focus-visible { outline: 3px solid #1d7a5c; outline-offset: 3px; }
-
-      figure.fig { margin: 22px 0 0; }
-      figure.fig img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid rgba(0, 0, 0, 0.1); }
-      figure.fig figcaption { font-size: 0.85rem; color: #555; margin-top: 8px; max-width: 760px; }
-      .skills { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
-      .skills li { border: 1px solid #ddd; border-radius: 14px; padding: 18px; font-size: 0.95rem; color: #222; }
-      .skills strong { display: block; margin-bottom: 6px; color: #1d7a5c; font-size: 1rem; }
-      footer { text-align: center; padding: 40px 20px 20px; font-size: 0.9rem; color: #666; font-weight: 500; user-select: none; transition: color 0.3s; }
-      .dark-toggle { position: fixed; top: 20px; left: 30px; background: #111; color: #fff; border: none; padding: 8px 16px; border-radius: 30px; font-size: 0.9rem; cursor: pointer; z-index: 1001; transition: background 0.3s, color 0.3s; }
-      .dark-mode .dark-toggle { background: #eee; color: #111; }
-      .dark-mode { background: #121212; color: #f0f0f0; }
-      .dark-mode nav { background: rgba(30, 30, 30, 0.85); }
-      .dark-mode nav a { color: #ccc; }
+      .dark-mode nav { background: rgba(30,30,30,.88); } .dark-mode nav a { color: #ccc; }
       .dark-mode nav a:hover, .dark-mode nav a.active { background-color: #f0f0f0; color: #000; }
-      .dark-mode h1 { color: #a6dcae; }
-      .dark-mode h2 { color: #bfe6c9; }
-      .dark-mode .description { color: #bbb; }
-      .dark-mode .text, .dark-mode dl.facts dd { color: #ddd; }
-      .dark-mode dl.facts dt { color: #bfe6c9; }
+      .dark-toggle { position: fixed; top: 20px; left: 30px; background: #111; color: #fff; border: none; box-shadow: 0 0 0 1px rgba(255,255,255,.45); padding: 8px 16px; border-radius: 30px; font: inherit; font-size: .9rem; cursor: pointer; z-index: 1001; }
+      .dark-mode .dark-toggle { background: #eee; color: #111; }
+      main { display: block; }
+      .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+      .band { padding: 88px 0 96px; position: relative; }
+      .on-neutral { background: var(--bg); color: var(--fg); transition: background .3s, color .3s; }
+      .eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 14px; }
+      h1 { font-size: clamp(2.6rem, 7vw, 5.4rem); line-height: .98; font-weight: 800; letter-spacing: -.03em; }
+      h2 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); line-height: 1.12; font-weight: 800; letter-spacing: -.02em; max-width: 24ch; }
+      .lead { font-size: 1.15rem; line-height: 1.55; max-width: 46ch; margin-top: 22px; opacity: .94; }
+      .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; margin-top: 38px; max-width: 580px; border-top: 1px solid rgba(255,255,255,.35); }
+      .facts div { padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.35); }
+      .facts dt { font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 4px; color: var(--accent); }
+      .facts dd { font-size: .95rem; line-height: 1.4; }
+      .big { font-size: clamp(1.35rem, 2.8vw, 2.1rem); line-height: 1.3; font-weight: 700; letter-spacing: -.01em; max-width: 30ch; }
+      .big em { font-style: normal; background: var(--accent); color: #111; padding: 0 6px; border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+      .note { font-size: .95rem; margin-top: 18px; opacity: .88; max-width: 60ch; line-height: 1.55; }
+      .copy p { line-height: 1.7; font-size: 1rem; } .copy p + p { margin-top: 18px; }
+      a:focus-visible, button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+      .on-neutral a:focus-visible, .on-neutral button:focus-visible { outline-color: #111; } .dark-mode .on-neutral a:focus-visible, .dark-mode .on-neutral button:focus-visible { outline-color: var(--yellow); }
+      footer { text-align: center; padding: 40px 20px 20px; font-size: .9rem; color: #666; font-weight: 500; user-select: none; }
       .dark-mode footer { color: #bbb; }
-      .dark-mode figure.fig img { border-color: #333; }
-      .dark-mode figure.fig figcaption { color: #bbb; }
-      .dark-mode .skills li { border-color: #444; color: #e6e6e6; }
-      .dark-mode .skills strong { color: #bfe6c9; }
-      .dark-mode .tile { background: #2a2a2a; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5); }
-
-      /* Videos: YouTube loads only after click */
-      .videos { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: center; margin-top: 18px; }
-      .vid { border-radius: 14px; overflow: hidden; background: #14543f; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14); }
-      .vid.wide { flex: 1 1 300px; max-width: 520px; aspect-ratio: 16 / 9; }
-      .vid.tall { flex: 0 1 240px; max-width: 240px; aspect-ratio: 9 / 16; }
-      .vid button, .vid iframe { width: 100%; height: 100%; border: 0; display: block; }
-      .vid button {
-        cursor: pointer; background: #1d7a5c; color: #fff; font: inherit; font-weight: 700; padding: 16px;
-        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center;
-        transition: background 0.2s;
+      @media (max-width: 800px) { .band { padding: 64px 0 72px; } .facts { grid-template-columns: 1fr; } }
+      @media (max-width: 600px) {
+        nav { top: 10px; right: 10px; gap: 2px; padding: 4px 8px; } nav a { font-size: .75rem; padding: 6px 8px; letter-spacing: .06em; }
+        .dark-toggle { top: 10px; left: 10px; font-size: .85rem; padding: 7px 13px; }
       }
-      .vid button:hover { background: #2a9170; }
-      .vid button .play { font-size: 2.4rem; line-height: 1; color: #6eba70; }
-      .vid button small { font-weight: 400; opacity: 0.8; }
-      .vid button:focus-visible { outline: 3px solid #6eba70; outline-offset: -6px; }
 
+      .hero { background: linear-gradient(150deg, #0e4d3a 0%, #1f8a5b 65%, #3cae74 100%); color: #fff; padding-top: 130px; overflow: hidden; --accent: #d6ff8a; }
+      .hero .grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+      .hero .eyebrow, .hero .facts dt { color: var(--accent); }
+      .hero h1 { font-size: clamp(2.8rem, 8vw, 6rem); }
+      .hero .facts { max-width: none; }
+      .hero .facts a { text-decoration: underline; text-underline-offset: 3px; }
+      .cover { margin: 0; border-radius: 18px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.4); transform: rotate(2deg); background: #1f8a5b; }
+      .cover img { display: block; width: 100%; height: auto; }
+      .on-neutral { --brand: #1f8a5b; }
+      .on-neutral .eyebrow { color: var(--brand); } .dark-mode .on-neutral .eyebrow { color: var(--accent); }
+      .on-neutral .big em { color: #111; }
+      .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+      .cols .big { max-width: none; }
+      .steps-band { background: #d6ff8a; color: #0b3326; }
+      .steps-band .eyebrow { color: #0b3326; }
+      .steps { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 32px; }
+      .steps li { border-top: 3px solid #0b3326; padding-top: 14px; line-height: 1.55; font-size: .98rem; }
+      .steps strong { display: block; font-size: 1.15rem; margin-bottom: 6px; }
+      .book { background: #0b1f18; color: #fff; --accent: #d6ff8a; }
+      .book .eyebrow { color: #d6ff8a; } .book h2 { margin-bottom: 8px; } .book .note { margin-bottom: 32px; }
+      .mosaic { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .tile { position: relative; display: block; padding: 0; border: 0; background: #1f8a5b; overflow: hidden; cursor: zoom-in; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+      .tile:first-child { grid-column: 1 / -1; }
+      .tile:nth-child(2) { grid-column: 1 / -1; width: calc(50% - 8px); justify-self: center; }
+      .tile img { width: 100%; height: auto; display: block; transition: transform .6s ease; }
+      .tile:hover img, .tile:focus-visible img { transform: scale(1.03); }
+      .tile:focus-visible { outline: 3px solid #ffed00; outline-offset: 3px; }
       /* Lightbox */
       #lightbox {
         position: fixed; inset: 0; z-index: 2000; display: none;
@@ -125,24 +110,16 @@
       #lbPrev { left: 18px; top: 50%; transform: translateY(-50%); }
       #lbNext { right: 18px; top: 50%; transform: translateY(-50%); }
 
+      
       @media (max-width: 800px) {
-        .hero { grid-template-columns: 1fr; }
-        .mosaic { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-        h1 { font-size: 2.2rem; }
-        .description { font-size: 1.05rem; }
-        #lbPrev, #lbNext { top: auto; bottom: 18px; transform: none; }
-        #lbPrev { left: 28%; }
-        #lbNext { right: 28%; }
+        .hero { padding-top: 110px; } .hero .grid, .cols { grid-template-columns: 1fr; gap: 30px; }
+        .cover { transform: none; } .mosaic { grid-template-columns: 1fr; } .tile:nth-child(2) { width: 100%; }
+        #lbPrev, #lbNext { top: auto; bottom: 18px; transform: none; } #lbPrev { left: 28%; } #lbNext { right: 28%; }
       }
-      @media (max-width: 600px) {
-        nav { top: 10px; right: 10px; gap: 2px; padding: 4px 8px; }
-        nav a { font-size: 0.75rem; padding: 6px 8px; letter-spacing: 0.06em; }
-        .dark-toggle { top: 10px; left: 10px; font-size: 0.85rem; padding: 7px 13px; }
-      }
-      @media (prefers-reduced-motion: reduce) { .tile img { transition: none; } }
+      @media (prefers-reduced-motion: reduce) { .tile img { transition: none; } .cover { transform: none; } }
     </style>
-      <link rel="stylesheet" href="/assets/weather-tune.css" />
-    <link rel="stylesheet" href="/assets/project-nav.css" />
+    <link rel="stylesheet" href="/assets/weather-tune.css"/>
+    <link rel="stylesheet" href="/assets/project-nav.css"/>
   </head>
   <body>
     <script>try{if(localStorage.getItem('theme')!=='light')document.body.classList.add('dark-mode')}catch(e){}</script>
@@ -162,40 +139,60 @@
     </nav>
 
     <main>
-      <h1>Clean Air Detective</h1>
-      <p class="description">A children&rsquo;s infographic on air pollution from transport, made for PAREMPI, a European research project.</p>
+      <header class="band hero">
+        <div class="wrap grid">
+          <div>
+            <p class="eyebrow">Infographic design · PAREMPI</p>
+            <h1>Clean Air<br />Detective</h1>
+            <p class="lead">A children&rsquo;s infographic on air pollution from transport, made for PAREMPI, a European research project.</p>
+            <dl class="facts">
+              <div><dt>Company</dt><dd>Magellan Circle</dd></div>
+              <div><dt>My role</dt><dd>Infographic design</dd></div>
+              <div><dt>Year</dt><dd>2026</dd></div>
+              <div><dt>Website</dt><dd><a href="https://parempi.eu" target="_blank" rel="noopener">parempi.eu</a></dd></div>
+              <div style="grid-column:1/-1"><dt>Deliverables</dt><dd>Children&rsquo;s infographic brochure, with a cover and an inside spread</dd></div>
+            </dl>
+          </div>
+          <figure class="cover"><img src="parempi-clean-air-detective/p2.jpg" width="2200" height="1700" fetchpriority="high" alt="Cover of the Clean Air Detective brochure with a girl holding a magnifying glass in front of the Earth, a QR code and the PAREMPI logo on a green background" /></figure>
+        </div>
+      </header>
 
-      <div class="hero">
-        <figure class="hero-photo"><img src="parempi-clean-air-detective/p2.jpg" width="2200" height="1700" fetchpriority="high" alt="Cover of the Clean Air Detective brochure with a girl holding a magnifying glass in front of the Earth, a QR code and the PAREMPI logo on a green background" /></figure>
-        <dl class="facts">
-          <dt>Project</dt><dd>PAREMPI</dd>
-          <dt>Company</dt><dd>Magellan Circle</dd>
-          <dt>My role</dt><dd>Infographic design</dd>
-          <dt>Deliverables</dt><dd>Children&rsquo;s infographic brochure, with a cover and an inside spread</dd>
-          <dt>Year</dt><dd>2026</dd>
-          <dt>Website</dt><dd><a href="https://parempi.eu" target="_blank" rel="noopener">parempi.eu</a></dd>
-        </dl>
-      </div>
+      <section class="band on-neutral">
+        <div class="wrap cols">
+          <div>
+            <p class="eyebrow">The challenge</p>
+            <p class="big">Technical research, explained to children <em>without losing the facts</em>.</p>
+          </div>
+          <div class="copy"><p>The project&rsquo;s research on how traffic emissions affect health is technical. The brochure had to explain it to children without losing the facts, and to leave them with things they can do.</p></div>
+        </div>
+      </section>
 
-      <h2>The challenge</h2>
-      <p class="text">The project&rsquo;s research on how traffic emissions affect health is technical. The brochure had to explain it to children without losing the facts, and to leave them with things they can do.</p>
+      <section class="band steps-band">
+        <div class="wrap">
+          <p class="eyebrow">What I did</p>
+          <h2>A journey in five steps, with a detective to follow.</h2>
+          <ul class="steps">
+            <li><strong>A journey in five steps</strong>The inside spread follows a path from where pollution comes from to what everyone can do about it, with one illustration for each step.</li>
+            <li><strong>A character to follow</strong>A young detective with a magnifying glass guides the reader, and appears again on the cover.</li>
+            <li><strong>The project&rsquo;s identity</strong>The brochure follows the green identity of PAREMPI and includes the QR codes and the European Union funding notice.</li>
+          </ul>
+        </div>
+      </section>
 
-      <h2>What I did</h2>
-      <ul class="skills">
-        <li><strong>A journey in five steps</strong>The inside spread follows a path from where pollution comes from to what everyone can do about it, with one illustration for each step.</li>
-        <li><strong>A character to follow</strong>A young detective with a magnifying glass guides the reader, and appears again on the cover.</li>
-        <li><strong>The project&rsquo;s identity</strong>The brochure follows the green identity of PAREMPI and includes the QR codes and the European Union funding notice.</li>
-      </ul>
-
-      <h2>The brochure</h2>
-      <p class="text">Tap a page to enlarge it.</p>
-      <section class="mosaic mosaic-wide" aria-label="Clean Air Detective brochure">
-        <button type="button" class="tile" data-index="0" aria-label="Enlarge: Inside spread">
+      <section class="band book">
+        <div class="wrap">
+          <p class="eyebrow">The brochure</p>
+          <h2>Inside spread and cover.</h2>
+          <p class="note">Tap a page to enlarge it.</p>
+          <div class="mosaic" role="group" aria-label="Clean Air Detective brochure">
+            <button type="button" class="tile" data-index="0" aria-label="Enlarge: Inside spread">
           <img src="parempi-clean-air-detective/p1-thumb.jpg" width="800" height="618" loading="lazy" alt="Landscape children&rsquo;s infographic titled Clean Air Detective, a discovery journey in five steps on air pollution from transport, with illustrations of the lungs, a city and solutions for everyone" />
         </button>
-        <button type="button" class="tile" data-index="1" aria-label="Enlarge: Cover">
+            <button type="button" class="tile" data-index="1" aria-label="Enlarge: Cover">
           <img src="parempi-clean-air-detective/p2-thumb.jpg" width="800" height="618" loading="lazy" alt="Cover of the Clean Air Detective brochure with a girl holding a magnifying glass in front of the Earth, a QR code and the PAREMPI logo" />
         </button>
+          </div>
+        </div>
       </section>
     </main>
 
