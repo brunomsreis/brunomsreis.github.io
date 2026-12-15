@@ -113,9 +113,18 @@
         .dark-toggle { top: 10px; left: 10px; font-size: .85rem; padding: 7px 13px; }
       }
       @media (prefers-reduced-motion: reduce) { .deck img, .arrows button { transition: none; } .rail { scroll-behavior: auto; } }
+      .book-wrap { margin-top: 38px; } .bk-copy { max-width: 66ch; line-height: 1.6; margin-top: 18px; opacity: .92; }
+      .bk-copy em { font-style: normal; font-weight: 700; color: var(--teal); }
+      .map { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
+      .map li { border-top: 3px solid var(--teal); padding-top: 14px; font-size: .95rem; line-height: 1.55; }
+      .map span { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--teal); margin-bottom: 6px; }
+      .map b { display: block; font-size: 1.1rem; margin-bottom: 6px; }
+      .map em { display: block; margin-top: 8px; font-style: normal; font-weight: 700; color: var(--teal); }
+      @media (max-width: 800px) { .map { grid-template-columns: 1fr; } }
     </style>
       <link rel="stylesheet" href="/assets/weather-tune.css" />
     <link rel="stylesheet" href="/assets/project-nav.css" />
+    <link rel="stylesheet" href="/assets/flipbook.css" />
   </head>
   <body>
     <script>try{if(localStorage.getItem('theme')!=='light')document.body.classList.add('dark-mode')}catch(e){}</script>
@@ -162,6 +171,22 @@
           <p class="eyebrow">The challenge</p>
           <p class="big">Green finance is full of acronyms, programmes and criteria. The carousel had to make it <em>clear enough to scan on a phone</em>, and useful enough to act on.</p>
           <p class="note">SMEs in industry rarely have time to read about it. The carousel is written in Portuguese.</p>
+        </div>
+      </section>
+
+      <section class="band on-ink" id="guide">
+        <div class="wrap">
+          <p class="eyebrow">The source</p>
+          <h2>From a 51-page guide to a 15-slide carousel.</h2>
+          <p class="bk-copy">The carousel distils the <em>Guia para o Financiamento Verde</em>, a 51-page guide written by Magellan Circle for TransformEC (January 2026). Turn the pages to read the full document, then see below how its sections became the three chapters. The guide is written in Portuguese.</p>
+          <div class="book-wrap">
+            <div class="flipbook" data-src="transformec/guide/%n.jpg" data-count="52" data-alt="guide-alts" data-label="Guia para o Financiamento Verde"></div>
+          </div>
+          <ol class="map">
+            <li><span>Chapter 01 &middot; Understand</span><b>Section 3, pages 7 to 12</b>What green finance is, the EU rules and frameworks, and which SME investments count as green.<em>6 slides</em></li>
+            <li><span>Chapter 02 &middot; Choose</span><b>Section 4, pages 13 to 35</b>The map of European and national programmes: Horizonte Europa, LIFE, Innovation Fund, InvestEU, Portugal 2030, PEPAC and Sustentável 2030.<em>5 slides</em></li>
+            <li><span>Chapter 03 &middot; Apply</span><b>Sections 5 and 6, pages 36 to 43</b>How to prepare the company and the application, how to manage funded projects and the most common mistakes.<em>4 slides</em></li>
+          </ol>
         </div>
       </section>
 
@@ -467,6 +492,8 @@
         });
       });
     </script>
+    <script type="application/json" id="guide-alts">["Cover of the Guia para o Financiamento Verde, TransformEC: Inovação Circular para um Futuro Competitivo, by Magellan Circle, January 2026", "Index", "Index of figures", "1. Sumário Executivo", "2. Introdução", "2. Introdução", "3.1 O que é o Financiamento Verde", "3.2 Regras e referenciais da UE e internacionais", "3.2 Regras e referenciais da UE e internacionais", "3.2 Regras e referenciais da UE e internacionais", "3.3 Investimentos verdes numa PME", "3.3 Investimentos verdes numa PME", "4. Mapa de oportunidades de financiamento verde para PME", "4.1 Programas Europeus", "Programa Horizonte Europa", "Programa Horizonte Europa", "Programa Horizonte Europa", "Programa LIFE", "Programa LIFE", "Programa LIFE", "Programa Innovation Fund", "Programa Innovation Fund", "Programa Innovation Fund", "Programa InvestEU", "Programa InvestEU", "4.2 Programas Nacionais", "4.2 Programas Nacionais", "Portugal 2030", "Portugal 2030", "Portugal 2030", "Portugal 2030", "PEPAC", "PEPAC", "PEPAC", "Sustentável 2030", "5.1 Identificar e priorizar investimentos verdes", "5.2 Enquadrar o projeto nos programas de financiamento", "5.3 Preparar a candidatura", "5.3 Preparar a candidatura", "5.3 Preparar a candidatura", "6.1 e 6.2 Gestão e acompanhamento de projetos financiados", "6.1 e 6.2 Gestão e acompanhamento de projetos financiados", "6.3 Erros mais comuns e como os evitar", "7. Bibliografia", "7. Bibliografia", "7. Bibliografia", "Anexo A, conceitos relevantes", "Anexo A, conceitos relevantes", "Anexo A, conceitos relevantes", "Anexo A, conceitos relevantes", "Anexo A, conceitos relevantes", "Blank page"]</script>
+    <script src="/assets/flipbook.js" defer></script>
     <script src="/assets/fun.js" defer></script>
 </body>
 </html>
