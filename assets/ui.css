@@ -71,7 +71,7 @@ body.dark-mode:has(.hero) { background: #121212; }
 
 .hero-photo { position: relative; margin: 0; justify-self: center; width: 100%; max-width: 360px; }
 .hero-frame {
-  aspect-ratio: 4 / 5; overflow: hidden; background: #000;
+  aspect-ratio: 4 / 5; overflow: hidden; background: #ffe14d;
   border-radius: 999px 999px 22px 22px; display: flex; align-items: flex-end;
 }
 .dark-mode .hero-frame { box-shadow: 0 0 0 1px #3a3a3a; }
