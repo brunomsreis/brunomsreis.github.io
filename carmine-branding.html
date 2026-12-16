@@ -77,6 +77,18 @@
 
       .book-wrap { margin-top: 38px; }
       .bk-copy { max-width: 62ch; line-height: 1.6; margin-top: 18px; opacity: .92; }
+
+      #social.band { padding: 60px 0 64px; }
+      .soc { list-style: none; display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-top: 30px; }
+      .sz { display: block; width: 100%; padding: 0; border: 0; background: #22254e; border-radius: 10px; overflow: hidden; cursor: zoom-in; line-height: 0; box-shadow: 0 6px 14px rgba(21,26,61,.22); transition: transform .25s, box-shadow .25s; }
+      .sz:hover { transform: translateY(-3px); box-shadow: 0 12px 22px rgba(21,26,61,.3); }
+      .sz img { width: 100%; height: auto; display: block; }
+      #lightbox { position: fixed; inset: 0; z-index: 2000; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: rgba(8,10,28,.94); backdrop-filter: blur(6px); }
+      #lightbox.show { display: flex; }
+      #lightbox img { max-width: min(92vw, 82vh); max-height: 82vh; border-radius: 6px; }
+      #lbCap { color: #fff; font-size: .9rem; font-weight: 600; letter-spacing: .02em; }
+      #lightbox button { position: absolute; background: rgba(255,255,255,.14); color: #fff; border: 0; width: 48px; height: 48px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; }
+      #lbClose { top: 18px; right: 22px; } #lbPrev { left: 18px; top: 50%; } #lbNext { right: 18px; top: 50%; }
       a:focus-visible, button:focus-visible, video:focus-visible { outline: 3px solid #ffed00; outline-offset: 3px; }
       footer { text-align: center; padding: 40px 20px 20px; font-size: .9rem; color: #666; font-weight: 500; user-select: none; }
       .dark-mode footer { color: #bbb; }
@@ -85,6 +97,9 @@
         .band { padding: 64px 0 72px; } .c-head { padding: 112px 0 80px; }
         .c-grid { grid-template-columns: 1fr; } .logo-card { max-width: 340px; margin-top: 10px; }
         .steps { grid-template-columns: 1fr; gap: 28px; } .c-facts { grid-template-columns: 1fr; }
+        .soc { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; padding-bottom: 10px; margin-right: -20px; padding-right: 20px; }
+        .soc li { flex: 0 0 132px; scroll-snap-align: start; }
+        #lbPrev { left: 8px; } #lbNext { right: 8px; }
         .swatches { grid-template-columns: repeat(2, 1fr); } .sw:nth-child(5) { grid-column: span 2; }
       }
       @media (max-width: 600px) {
@@ -171,6 +186,30 @@
         </div>
       </section>
 
+      <section class="band on-light" id="social">
+        <div class="wrap">
+          <p class="eyebrow">Social media</p>
+          <h2>The identity on the feed.</h2>
+          <p class="note">A set of square posts built on the same system: the &lsquo;Meet the Partner&rsquo; series for the consortium, layout explorations, and templates for events, workshops and facts. Click any post to enlarge it.</p>
+          <ul class="soc" aria-label="CarMine social media posts">
+            <li><button type="button" class="sz" data-full="carmine-branding/social/01.jpg" data-cap="Meet the Partner: INEGI"><img src="carmine-branding/social/01-t.jpg" width="320" height="320" loading="lazy" alt="Meet the Partner post for INEGI, with a quote from Teresa Mata, Principal Investigator, on leading work package 7." /></button></li>
+            <li><button type="button" class="sz" data-full="carmine-branding/social/02.jpg" data-cap="Meet the Partner: Veolia"><img src="carmine-branding/social/02-t.jpg" width="320" height="320" loading="lazy" alt="Meet the Partner post for Veolia, with a quote from Tiago Filipe Duarte, Director of Waste Management, on dismantling and sorting end-of-life electric vehicles." /></button></li>
+            <li><button type="button" class="sz" data-full="carmine-branding/social/03.jpg" data-cap="Meet the Partner: LNEG"><img src="carmine-branding/social/03-t.jpg" width="320" height="320" loading="lazy" alt="Meet the Partner post for LNEG, with a quote from Carlos Nogueira, Senior Investigator, on hydrometallurgical innovation." /></button></li>
+            <li><button type="button" class="sz" data-full="carmine-branding/social/04.jpg" data-cap="Meet the Partner: Battery Cluster Portugal"><img src="carmine-branding/social/04-t.jpg" width="320" height="320" loading="lazy" alt="Meet the Partner post for Battery Cluster Portugal, with a quote from Diogo Fula, General Director, on clustering activities." /></button></li>
+            <li><button type="button" class="sz" data-full="carmine-branding/social/05.jpg" data-cap="Meet the Partner: Magellan Circle"><img src="carmine-branding/social/05-t.jpg" width="320" height="320" loading="lazy" alt="Meet the Partner post for Magellan Circle, with a quote from Andrea Hržić on communication and dissemination." /></button></li>
+            <li><button type="button" class="sz" data-full="carmine-branding/social/06.jpg" data-cap="Meet the Partner: Circularise"><img src="carmine-branding/social/06-t.jpg" width="320" height="320" loading="lazy" alt="Meet the Partner post for Circularise, with a quote from Daniel Gregory, Research Manager, on the passport for recovered materials." /></button></li>
+            <li><button type="button" class="sz" data-full="carmine-branding/social/07.jpg" data-cap="Meet the Partner: UNE"><img src="carmine-branding/social/07-t.jpg" width="320" height="320" loading="lazy" alt="Meet the Partner post for UNE, the Spanish standardisation body, with a quote from Javier López on standardisation." /></button></li>
+            <li><button type="button" class="sz" data-full="carmine-branding/social/08.jpg" data-cap="Meet the Partner: Veolia (industrial scale-up)"><img src="carmine-branding/social/08-t.jpg" width="320" height="320" loading="lazy" alt="Meet the Partner post for Veolia, with a quote from Xavier Chaucherie, Director Innovation and Processes, on scaling up LFP battery recycling." /></button></li>
+            <li><button type="button" class="sz" data-full="carmine-branding/social/09.jpg" data-cap="Layout exploration: logo and quote"><img src="carmine-branding/social/09-t.jpg" width="320" height="320" loading="lazy" alt="Layout exploration of the Meet the Partner post with the partner logo on a white shape and a single quote." /></button></li>
+            <li><button type="button" class="sz" data-full="carmine-branding/social/10.jpg" data-cap="Layout exploration: portrait and logo"><img src="carmine-branding/social/10-t.jpg" width="320" height="320" loading="lazy" alt="Layout exploration of the Meet the Partner post with a large circular portrait and the partner logo in a smaller circle." /></button></li>
+            <li><button type="button" class="sz" data-full="carmine-branding/social/11.jpg" data-cap="Layout exploration: green ring"><img src="carmine-branding/social/11-t.jpg" width="320" height="320" loading="lazy" alt="Layout exploration of the Meet the Partner post with the portrait inside a green ring next to the partner logo." /></button></li>
+            <li><button type="button" class="sz" data-full="carmine-branding/social/12.jpg" data-cap="Template: event"><img src="carmine-branding/social/12-t.jpg" width="320" height="320" loading="lazy" alt="Social media template for a conference or event, with a photo in a circle, a headline, body text and a Read more button." /></button></li>
+            <li><button type="button" class="sz" data-full="carmine-branding/social/13.jpg" data-cap="Template: workshop invitation"><img src="carmine-branding/social/13-t.jpg" width="320" height="320" loading="lazy" alt="Social media template for a workshop invitation, with date, time and place in a green pill and a Register now button over a battery photo." /></button></li>
+            <li><button type="button" class="sz" data-full="carmine-branding/social/14.jpg" data-cap="Template: Did you know?"><img src="carmine-branding/social/14-t.jpg" width="320" height="320" loading="lazy" alt="Social media template for a Did you know? fact, with two overlapping circular photos, body text and a Read more button." /></button></li>
+          </ul>
+        </div>
+      </section>
+
       <section class="band on-navy" id="book">
         <div class="wrap">
           <p class="eyebrow">The brand book</p>
@@ -198,6 +237,8 @@
       </div>
     </div>
 
+    <div id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged post"><button type="button" id="lbClose" aria-label="Close">&times;</button><button type="button" id="lbPrev" aria-label="Previous post">&lsaquo;</button><button type="button" id="lbNext" aria-label="Next post">&rsaquo;</button><img src="" alt="" /><p id="lbCap"></p></div>
+
     <footer>© 2026 Bruno Reis</footer>
 
     <script>
@@ -211,6 +252,19 @@
         try {
           if (localStorage.getItem("theme") !== "light") document.body.classList.add("dark-mode");
         } catch (e) {}
+      });
+    </script>
+    <script>
+      window.addEventListener("DOMContentLoaded", function () {
+        var lb = document.getElementById("lightbox"), img = lb.querySelector("img"), cap = document.getElementById("lbCap"), items = Array.prototype.slice.call(document.querySelectorAll(".sz")), cur = 0, opener = null;
+        function show(i) { cur = (i + items.length) % items.length; var b = items[cur]; img.src = b.getAttribute("data-full"); img.alt = b.querySelector("img").alt; cap.textContent = b.getAttribute("data-cap") + "  (" + (cur + 1) + "/" + items.length + ")"; }
+        function open(i) { opener = items[i]; show(i); lb.classList.add("show"); document.body.style.overflow = "hidden"; document.getElementById("lbClose").focus(); }
+        function close() { lb.classList.remove("show"); document.body.style.overflow = ""; if (opener) opener.focus(); }
+        items.forEach(function (b, i) { b.addEventListener("click", function () { open(i); }); });
+        document.getElementById("lbPrev").addEventListener("click", function (e) { e.stopPropagation(); show(cur - 1); });
+        document.getElementById("lbNext").addEventListener("click", function (e) { e.stopPropagation(); show(cur + 1); });
+        lb.addEventListener("click", function (e) { if (e.target === lb || e.target.id === "lbClose") close(); });
+        document.addEventListener("keydown", function (e) { if (!lb.classList.contains("show")) return; if (e.key === "Escape") close(); if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
       });
     </script>
       <script src="/assets/weather-tune.js" defer></script>
