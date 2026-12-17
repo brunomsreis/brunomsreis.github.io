@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script src="/assets/consent.js"></script>
+
+    <title>Services | Branding, Social Media, Photography, Video &amp; Web Design | Bruno Reis</title>
+    <meta name="description" content="Design services by Bruno Reis in Portugal: logo and brand identity, social media design, photography, video and motion graphics, UX/UI and web design. See the work and ask for a quote." />
+    <link rel="canonical" href="https://www.brunoreis.work/services/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Services | Bruno Reis" />
+    <meta property="og:description" content="Branding, social media, photography, video and web design, with real project examples." />
+    <meta property="og:url" content="https://www.brunoreis.work/services/" />
+    <meta property="og:image" content="https://www.brunoreis.work/assets/og-share.jpg" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Bruno Reis","url":"https://www.brunoreis.work/services/","areaServed":"PT","description":"Branding, social media design, photography, video and web design.","hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Logo & brand identity"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Social media design"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Photography"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Video & motion"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"UX/UI & web design"}}]}}</script>
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/assets/fonts/montserrat-latin.woff" as="font" type="font/woff" crossorigin />
+    <link rel="stylesheet" href="/assets/fonts.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      :root { --bg: #fff; --fg: #111; --muted: #555; --yellow: #ffed00; --accent:#ffed00; }
+      body.dark-mode { --bg: #121212; --fg: #f0f0f0; --muted: #bbb; }
+      body { font-family: "Montserrat", sans-serif; background: var(--bg); color: var(--fg); overflow-x: hidden; transition: background .3s, color .3s; }
+      a { color: inherit; text-decoration: none; }
+      nav { position: fixed; top: 20px; right: 30px; background: rgba(255,255,255,.88); backdrop-filter: blur(8px); border-radius: 30px; box-shadow: 0 4px 12px rgba(0,0,0,.18); z-index: 1000; padding: 8px 20px; font-weight: 600; display: flex; gap: 30px; }
+      nav a { font-size: 1rem; text-transform: uppercase; letter-spacing: .1em; color: #111; padding: 8px 12px; border-radius: 20px; transition: background-color .3s, color .3s; }
+      nav a:hover, nav a.active { background-color: #000; color: #fff; }
+      .dark-mode nav { background: rgba(30,30,30,.88); } .dark-mode nav a { color: #ccc; }
+      .dark-mode nav a:hover, .dark-mode nav a.active { background-color: #f0f0f0; color: #000; }
+      .dark-toggle { position: fixed; top: 20px; left: 30px; background: #111; color: #fff; border: none; box-shadow: 0 0 0 1px rgba(255,255,255,.45); padding: 8px 16px; border-radius: 30px; font: inherit; font-size: .9rem; cursor: pointer; z-index: 1001; }
+      .dark-mode .dark-toggle { background: #eee; color: #111; }
+      main { display: block; }
+      .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+      .band { padding: 88px 0 96px; position: relative; }
+      .on-neutral { background: var(--bg); color: var(--fg); transition: background .3s, color .3s; }
+      .eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 14px; }
+      h1 { font-size: clamp(2.6rem, 7vw, 5.4rem); line-height: .98; font-weight: 800; letter-spacing: -.03em; }
+      h2 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); line-height: 1.12; font-weight: 800; letter-spacing: -.02em; max-width: 24ch; }
+      .lead { font-size: 1.15rem; line-height: 1.55; max-width: 46ch; margin-top: 22px; opacity: .94; }
+      .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; margin-top: 38px; max-width: 580px; border-top: 1px solid rgba(255,255,255,.35); }
+      .facts div { padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.35); }
+      .facts dt { font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 4px; color: var(--accent); }
+      .facts dd { font-size: .95rem; line-height: 1.4; }
+      .big { font-size: clamp(1.35rem, 2.8vw, 2.1rem); line-height: 1.3; font-weight: 700; letter-spacing: -.01em; max-width: 30ch; }
+      .big em { font-style: normal; background: var(--accent); color: #111; padding: 0 6px; border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+      .note { font-size: .95rem; margin-top: 18px; opacity: .88; max-width: 60ch; line-height: 1.55; }
+      .copy p { line-height: 1.7; font-size: 1rem; } .copy p + p { margin-top: 18px; }
+      a:focus-visible, button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+      .on-neutral a:focus-visible, .on-neutral button:focus-visible { outline-color: #111; } .dark-mode .on-neutral a:focus-visible, .dark-mode .on-neutral button:focus-visible { outline-color: var(--yellow); }
+      footer { text-align: center; padding: 40px 20px 20px; font-size: .9rem; color: #666; font-weight: 500; user-select: none; }
+      .dark-mode footer { color: #bbb; }
+      @media (max-width: 800px) { .band { padding: 64px 0 72px; } .facts { grid-template-columns: 1fr; } }
+      @media (max-width: 600px) {
+        nav { top: 10px; right: 10px; gap: 2px; padding: 4px 8px; } nav a { font-size: .75rem; padding: 6px 8px; letter-spacing: .06em; }
+        .dark-toggle { top: 10px; left: 10px; font-size: .85rem; padding: 7px 13px; }
+      }
+
+      [hidden] { display: none !important; }
+      body { --ink: #0b0b12; --pink: #ff5fd2; --teal: #19c3b1; }
+      .hero { color: #fff; padding: 140px 0 90px; background: radial-gradient(900px 500px at 85% -10%, rgba(255,95,210,.28), transparent 60%), radial-gradient(700px 500px at -5% 110%, rgba(25,195,177,.25), transparent 60%), #0b0b12; }
+      .hero .eyebrow { color: var(--accent); }
+      .hero h1 .hl { background: var(--accent); color: #111; padding: 0 .12em; border-radius: 6px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+      .hero .btns, .cta .btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+      .btn { font: inherit; font-weight: 800; border-radius: 99px; padding: 13px 26px; border: 2px solid #111; background: var(--accent); color: #111; display: inline-block; transition: transform .2s; }
+      .btn:hover { transform: translateY(-2px); } .btn.o { background: transparent; color: #fff; border-color: #fff; }
+      .list { padding: 72px 0 40px; background: var(--bg); color: var(--fg); transition: background .3s, color .3s; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; margin-top: 36px; }
+      .svc { position: relative; border: 2px solid var(--fg); border-radius: 22px; padding: 28px 26px 26px; box-shadow: 8px 8px 0 var(--c); background: var(--bg); }
+      .svc .num { font-weight: 800; font-size: .85rem; letter-spacing: .12em; color: var(--muted); }
+      .svc h3 { font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; margin: 6px 0 10px; }
+      .svc p { line-height: 1.55; } .svc ul { margin: 14px 0 0 1.1em; line-height: 1.7; }
+      .svc .see { margin-top: 18px; font-size: .75rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+      .ex { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+      .ex a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; padding: 3px 0; }
+      .how { padding: 56px 0 80px; background: var(--bg); color: var(--fg); }
+      .steps { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 22px; margin-top: 30px; }
+      .steps li { counter-increment: s; border-top: 4px solid var(--fg); padding-top: 14px; line-height: 1.55; }
+      .steps li::before { content: "0" counter(s); display: block; font-weight: 800; font-size: .85rem; letter-spacing: .1em; margin-bottom: 6px; }
+      .steps b { display: block; font-size: 1.1rem; margin-bottom: 4px; }
+      .cta { color: #fff; background: #0b0b12; padding: 80px 0; } .cta h2 { max-width: 20ch; }
+      .cta .eyebrow { color: var(--accent); }
+      .dark-mode .svc { border-color: #f0f0f0; }
+      @media (max-width: 800px) { .hero { padding: 112px 0 64px; } .grid { grid-template-columns: 1fr; } }
+      @media (prefers-reduced-motion: reduce) { .btn:hover { transform: none; } }
+    </style>
+  </head>
+  <body>
+    <script>try{if(localStorage.getItem('theme')!=='light')document.body.classList.add('dark-mode')}catch(e){}</script>
+    <button class="dark-toggle" type="button" aria-label="Switch between light and dark mode" onclick="toggleDarkMode()"><span aria-hidden="true">&#127763;</span> Mode</button>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/portfolio/">Portfolio</a>
+      <a href="/services/" class="active" aria-current="page">Services</a>
+      <a href="/cv/">CV</a>
+    </nav>
+    <main>
+      <header class="band hero">
+        <div class="wrap">
+          <p class="eyebrow">Services</p>
+          <h1>Design that<br />helps you <span class="hl">be seen.</span></h1>
+          <p class="lead">Branding, social media, photography, video and web design for small businesses, associations and events, based in Portugal and working remotely.</p>
+          <div class="btns"><a class="btn" href="/quote/">Request a quote</a><a class="btn o" href="/portfolio/">See the portfolio</a></div>
+        </div>
+      </header>
+      <section class="list" aria-labelledby="what">
+        <div class="wrap">
+          <p class="eyebrow">What I do</p>
+          <h2 id="what">Five ways I can help.</h2>
+          <div class="grid">
+<article class="svc" style="--c:#ffed00"><p class="num" aria-hidden="true">01</p><h3>Logo &amp; brand identity</h3><p>A logo is the start, not the end. I build the colours, type and small rules that make a brand look the same everywhere.</p><ul><li>Logo and variations</li><li>Colour palette and typography</li><li>Brand guidelines and templates</li></ul><p class="see">See examples</p><div class="ex"><a href="/carmine-branding.html">CarMine branding <span aria-hidden="true">→</span></a><a href="/transformec.html">TransformEC <span aria-hidden="true">→</span></a><a href="/project9.html">Logo design <span aria-hidden="true">→</span></a></div></article>
+<article class="svc" style="--c:#ff5fd2"><p class="num" aria-hidden="true">02</p><h3>Social media design</h3><p>Posts, stories and banners that follow your brand and are easy to keep producing.</p><ul><li>Post and story templates</li><li>Campaign and event visuals</li><li>Banners and covers</li></ul><p class="see">See examples</p><div class="ex"><a href="/project34.html">Social media design <span aria-hidden="true">→</span></a><a href="/carmine-branding.html">CarMine social posts <span aria-hidden="true">→</span></a><a href="/WaitMagazine.html">Wait Magazine <span aria-hidden="true">→</span></a></div></article>
+<article class="svc" style="--c:#19c3b1"><p class="num" aria-hidden="true">03</p><h3>Photography</h3><p>Product, event and place photography, edited with a consistent look for web and social media.</p><ul><li>Product photography</li><li>Event and place photos</li><li>Editing and retouching</li></ul><p class="see">See examples</p><div class="ex"><a href="/boutique-prata.html">Boutique Prata <span aria-hidden="true">→</span></a><a href="/guesthouse-photography.html">Guesthouse photography <span aria-hidden="true">→</span></a><a href="/project33.html">Polaroid style editing <span aria-hidden="true">→</span></a></div></article>
+<article class="svc" style="--c:#ff8a3d"><p class="num" aria-hidden="true">04</p><h3>Video &amp; motion</h3><p>Short videos, interviews and animated graphics for social media and presentations.</p><ul><li>Short-form video and Shorts</li><li>Motion graphics and animated logos</li><li>Editing and subtitles</li></ul><p class="see">See examples</p><div class="ex"><a href="/beat.html">be@t <span aria-hidden="true">→</span></a><a href="/motion-graphics-ebankit.html">Motion graphics at ebankIT <span aria-hidden="true">→</span></a><a href="/personal-videos.html">Personal videos <span aria-hidden="true">→</span></a></div></article>
+<article class="svc" style="--c:#7b8cff"><p class="num" aria-hidden="true">05</p><h3>UX/UI &amp; web design</h3><p>Clear interfaces for apps and websites, from the first sketch to a clickable prototype.</p><ul><li>App and website concepts</li><li>Prototypes and user flows</li><li>Landing pages</li></ul><p class="see">See examples</p><div class="ex"><a href="/coHabitApp.html">coHabitApp <span aria-hidden="true">→</span></a><a href="/lumos-cafe.html">Lumos Café <span aria-hidden="true">→</span></a><a href="/focusflow.html">FocusFlow <span aria-hidden="true">→</span></a></div></article>
+          </div>
+        </div>
+      </section>
+      <section class="how" aria-labelledby="how">
+        <div class="wrap">
+          <p class="eyebrow">How we work</p>
+          <h2 id="how">Simple, in four steps.</h2>
+          <ol class="steps">
+            <li><b>Tell me the idea</b>Fill in the short <a href="/quote/" style="text-decoration:underline">quote form</a>, or send a message. Sketches and references are welcome.</li>
+            <li><b>Get a clear quote</b>I reply within 2 days with scope, timing and price.</li>
+            <li><b>Create together</b>I share drafts along the way so you can give feedback early.</li>
+            <li><b>Final files</b>You receive everything ready to use, in the formats you need.</li>
+          </ol>
+        </div>
+      </section>
+      <section class="band cta" aria-labelledby="cta">
+        <div class="wrap">
+          <p class="eyebrow">Next step</p>
+          <h2 id="cta">Have a project in mind?</h2>
+          <div class="btns"><a class="btn" href="/quote/">Request a quote</a><a class="btn o" href="/contact/">Contact</a><a class="btn o" data-book hidden>Book a call</a></div>
+        </div>
+      </section>
+    </main>
+    <footer>&copy; 2026 Bruno Reis</footer>
+    <script src="/assets/site-config.js"></script>
+    <script>function toggleDarkMode(){document.body.classList.toggle("dark-mode");try{localStorage.setItem("theme",document.body.classList.contains("dark-mode")?"dark":"light")}catch(e){}}</script>
+  </body>
+</html>

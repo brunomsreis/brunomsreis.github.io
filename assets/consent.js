@@ -55,6 +55,22 @@
     });
   }
 
+  /*
+   * Cookieless, privacy-friendly page counter (GoatCounter). It sets no cookies and
+   * stores nothing on the device, so it needs no consent. Create a free account at
+   * goatcounter.com and put the chosen site code here (e.g. "brunoreis" for
+   * brunoreis.goatcounter.com). Empty = disabled.
+   */
+  var GOATCOUNTER = "";
+  (function () {
+    if (!GOATCOUNTER || navigator.doNotTrack === "1") return;
+    var g = d.createElement("script");
+    g.async = true;
+    g.src = "https://gc.zgo.at/count.js";
+    g.setAttribute("data-goatcounter", "https://" + GOATCOUNTER + ".goatcounter.com/count");
+    d.head.appendChild(g);
+  })();
+
   var banner = null;
 
   function injectStyles() {
