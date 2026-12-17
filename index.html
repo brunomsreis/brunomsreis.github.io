@@ -101,12 +101,19 @@
     .more { margin-top: 44px; text-align: center; }
     .more .btn { background: var(--fg); color: var(--bg); } .more .btn:hover { transform: translateY(-3px); }
 
+    .say { background: var(--ink); color: #fff; } .say .eyebrow { color: var(--yellow); }
+    .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; list-style: none; }
+    .quotes figure { height: 100%; display: flex; flex-direction: column; border: 2px solid rgba(255,255,255,.85); border-radius: 22px; padding: 28px 26px 24px; box-shadow: 8px 8px 0 var(--c); background: rgba(255,255,255,.03); }
+    .quotes .mark { font-size: 4rem; line-height: .7; font-weight: 800; color: var(--c); height: 34px; }
+    .quotes blockquote { font-size: 1.08rem; line-height: 1.55; font-weight: 600; margin-top: 6px; }
+    .quotes .en { font-size: .88rem; line-height: 1.55; opacity: .72; margin-top: 14px; font-style: italic; }
+    .quotes figcaption { margin-top: auto; padding-top: 22px; font-size: .9rem; line-height: 1.4; } .quotes figcaption b { display: block; font-size: 1rem; }
     .cta { background: linear-gradient(135deg, #ff5fd2, #7b4dff); color: #fff; text-align: center; }
     .cta h2 { max-width: 18ch; margin: 0 auto; } .cta .cta-row { justify-content: center; }
     .cta .btn-y:hover { box-shadow: 0 8px 0 #111; } .cta .btn-o:hover { color: #7b4dff; }
     footer { text-align: center; padding: 40px 20px 24px; font-size: .9rem; color: #666; font-weight: 500; line-height: 1.8; }
     .dark-mode footer { color: #bbb; } footer .social-links a { padding: 0 4px; text-decoration: none; } footer a:hover { text-decoration: underline; }
-    @media (max-width: 900px) { .hh .grid { grid-template-columns: 1fr; gap: 36px; } .photo { max-width: 260px; order: -1; } .tiles { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 900px) { .quotes { grid-template-columns: 1fr; } .hh .grid { grid-template-columns: 1fr; gap: 36px; } .photo { max-width: 260px; order: -1; } .tiles { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 700px) { .band { padding: 64px 0 72px; } .hh { padding-top: 110px; } .cards { grid-template-columns: 1fr; } }
     @media (max-width: 480px) { .tiles { grid-template-columns: 1fr; } .tile, .tile.wide { grid-column: span 1; min-height: 140px; } }
     @media (max-width: 600px) { nav { top: 10px; right: 10px; gap: 2px; padding: 4px 8px; } .menu-links { gap: 2px; } nav a { font-size: .75rem; padding: 6px 8px; letter-spacing: .06em; } .dark-toggle { top: 10px; left: 10px; font-size: .85rem; padding: 7px 13px; } }
@@ -221,6 +228,18 @@
         </li>
     </ul>
     <p class="more"><a class="btn" href="/portfolio">See the full portfolio</a></p>
+  </div>
+</section>
+
+<section class="band say" aria-label="What colleagues say">
+  <div class="wrap">
+    <p class="eyebrow">Kind words</p>
+    <h2>What colleagues say.</h2>
+    <ul class="quotes">
+      <li data-reveal><figure style="--c:#ffed00"><span class="mark" aria-hidden="true">&ldquo;</span><blockquote lang="pt">O Bruno é um colega excelente. Sempre disponível para ajudar e, acima de tudo, para aprender. É ótimo debater ideias com ele.</blockquote><p class="en"><span class="sr" style="position:absolute;left:-9999px">English translation: </span>Bruno is an excellent colleague. Always available to help and, above all, to learn. It is great to debate ideas with him.</p><figcaption><b>Filipa Silva</b>Colleague at ORM</figcaption></figure></li>
+      <li data-reveal><figure style="--c:#ff5fd2"><span class="mark" aria-hidden="true">&ldquo;</span><blockquote lang="pt">Sempre consciente dos seus pontos fortes e fracos, foi uma pessoa muito fácil de lidar e liderar. Consegui acompanhar uma evolução enorme e espero que consiga sempre melhorar!</blockquote><p class="en"><span class="sr" style="position:absolute;left:-9999px">English translation: </span>Always aware of his strengths and weaknesses, he was very easy to deal with and to lead. I was able to follow a huge evolution and I hope he always keeps improving!</p><figcaption><b>Jessica Teixeira</b>Worked with me at ebankIT</figcaption></figure></li>
+      <li data-reveal><figure style="--c:#19c3b1"><span class="mark" aria-hidden="true">&ldquo;</span><blockquote lang="pt">Tem sido um prazer trabalhar com uma pessoa com a visão que o Bruno tem do mundo. Adaptou-se super bem a um mundo diferente do que estava habituado e é um colega excelente.</blockquote><p class="en"><span class="sr" style="position:absolute;left:-9999px">English translation: </span>It has been a pleasure working with someone with the vision of the world that Bruno has. He adapted very well to a world different from the one he was used to, and he is an excellent colleague.</p><figcaption><b>Adriana Couto</b>Colleague at Magellan Circle</figcaption></figure></li>
+    </ul>
   </div>
 </section>
 
