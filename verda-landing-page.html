@@ -16,7 +16,10 @@
     <meta property="og:title" content="Landing page @ Verda | Bruno Reis" />
     <meta property="og:description" content="Verda is a modern, eco-conscious fashion brand that blends sustainability with style. The landing page was designed to reflect the brand’s core…" />
     <meta property="og:url" content="https://www.brunoreis.work/verda-landing-page.html" />
-    <meta property="og:image" content="https://www.brunoreis.work/assets/og-share.jpg" />
+    <meta property="og:image" content="https://www.brunoreis.work/assets/og/verda-landing-page.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Landing page @ Verda | Bruno Reis" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" href="/assets/fonts/montserrat-latin.woff" as="font" type="font/woff" crossorigin />
     <link rel="stylesheet" href="/assets/fonts.css" />
@@ -98,7 +101,7 @@
     </style>
     <link rel="stylesheet" href="/assets/weather-tune.css"/>
     <link rel="stylesheet" href="/assets/project-nav.css"/>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "name": "Landing page @ Verda", "url": "https://www.brunoreis.work/verda-landing-page.html", "author": {"@type": "Person", "name": "Bruno Reis", "url": "https://www.brunoreis.work/"}, "description": "Verda is a modern, eco-conscious fashion brand that blends sustainability with style. The landing page was designed to reflect the brand’s core…", "image": "https://www.brunoreis.work/assets/og-share.jpg", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.brunoreis.work/"}, {"@type": "ListItem", "position": 2, "name": "Portfolio", "item": "https://www.brunoreis.work/portfolio/"}, {"@type": "ListItem", "position": 3, "name": "Landing page @ Verda", "item": "https://www.brunoreis.work/verda-landing-page.html"}]}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "name": "Landing page @ Verda", "url": "https://www.brunoreis.work/verda-landing-page.html", "author": {"@type": "Person", "name": "Bruno Reis", "url": "https://www.brunoreis.work/"}, "description": "Verda is a modern, eco-conscious fashion brand that blends sustainability with style. The landing page was designed to reflect the brand’s core…", "image": "https://www.brunoreis.work/assets/og/verda-landing-page.jpg", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.brunoreis.work/"}, {"@type": "ListItem", "position": 2, "name": "Portfolio", "item": "https://www.brunoreis.work/portfolio/"}, {"@type": "ListItem", "position": 3, "name": "Landing page @ Verda", "item": "https://www.brunoreis.work/verda-landing-page.html"}]}]}</script>
   </head>
   <body>
     <script>try{if(localStorage.getItem('theme')!=='light')document.body.classList.add('dark-mode')}catch(e){}</script>
@@ -139,7 +142,7 @@
         </div></section>
       <section class="devices" aria-label="Verda design on desktop and mobile"><button type="button" class="zoom " data-full="project13/mobileDesktop.png" aria-label="Enlarge: Verda landing page design shown on a laptop, a phone and a second desktop screen"><img src="project13/mobileDesktop.png" width="1296" height="480" alt="Verda landing page design shown on a laptop, a phone and a second desktop screen" loading="lazy" /></button></section>
       <section class="band film"><div class="wrap"><p class="eyebrow">Desktop walkthrough</p><h2>The page in motion.</h2>
-        <video controls muted autoplay loop playsinline aria-label="Verda landing page desktop walkthrough"><source src="project13/verda_desktop.mp4" type="video/mp4" />Your browser does not support the video tag.</video></div></section>
+        <video class="anim" controls muted loop playsinline preload="none" poster="project13/verda_desktop-poster.jpg" data-src="project13/verda_desktop.mp4" aria-label="Verda landing page desktop walkthrough"></video></div></section>
     </main>
 
     <div id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image"><button type="button" id="lbClose" aria-label="Close">&times;</button><img src="" alt="" /></div>
@@ -179,5 +182,6 @@
     </script>
       <script src="/assets/weather-tune.js" defer></script>
   <script src="/assets/fun.js" defer></script>
-</body>
+    <script src="/assets/lazy-video.js" defer></script>
+  </body>
 </html>
