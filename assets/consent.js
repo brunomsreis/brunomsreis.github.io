@@ -61,7 +61,7 @@
    * goatcounter.com and put the chosen site code here (e.g. "brunoreis" for
    * brunoreis.goatcounter.com). Empty = disabled.
    */
-  var GOATCOUNTER = "";
+  var GOATCOUNTER = "brunoreis";
   (function () {
     if (!GOATCOUNTER || navigator.doNotTrack === "1") return;
     var g = d.createElement("script");
