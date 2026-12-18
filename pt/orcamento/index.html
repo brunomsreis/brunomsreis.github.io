@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script src="/assets/consent.js"></script>
+
+    <title>Pedir Orçamento | Design, Fotografia e Vídeo | Bruno Reis</title>
+    <meta name="description" content="Peça um orçamento para logótipo, design para redes sociais, fotografia, vídeo ou projeto web. Responda a poucas perguntas, junte o seu estilo e, se quiser, um esboço, e receba resposta em dois dias." />
+    <link rel="canonical" href="https://www.brunoreis.work/pt/orcamento/" />
+    <link rel="alternate" hreflang="en" href="https://www.brunoreis.work/quote/" />
+    <link rel="alternate" hreflang="pt" href="https://www.brunoreis.work/pt/orcamento/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.brunoreis.work/quote/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Pedir Orçamento | Bruno Reis" />
+    <meta property="og:description" content="Diga-me o que imagina: um logótipo, redes sociais, fotografia, vídeo ou projeto web. Poucas perguntas e uma resposta em dois dias." />
+    <meta property="og:url" content="https://www.brunoreis.work/pt/orcamento/" />
+    <meta property="og:locale" content="pt_PT" />
+    <meta property="og:image" content="https://www.brunoreis.work/assets/og-share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/assets/fonts/montserrat-latin.woff" as="font" type="font/woff" crossorigin />
+    <link rel="stylesheet" href="/assets/fonts.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      :root { --bg: #fff; --fg: #111; --muted: #555; --yellow: #ffed00; --accent:#ffed00; }
+      body.dark-mode { --bg: #121212; --fg: #f0f0f0; --muted: #bbb; }
+      body { font-family: "Montserrat", sans-serif; background: var(--bg); color: var(--fg); overflow-x: hidden; transition: background .3s, color .3s; }
+      a { color: inherit; text-decoration: none; }
+      nav { position: fixed; top: 20px; right: 30px; background: rgba(255,255,255,.88); backdrop-filter: blur(8px); border-radius: 30px; box-shadow: 0 4px 12px rgba(0,0,0,.18); z-index: 1000; padding: 8px 20px; font-weight: 600; display: flex; gap: 30px; }
+      nav a { font-size: 1rem; text-transform: uppercase; letter-spacing: .1em; color: #111; padding: 8px 12px; border-radius: 20px; transition: background-color .3s, color .3s; }
+      nav a:hover, nav a.active { background-color: #000; color: #fff; }
+      .dark-mode nav { background: rgba(30,30,30,.88); } .dark-mode nav a { color: #ccc; }
+      .dark-mode nav a:hover, .dark-mode nav a.active { background-color: #f0f0f0; color: #000; }
+      .dark-toggle { position: fixed; top: 20px; left: 30px; background: #111; color: #fff; border: none; box-shadow: 0 0 0 1px rgba(255,255,255,.45); padding: 8px 16px; border-radius: 30px; font: inherit; font-size: .9rem; cursor: pointer; z-index: 1001; }
+      .dark-mode .dark-toggle { background: #eee; color: #111; }
+      main { display: block; }
+      .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+      .band { padding: 88px 0 96px; position: relative; }
+      .on-neutral { background: var(--bg); color: var(--fg); transition: background .3s, color .3s; }
+      .eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 14px; }
+      h1 { font-size: clamp(2.6rem, 7vw, 5.4rem); line-height: .98; font-weight: 800; letter-spacing: -.03em; }
+      h2 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); line-height: 1.12; font-weight: 800; letter-spacing: -.02em; max-width: 24ch; }
+      .lead { font-size: 1.15rem; line-height: 1.55; max-width: 46ch; margin-top: 22px; opacity: .94; }
+      .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; margin-top: 38px; max-width: 580px; border-top: 1px solid rgba(255,255,255,.35); }
+      .facts div { padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.35); }
+      .facts dt { font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 4px; color: var(--accent); }
+      .facts dd { font-size: .95rem; line-height: 1.4; }
+      .big { font-size: clamp(1.35rem, 2.8vw, 2.1rem); line-height: 1.3; font-weight: 700; letter-spacing: -.01em; max-width: 30ch; }
+      .big em { font-style: normal; background: var(--accent); color: #111; padding: 0 6px; border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+      .note { font-size: .95rem; margin-top: 18px; opacity: .88; max-width: 60ch; line-height: 1.55; }
+      .copy p { line-height: 1.7; font-size: 1rem; } .copy p + p { margin-top: 18px; }
+      a:focus-visible, button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+      .on-neutral a:focus-visible, .on-neutral button:focus-visible { outline-color: #111; } .dark-mode .on-neutral a:focus-visible, .dark-mode .on-neutral button:focus-visible { outline-color: var(--yellow); }
+      footer { text-align: center; padding: 40px 20px 20px; font-size: .9rem; color: #666; font-weight: 500; user-select: none; }
+      .dark-mode footer { color: #bbb; }
+      @media (max-width: 800px) { .band { padding: 64px 0 72px; } .facts { grid-template-columns: 1fr; } }
+      @media (max-width: 600px) {
+        nav { top: 10px; right: 10px; gap: 2px; padding: 4px 8px; } nav a { font-size: .75rem; padding: 6px 8px; letter-spacing: .06em; }
+        .dark-toggle { top: 10px; left: 10px; font-size: .85rem; padding: 7px 13px; }
+      }
+
+      [hidden] { display: none !important; }
+      body { --ink: #0b0b12; --pink: #ff5fd2; --teal: #19c3b1; }
+      .hero { color: #fff; padding: 140px 0 90px; background: radial-gradient(900px 500px at 85% -10%, rgba(255,95,210,.28), transparent 60%), radial-gradient(700px 500px at -5% 110%, rgba(25,195,177,.25), transparent 60%), var(--ink); --accent: #ffed00; overflow: hidden; }
+      .hero .eyebrow, .hero .facts dt { color: var(--accent); }
+      .hero h1 { font-size: clamp(2.6rem, 7.4vw, 5.4rem); }
+      .hero h1 .hl { background: var(--accent); color: #111; padding: 0 .12em; border-radius: 6px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+      .hero .facts { grid-template-columns: repeat(3, 1fr); max-width: 760px; }
+      .formband { background: var(--bg); color: var(--fg); padding: 56px 0 96px; transition: background .3s, color .3s; }
+      .card { max-width: 820px; margin: 0 auto; border: 2px solid var(--fg); border-radius: 22px; box-shadow: 10px 10px 0 var(--accent); background: var(--bg); padding: 34px 34px 30px; }
+      .dark-mode .card { border-color: #f0f0f0; box-shadow: 10px 10px 0 #ff5fd2; }
+      .steps { list-style: none; display: flex; gap: 8px; margin-bottom: 30px; counter-reset: s; }
+      .steps li { flex: 1; counter-increment: s; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding-top: 12px; border-top: 4px solid rgba(128,128,128,.35); opacity: .6; }
+      .steps li::before { content: "0" counter(s) " "; font-weight: 800; }
+      .steps li.on { border-top-color: var(--fg); opacity: 1; } .steps li.done { border-top-color: #19c3b1; opacity: 1; }
+      fieldset { border: 0; display: none; } fieldset.on { display: block; }
+      legend { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 800; letter-spacing: -.02em; margin-bottom: 6px; }
+      .hint { color: var(--muted); font-size: .92rem; margin-bottom: 18px; line-height: 1.5; }
+      .lab { display: block; font-weight: 700; font-size: .9rem; margin: 22px 0 8px; } .lab small { font-weight: 500; color: var(--muted); }
+      input[type=text], input[type=email], select, textarea { width: 100%; font: inherit; color: var(--fg); background: transparent; border: 2px solid var(--fg); border-radius: 12px; padding: 12px 14px; }
+      .dark-mode input[type=text], .dark-mode input[type=email], .dark-mode select, .dark-mode textarea { border-color: #8a8a8a; }
+      .dark-mode select option { color: #111; }
+      textarea { min-height: 110px; resize: vertical; line-height: 1.5; }
+      input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-color: var(--fg); }
+      .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+      .chip { position: relative; }
+      .chip input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+      .chip span { display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--fg); border-radius: 99px; padding: 10px 18px; font-weight: 700; font-size: .93rem; transition: background .15s, color .15s, transform .15s; }
+      .dark-mode .chip span { border-color: #8a8a8a; }
+      .chip input:checked + span { background: var(--accent); color: #111; border-color: #111; }
+      .chip input:focus-visible + span { outline: 3px solid var(--fg); outline-offset: 3px; }
+      .chip:hover span { transform: translateY(-2px); }
+      .svc .chip span { border-radius: 16px; padding: 14px 18px; }
+      .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; }
+      .colors { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      .swatch { display: inline-flex; align-items: center; gap: 4px; border: 2px solid var(--fg); border-radius: 99px; padding: 4px 6px 4px 4px; }
+      .dark-mode .swatch { border-color: #8a8a8a; }
+      .swatch input { width: 34px; height: 34px; border: 0; border-radius: 50%; padding: 0; background: none; cursor: pointer; }
+      .swatch button { border: 0; background: none; color: inherit; font-size: 1.1rem; cursor: pointer; padding: 2px 6px; border-radius: 50%; }
+      .btn { font: inherit; font-weight: 800; cursor: pointer; border-radius: 99px; padding: 13px 26px; border: 2px solid var(--fg); background: var(--fg); color: var(--bg); text-decoration: none; display: inline-block; transition: transform .15s; }
+      .btn:hover:not([disabled]) { transform: translateY(-2px); } .btn[disabled] { opacity: .6; cursor: default; }
+      .btn.ghost { background: transparent; color: var(--fg); } .btn.y { background: var(--accent); color: #111; border-color: #111; }
+      .btn.small { padding: 8px 16px; font-size: .85rem; }
+      .actions { display: flex; gap: 12px; justify-content: space-between; align-items: center; margin-top: 30px; flex-wrap: wrap; }
+      .actions .grow { display: flex; gap: 12px; margin-left: auto; }
+      .err { color: #c0283a; font-weight: 700; font-size: .92rem; min-height: 1.4em; margin-top: 14px; } .dark-mode .err { color: #ff8a9a; }
+      .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+      .consent { display: flex; gap: 12px; align-items: flex-start; margin-top: 24px; font-size: .9rem; line-height: 1.5; }
+      .consent input { width: 22px; height: 22px; margin-top: 2px; accent-color: #111; flex: none; } .dark-mode .consent input { accent-color: #ffed00; }
+      details.sk { margin-top: 26px; border: 2px dashed rgba(128,128,128,.7); border-radius: 16px; padding: 14px 18px; }
+      details.sk summary { cursor: pointer; font-weight: 800; } details.sk summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+      .pad { margin-top: 14px; } .pad canvas { width: 100%; height: auto; aspect-ratio: 5 / 3; background: #fff; border-radius: 12px; border: 2px solid #111; touch-action: none; cursor: crosshair; display: block; }
+      .tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+      .tools .dot { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--fg); cursor: pointer; padding: 0; }
+      .tools .dot[aria-pressed=true] { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--fg); }
+      .tools input[type=range] { width: 110px; accent-color: #ffed00; }
+      .done { text-align: center; padding: 20px 6px; } .done h2 { margin: 0 auto 12px; max-width: none; } .done p { line-height: 1.6; max-width: 52ch; margin: 0 auto 14px; }
+      .note { max-width: 820px; margin: 26px auto 0; font-size: .88rem; color: var(--muted); line-height: 1.6; padding: 0 6px; }
+      .note a { text-decoration: underline; }
+      @media (max-width: 800px) { .hero { padding: 112px 0 64px; } .hero .facts { grid-template-columns: 1fr; } .card { padding: 24px 18px; box-shadow: 6px 6px 0 var(--accent); } .cols2 { grid-template-columns: 1fr; } .steps li { font-size: .68rem; } }
+      @media (prefers-reduced-motion: reduce) { .chip:hover span, .btn:hover { transform: none; } }
+    </style>
+  </head>
+  <body>
+    <script>try{if(localStorage.getItem('theme')!=='light')document.body.classList.add('dark-mode')}catch(e){}</script>
+    <button class="dark-toggle" type="button" aria-label="Alternar entre modo claro e escuro" onclick="toggleDarkMode()"><span aria-hidden="true">&#127763;</span> Modo</button>
+    <nav>
+      <a href="/pt/">Início</a>
+      <a href="/portfolio/">Portefólio</a>
+      <a href="/pt/cv/">CV</a>
+      <a href="/quote/" hreflang="en" lang="en" title="English">EN</a>
+    </nav>
+
+    <main>
+      <header class="band hero">
+        <div class="wrap">
+          <p class="eyebrow">Pedir orçamento</p>
+          <h1>Diga-me o que<br /><span class="hl">imagina.</span></h1>
+          <p class="lead">Responda a poucas perguntas sobre o seu projeto, junte um pouco de estilo, e eu volto com um orçamento claro.</p>
+          <dl class="facts">
+            <div><dt>Resposta</dt><dd>Em 2 dias</dd></div>
+            <div><dt>Tempo necessário</dt><dd>Cerca de 3 minutos</dd></div>
+            <div><dt>Custo</dt><dd>Grátis, sem compromisso</dd></div>
+          </dl>
+        </div>
+      </header>
+
+      <section class="formband" aria-label="Formulário de pedido de orçamento">
+        <div class="wrap">
+          <div class="card" id="card">
+            <ol class="steps" id="steps" aria-hidden="true"><li class="on">Projeto</li><li>Estilo e orçamento</li><li>Sobre si</li></ol>
+            <form id="quote-form" novalidate>
+              <fieldset class="on" id="s1">
+                <legend>De que precisa?</legend>
+                <p class="hint">Escolha um ou mais.</p>
+                <div class="chips svc" role="group" aria-label="Serviços"><label class="chip"><input type="checkbox" name="service" value="Logótipo e branding" /><span>Logótipo e branding</span></label><label class="chip"><input type="checkbox" name="service" value="Design para redes sociais" /><span>Design para redes sociais</span></label><label class="chip"><input type="checkbox" name="service" value="Fotografia" /><span>Fotografia</span></label><label class="chip"><input type="checkbox" name="service" value="Vídeo e motion" /><span>Vídeo e motion</span></label><label class="chip"><input type="checkbox" name="service" value="UX/UI e web" /><span>UX/UI e web</span></label><label class="chip"><input type="checkbox" name="service" value="Outra coisa" /><span>Outra coisa</span></label></div>
+                <label class="lab" for="q-name">Nome do projeto ou da marca <small>(opcional)</small></label>
+                <input type="text" id="q-name" name="project" maxlength="120" autocomplete="organization" />
+                <label class="lab" for="q-desc">Fale-me sobre o projeto</label>
+                <textarea id="q-desc" name="description" maxlength="3000" placeholder="O que é, para quem é e o que deve alcançar?"></textarea>
+                <p class="err" id="e1" role="alert"></p>
+              </fieldset>
+
+              <fieldset id="s2">
+                <legend>Estilo, orçamento e prazo</legend>
+                <p class="hint">Tudo aqui me ajuda a perceber o seu gosto. Salte o que não souber.</p>
+                <span class="lab">Estilos de que gosta <small>(escolha os que quiser)</small></span>
+                <div class="chips" role="group" aria-label="Estilos"><label class="chip"><input type="checkbox" name="style" value="Minimalista" /><span>Minimalista</span></label><label class="chip"><input type="checkbox" name="style" value="Ousado" /><span>Ousado</span></label><label class="chip"><input type="checkbox" name="style" value="Divertido" /><span>Divertido</span></label><label class="chip"><input type="checkbox" name="style" value="Elegante" /><span>Elegante</span></label><label class="chip"><input type="checkbox" name="style" value="Vintage" /><span>Vintage</span></label><label class="chip"><input type="checkbox" name="style" value="Moderno e tecnológico" /><span>Moderno e tecnológico</span></label><label class="chip"><input type="checkbox" name="style" value="Natural e acolhedor" /><span>Natural e acolhedor</span></label><label class="chip"><input type="checkbox" name="style" value="Ainda não sei" /><span>Ainda não sei</span></label></div>
+                <span class="lab">Cores de que gosta <small>(opcional, até 4)</small></span>
+                <div class="colors" id="colors"><button type="button" class="btn ghost small" id="addColor">+ Adicionar uma cor</button></div>
+                <div class="cols2">
+                  <div>
+                    <span class="lab">Orçamento</span>
+                    <div class="chips" role="radiogroup" aria-label="Orçamento"><label class="chip"><input type="radio" name="budget" value="Até 300 €" /><span>Até 300&nbsp;&euro;</span></label><label class="chip"><input type="radio" name="budget" value="300 a 1000 €" /><span>300 a 1000&nbsp;&euro;</span></label><label class="chip"><input type="radio" name="budget" value="1000 a 3000 €" /><span>1000 a 3000&nbsp;&euro;</span></label><label class="chip"><input type="radio" name="budget" value="Mais de 3000 €" /><span>Mais de 3000&nbsp;&euro;</span></label><label class="chip"><input type="radio" name="budget" value="Ainda não sei" /><span>Ainda não sei</span></label></div>
+                  </div>
+                  <div>
+                    <label class="lab" for="q-when">Para quando precisa?</label>
+                    <select id="q-when" name="deadline"><option value="">Escolher&hellip;</option><option>O mais depressa possível</option><option>Em 2 semanas</option><option>Num mês</option><option>Em 1 a 3 meses</option><option>Sou flexível</option></select>
+                  </div>
+                </div>
+                <label class="lab" for="q-refs">Links ou referências <small>(sites, Instagram, Pinterest&hellip;)</small></label>
+                <textarea id="q-refs" name="references" maxlength="2000" placeholder="Um link por linha e umas palavras sobre o que gosta em cada um."></textarea>
+                <details class="sk" id="sk">
+                  <summary>Desenhe o que imagina <small>(opcional)</small></summary>
+                  <p class="hint" style="margin-top:10px">Basta um esboço simples: uma ideia de logótipo, um layout, uma forma. Depois de enviar o formulário pode descarregá-lo e responder ao meu email com ele em anexo.</p>
+                  <div class="pad">
+                    <canvas id="pad" width="1000" height="600" aria-label="Área de desenho. Desenhe com o rato, o dedo ou uma caneta."></canvas>
+                    <div class="tools" role="group" aria-label="Ferramentas de desenho">
+                      <button type="button" class="dot" data-c="#111111" style="background:#111111" aria-label="Caneta preta" aria-pressed="true"></button>
+                      <button type="button" class="dot" data-c="#e0334f" style="background:#e0334f" aria-label="Caneta vermelha" aria-pressed="false"></button>
+                      <button type="button" class="dot" data-c="#264595" style="background:#264595" aria-label="Caneta azul" aria-pressed="false"></button>
+                      <button type="button" class="dot" data-c="#19a974" style="background:#19a974" aria-label="Caneta verde" aria-pressed="false"></button>
+                      <button type="button" class="dot" data-c="#ffffff" style="background:#ffffff" aria-label="Borracha" aria-pressed="false"></button>
+                      <label><span class="sr" style="position:absolute;left:-9999px">Tamanho da caneta</span><input type="range" id="size" min="2" max="24" value="5" /></label>
+                      <button type="button" class="btn ghost small" id="undo">Anular</button>
+                      <button type="button" class="btn ghost small" id="clear">Limpar</button>
+                    </div>
+                  </div>
+                </details>
+                <p class="err" id="e2" role="alert"></p>
+              </fieldset>
+
+              <fieldset id="s3">
+                <legend>Sobre si</legend>
+                <p class="hint">Para eu saber a quem escrever.</p>
+                <div class="cols2">
+                  <div><label class="lab" for="q-who">Nome</label><input type="text" id="q-who" name="name" maxlength="120" autocomplete="name" /></div>
+                  <div><label class="lab" for="q-mail">Email</label><input type="email" id="q-mail" name="email" maxlength="200" autocomplete="email" /></div>
+                </div>
+                <label class="lab" for="q-co">Empresa ou site <small>(opcional)</small></label>
+                <input type="text" id="q-co" name="company" maxlength="160" autocomplete="url" />
+                <div class="hp" aria-hidden="true"><label>Deixe isto vazio <input name="botcheck" tabindex="-1" autocomplete="off" /></label></div>
+                <label class="consent"><input type="checkbox" id="q-ok" /><span>Concordo que as minhas respostas sejam enviadas a Bruno Reis para que possa responder ao meu pedido. Passam pelo Web3Forms, que as entrega na caixa de correio dele. Veja a <a href="/privacy/">página de privacidade</a>.</span></label>
+                <p class="err" id="e3" role="alert"></p>
+              </fieldset>
+
+              <div class="actions" id="actions">
+                <button type="button" class="btn ghost" id="back" hidden>&larr; Voltar</button>
+                <div class="grow">
+                  <button type="button" class="btn y" id="next">Seguinte &rarr;</button>
+                  <button type="submit" class="btn y" id="send" hidden>Enviar o meu pedido</button>
+                </div>
+              </div>
+            </form>
+            <div class="done" id="done" hidden tabindex="-1">
+              <h2>Obrigado!</h2>
+              <p id="doneMsg">O seu pedido foi enviado. Respondo por email em 2 dias.</p>
+              <p id="sketchMsg" hidden>Fez um esboço. Descarregue-o e envie-o em anexo quando responder ao meu email.</p>
+              <p><button type="button" class="btn y" id="dl" hidden>Descarregar o meu esboço</button> <a class="btn ghost" href="/portfolio/">Ver o meu portefólio</a></p>
+            </div>
+          </div>
+          <noscript><p class="note">Este formulário precisa de JavaScript. Também me pode escrever a partir da <a href="/contact/">página de contacto</a>.</p></noscript>
+          <p class="note">Prefere falar primeiro? <a href="/contact/">Envie uma mensagem curta</a> ou <a data-book href="#" hidden>marque uma chamada de 20 minutos</a>. Nada é enviado até carregar no botão final.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>&copy; 2026 Bruno Reis</footer>
+
+    <script src="/assets/site-config.js"></script>
+    <script>
+      function toggleDarkMode() {
+        document.body.classList.toggle("dark-mode");
+        try { localStorage.setItem("theme", document.body.classList.contains("dark-mode") ? "dark" : "light"); } catch (e) {}
+      }
+      (function () {
+        var cfg = window.SITE || {};
+        var form = document.getElementById("quote-form"), sets = [1, 2, 3].map(function (n) { return document.getElementById("s" + n); });
+        var stepEls = document.querySelectorAll("#steps li"), back = document.getElementById("back"), next = document.getElementById("next"), send = document.getElementById("send");
+        var cur = 0;
+        function show(i) {
+          cur = i;
+          sets.forEach(function (s, k) { s.classList.toggle("on", k === i); });
+          stepEls.forEach(function (li, k) { li.className = k === i ? "on" : (k < i ? "done" : ""); });
+          back.hidden = i === 0; next.hidden = i === 2; send.hidden = i !== 2;
+          document.getElementById("card").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+          var f = sets[i].querySelector("input, textarea, select"); if (f && i > 0) f.focus({ preventScroll: true });
+        }
+        function vals(name) { return Array.prototype.map.call(form.querySelectorAll('input[name="' + name + '"]:checked'), function (x) { return x.value; }); }
+        function valid(i) {
+          var e = document.getElementById("e" + (i + 1)); e.textContent = "";
+          if (i === 0) {
+            if (!vals("service").length) { e.textContent = "Escolha pelo menos um serviço."; return false; }
+            if (!form.description.value.trim()) { e.textContent = "Fale-me um pouco sobre o projeto."; form.description.focus(); return false; }
+          }
+          if (i === 2) {
+            if (!form.name.value.trim()) { e.textContent = "Indique o seu nome."; form.name.focus(); return false; }
+            if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.email.value.trim())) { e.textContent = "Indique um email válido."; form.email.focus(); return false; }
+            if (!document.getElementById("q-ok").checked) { e.textContent = "Marque a caixa para concordar."; return false; }
+          }
+          return true;
+        }
+        next.addEventListener("click", function () { if (valid(cur)) show(cur + 1); });
+        back.addEventListener("click", function () { show(cur - 1); });
+
+        /* colours */
+        var colors = document.getElementById("colors"), addBtn = document.getElementById("addColor");
+        addBtn.addEventListener("click", function () {
+          var n = colors.querySelectorAll(".swatch").length; if (n >= 4) return;
+          var w = document.createElement("span"); w.className = "swatch";
+          w.innerHTML = '<input type="color" name="color" value="#ffed00" aria-label="Cor ' + (n + 1) + '" /><button type="button" aria-label="Remover cor ' + (n + 1) + '">&times;</button>';
+          w.querySelector("button").addEventListener("click", function () { w.remove(); addBtn.hidden = false; });
+          colors.insertBefore(w, addBtn); if (n + 1 >= 4) addBtn.hidden = true;
+        });
+
+        /* sketch pad */
+        var cv = document.getElementById("pad"), ctx = cv.getContext("2d"), pen = "#111111", drawing = false, strokes = [], curS = null, drawn = false;
+        function redraw() {
+          ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cv.width, cv.height); ctx.lineCap = "round"; ctx.lineJoin = "round";
+          strokes.forEach(function (s) {
+            ctx.strokeStyle = s.c; ctx.fillStyle = s.c; ctx.lineWidth = s.w; ctx.beginPath();
+            if (s.p.length === 1) { ctx.arc(s.p[0][0], s.p[0][1], s.w / 2, 0, 7); ctx.fill(); return; }
+            ctx.moveTo(s.p[0][0], s.p[0][1]); s.p.forEach(function (q) { ctx.lineTo(q[0], q[1]); }); ctx.stroke();
+          });
+        }
+        redraw();
+        function pos(e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; }
+        cv.addEventListener("pointerdown", function (e) { drawing = true; cv.setPointerCapture(e.pointerId); curS = { c: pen, w: +document.getElementById("size").value * 2, p: [pos(e)] }; strokes.push(curS); drawn = true; redraw(); e.preventDefault(); });
+        cv.addEventListener("pointermove", function (e) { if (!drawing) return; curS.p.push(pos(e)); redraw(); });
+        ["pointerup", "pointercancel"].forEach(function (t) { cv.addEventListener(t, function () { drawing = false; }); });
+        document.querySelectorAll(".tools .dot").forEach(function (d) { d.addEventListener("click", function () {
+          pen = d.getAttribute("data-c"); document.querySelectorAll(".tools .dot").forEach(function (x) { x.setAttribute("aria-pressed", x === d ? "true" : "false"); }); }); });
+        document.getElementById("undo").addEventListener("click", function () { strokes.pop(); drawn = strokes.length > 0; redraw(); });
+        document.getElementById("clear").addEventListener("click", function () { strokes = []; drawn = false; redraw(); });
+
+        /* send */
+        var done = document.getElementById("done");
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (form.botcheck.value) return;
+          if (!valid(0)) { show(0); return; } if (!valid(2)) return;
+          var svc = vals("service"), styles = vals("style"), cols = Array.prototype.map.call(form.querySelectorAll('input[name="color"]'), function (x) { return x.value; });
+          var budget = vals("budget")[0] || "Não indicado", when = form.deadline.value || "Não indicado";
+          var msg = ["NOVO PEDIDO DE ORÇAMENTO", "",
+            "Serviços: " + svc.join(", "), "Projeto ou marca: " + (form.project.value.trim() || "-"), "",
+            "Sobre o projeto:", form.description.value.trim(), "",
+            "Estilos: " + (styles.join(", ") || "-"), "Cores: " + (cols.join(", ") || "-"),
+            "Orçamento: " + budget, "Prazo: " + when, "",
+            "Referências:", (form.references.value.trim() || "-"), "",
+            "Esboço: " + (drawn ? "Sim. O cliente pode descarregá-lo e vai enviá-lo por email." : "Não"),
+            "Empresa ou site: " + (form.company.value.trim() || "-")].join("\n");
+          var name = form.name.value.trim(), email = form.email.value.trim(), subject = "Pedido de orçamento: " + svc.join(", ");
+          function finish() {
+            form.hidden = true; document.getElementById("steps").hidden = true; done.hidden = false;
+            if (drawn) { document.getElementById("sketchMsg").hidden = false; document.getElementById("dl").hidden = false; }
+            done.focus();
+          }
+          document.getElementById("dl").addEventListener("click", function () {
+            var a = document.createElement("a"); a.download = "o-meu-esboco.png"; a.href = cv.toDataURL("image/png"); document.body.appendChild(a); a.click(); a.remove();
+          });
+          if (!cfg.web3formsKey) {
+            location.href = "mailto:brunomiguelsantosreis@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(msg + "\n\n" + name + " (" + email + ")");
+            finish(); return;
+          }
+          send.disabled = true; var e3 = document.getElementById("e3"); e3.textContent = "A enviar\u2026";
+          fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({ access_key: cfg.web3formsKey, subject: subject, from_name: name, name: name, email: email, message: msg, botcheck: "" }) })
+            .then(function (r) { return r.json(); })
+            .then(function (j) { if (j && j.success) { e3.textContent = ""; finish(); } else throw new Error("fail"); })
+            .catch(function () { e3.textContent = "Algo correu mal. Tente outra vez ou use a página de contacto."; })
+            .then(function () { send.disabled = false; });
+        });
+      })();
+    </script>
+  </body>
+</html>
