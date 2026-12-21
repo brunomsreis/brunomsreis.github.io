@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script src="/assets/consent.js"></script>
+
+    <title>Serviços | Branding, Redes Sociais, Fotografia, Vídeo e Web Design | Bruno Reis</title>
+    <meta name="description" content="Serviços de design de Bruno Reis em Portugal: logótipo e identidade de marca, design para redes sociais, fotografia, vídeo e motion graphics, UX/UI e web design. Veja o trabalho e peça um orçamento." />
+    <link rel="canonical" href="https://www.brunoreis.work/pt/servicos/" />
+    <link rel="alternate" hreflang="en" href="https://www.brunoreis.work/services/" />
+    <link rel="alternate" hreflang="pt" href="https://www.brunoreis.work/pt/servicos/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.brunoreis.work/services/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Serviços | Bruno Reis" />
+    <meta property="og:description" content="Branding, redes sociais, fotografia, vídeo e web design, com exemplos reais de projetos." />
+    <meta property="og:url" content="https://www.brunoreis.work/pt/servicos/" />
+    <meta property="og:locale" content="pt_PT" />
+    <meta property="og:image" content="https://www.brunoreis.work/assets/og-share.jpg" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Bruno Reis","url":"https://www.brunoreis.work/pt/servicos/","areaServed":"PT","description":"Branding, design para redes sociais, fotografia, vídeo e web design.","hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Logo & brand identity"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Social media design"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Photography"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Video & motion"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"UX/UI & web design"}}]}}</script>
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/assets/fonts/montserrat-latin.woff" as="font" type="font/woff" crossorigin />
+    <link rel="stylesheet" href="/assets/fonts.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      :root { --bg: #fff; --fg: #111; --muted: #555; --yellow: #ffed00; --accent:#ffed00; }
+      body.dark-mode { --bg: #121212; --fg: #f0f0f0; --muted: #bbb; }
+      body { font-family: "Montserrat", sans-serif; background: var(--bg); color: var(--fg); overflow-x: hidden; transition: background .3s, color .3s; }
+      a { color: inherit; text-decoration: none; }
+      nav { position: fixed; top: 20px; right: 30px; background: rgba(255,255,255,.88); backdrop-filter: blur(8px); border-radius: 30px; box-shadow: 0 4px 12px rgba(0,0,0,.18); z-index: 1000; padding: 8px 20px; font-weight: 600; display: flex; gap: 30px; }
+      nav a { font-size: 1rem; text-transform: uppercase; letter-spacing: .1em; color: #111; padding: 8px 12px; border-radius: 20px; transition: background-color .3s, color .3s; }
+      nav a:hover, nav a.active { background-color: #000; color: #fff; }
+      .dark-mode nav { background: rgba(30,30,30,.88); } .dark-mode nav a { color: #ccc; }
+      .dark-mode nav a:hover, .dark-mode nav a.active { background-color: #f0f0f0; color: #000; }
+      .dark-toggle { position: fixed; top: 20px; left: 30px; background: #111; color: #fff; border: none; box-shadow: 0 0 0 1px rgba(255,255,255,.45); padding: 8px 16px; border-radius: 30px; font: inherit; font-size: .9rem; cursor: pointer; z-index: 1001; }
+      .dark-mode .dark-toggle { background: #eee; color: #111; }
+      main { display: block; }
+      .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+      .band { padding: 88px 0 96px; position: relative; }
+      .on-neutral { background: var(--bg); color: var(--fg); transition: background .3s, color .3s; }
+      .eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 14px; }
+      h1 { font-size: clamp(2.6rem, 7vw, 5.4rem); line-height: .98; font-weight: 800; letter-spacing: -.03em; }
+      h2 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); line-height: 1.12; font-weight: 800; letter-spacing: -.02em; max-width: 24ch; }
+      .lead { font-size: 1.15rem; line-height: 1.55; max-width: 46ch; margin-top: 22px; opacity: .94; }
+      .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; margin-top: 38px; max-width: 580px; border-top: 1px solid rgba(255,255,255,.35); }
+      .facts div { padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.35); }
+      .facts dt { font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 4px; color: var(--accent); }
+      .facts dd { font-size: .95rem; line-height: 1.4; }
+      .big { font-size: clamp(1.35rem, 2.8vw, 2.1rem); line-height: 1.3; font-weight: 700; letter-spacing: -.01em; max-width: 30ch; }
+      .big em { font-style: normal; background: var(--accent); color: #111; padding: 0 6px; border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+      .note { font-size: .95rem; margin-top: 18px; opacity: .88; max-width: 60ch; line-height: 1.55; }
+      .copy p { line-height: 1.7; font-size: 1rem; } .copy p + p { margin-top: 18px; }
+      a:focus-visible, button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+      .on-neutral a:focus-visible, .on-neutral button:focus-visible { outline-color: #111; } .dark-mode .on-neutral a:focus-visible, .dark-mode .on-neutral button:focus-visible { outline-color: var(--yellow); }
+      footer { text-align: center; padding: 40px 20px 20px; font-size: .9rem; color: #666; font-weight: 500; user-select: none; }
+      .dark-mode footer { color: #bbb; }
+      @media (max-width: 800px) { .band { padding: 64px 0 72px; } .facts { grid-template-columns: 1fr; } }
+      @media (max-width: 600px) {
+        nav { top: 10px; right: 10px; gap: 2px; padding: 4px 8px; } nav a { font-size: .75rem; padding: 6px 8px; letter-spacing: .06em; }
+        .dark-toggle { top: 10px; left: 10px; font-size: .85rem; padding: 7px 13px; }
+      }
+
+      [hidden] { display: none !important; }
+      body { --ink: #0b0b12; --pink: #ff5fd2; --teal: #19c3b1; }
+      .hero { color: #fff; padding: 140px 0 90px; background: radial-gradient(900px 500px at 85% -10%, rgba(255,95,210,.28), transparent 60%), radial-gradient(700px 500px at -5% 110%, rgba(25,195,177,.25), transparent 60%), #0b0b12; }
+      .hero .eyebrow { color: var(--accent); }
+      .hero h1 .hl { background: var(--accent); color: #111; padding: 0 .12em; border-radius: 6px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+      .hero .btns, .cta .btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+      .btn { font: inherit; font-weight: 800; border-radius: 99px; padding: 13px 26px; border: 2px solid #111; background: var(--accent); color: #111; display: inline-block; transition: transform .2s; }
+      .btn:hover { transform: translateY(-2px); } .btn.o { background: transparent; color: #fff; border-color: #fff; }
+      .list { padding: 72px 0 40px; background: var(--bg); color: var(--fg); transition: background .3s, color .3s; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; margin-top: 36px; }
+      .svc { position: relative; border: 2px solid var(--fg); border-radius: 22px; padding: 28px 26px 26px; box-shadow: 8px 8px 0 var(--c); background: var(--bg); }
+      .svc .num { font-weight: 800; font-size: .85rem; letter-spacing: .12em; color: var(--muted); }
+      .svc h3 { font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; margin: 6px 0 10px; }
+      .svc p { line-height: 1.55; } .svc ul { margin: 14px 0 0 1.1em; line-height: 1.7; }
+      .svc .see { margin-top: 18px; font-size: .75rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+      .ex { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+      .ex a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; padding: 3px 0; }
+      .how { padding: 56px 0 80px; background: var(--bg); color: var(--fg); }
+      .steps { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 22px; margin-top: 30px; }
+      .steps li { counter-increment: s; border-top: 4px solid var(--fg); padding-top: 14px; line-height: 1.55; }
+      .steps li::before { content: "0" counter(s); display: block; font-weight: 800; font-size: .85rem; letter-spacing: .1em; margin-bottom: 6px; }
+      .steps b { display: block; font-size: 1.1rem; margin-bottom: 4px; }
+      .cta { color: #fff; background: #0b0b12; padding: 80px 0; } .cta h2 { max-width: 20ch; }
+      .cta .eyebrow { color: var(--accent); }
+      .dark-mode .svc { border-color: #f0f0f0; }
+      @media (max-width: 800px) { .hero { padding: 112px 0 64px; } .grid { grid-template-columns: 1fr; } }
+      @media (prefers-reduced-motion: reduce) { .btn:hover { transform: none; } }
+    </style>
+  </head>
+  <body>
+    <script>try{if(localStorage.getItem('theme')!=='light')document.body.classList.add('dark-mode')}catch(e){}</script>
+    <button class="dark-toggle" type="button" aria-label="Alternar entre modo claro e escuro" onclick="toggleDarkMode()"><span aria-hidden="true">&#127763;</span> Modo</button>
+    <nav>
+      <a href="/pt/">Início</a>
+      <a href="/portfolio/">Portefólio</a>
+      <a href="/pt/servicos/" class="active" aria-current="page">Serviços</a>
+      <a href="/pt/cv/">CV</a>
+      <a href="/services/" hreflang="en" lang="en" title="English">EN</a>
+    </nav>
+    <main>
+      <header class="band hero">
+        <div class="wrap">
+          <p class="eyebrow">Serviços</p>
+          <h1>Design que<br />o ajuda a <span class="hl">ser visto.</span></h1>
+          <p class="lead">Branding, redes sociais, fotografia, vídeo e web design para pequenos negócios, associações e eventos, a partir de Portugal e com trabalho remoto.</p>
+          <div class="btns"><a class="btn" href="/pt/orcamento/">Pedir orçamento</a><a class="btn o" href="/portfolio/">Ver o portefólio</a></div>
+        </div>
+      </header>
+      <section class="list" aria-labelledby="what">
+        <div class="wrap">
+          <p class="eyebrow">O que faço</p>
+          <h2 id="what">Cinco formas de ajudar.</h2>
+          <div class="grid">
+<article class="svc" style="--c:#ffed00"><p class="num" aria-hidden="true">01</p><h3>Logótipo e identidade de marca</h3><p>Um logótipo é o início, não o fim. Construo as cores, a tipografia e as pequenas regras que fazem uma marca parecer a mesma em todo o lado.</p><ul><li>Logótipo e variações</li><li>Paleta de cores e tipografia</li><li>Manual de marca e templates</li></ul><p class="see">Ver exemplos</p><div class="ex"><a href="/carmine-branding.html">Branding CarMine <span aria-hidden="true">→</span></a><a href="/pt/transformec.html">TransformEC <span aria-hidden="true">→</span></a><a href="/project9.html">Design de logótipos <span aria-hidden="true">→</span></a></div></article>
+<article class="svc" style="--c:#ff5fd2"><p class="num" aria-hidden="true">02</p><h3>Design para redes sociais</h3><p>Publicações, stories e banners que seguem a sua marca e são fáceis de continuar a produzir.</p><ul><li>Templates de publicações e stories</li><li>Visuais de campanhas e eventos</li><li>Banners e capas</li></ul><p class="see">Ver exemplos</p><div class="ex"><a href="/project34.html">Design para redes sociais <span aria-hidden="true">→</span></a><a href="/carmine-branding.html">Publicações sociais CarMine <span aria-hidden="true">→</span></a><a href="/pt/WaitMagazine.html">WAIT Magazine <span aria-hidden="true">→</span></a></div></article>
+<article class="svc" style="--c:#19c3b1"><p class="num" aria-hidden="true">03</p><h3>Fotografia</h3><p>Fotografia de produto, de eventos e de lugares, editada com um aspeto consistente para web e redes sociais.</p><ul><li>Fotografia de produto</li><li>Fotografia de eventos e lugares</li><li>Edição e retoque</li></ul><p class="see">Ver exemplos</p><div class="ex"><a href="/boutique-prata.html">Boutique Prata <span aria-hidden="true">→</span></a><a href="/guesthouse-photography.html">Fotografia de guesthouse <span aria-hidden="true">→</span></a><a href="/project33.html">Edição em estilo Polaroid <span aria-hidden="true">→</span></a></div></article>
+<article class="svc" style="--c:#ff8a3d"><p class="num" aria-hidden="true">04</p><h3>Vídeo e motion</h3><p>Vídeos curtos, entrevistas e gráficos animados para redes sociais e apresentações.</p><ul><li>Vídeo curto e Shorts</li><li>Motion graphics e logótipos animados</li><li>Edição e legendas</li></ul><p class="see">Ver exemplos</p><div class="ex"><a href="/beat.html">be@t <span aria-hidden="true">→</span></a><a href="/motion-graphics-ebankit.html">Motion graphics na ebankIT <span aria-hidden="true">→</span></a><a href="/personal-videos.html">Vídeos pessoais <span aria-hidden="true">→</span></a></div></article>
+<article class="svc" style="--c:#7b8cff"><p class="num" aria-hidden="true">05</p><h3>UX/UI e web design</h3><p>Interfaces claras para apps e sites, do primeiro esboço ao protótipo clicável.</p><ul><li>Conceitos de apps e sites</li><li>Protótipos e fluxos de utilização</li><li>Landing pages</li></ul><p class="see">Ver exemplos</p><div class="ex"><a href="/pt/coHabitApp.html">coHabitApp <span aria-hidden="true">→</span></a><a href="/lumos-cafe.html">Lumos Café <span aria-hidden="true">→</span></a><a href="/focusflow.html">FocusFlow <span aria-hidden="true">→</span></a></div></article>
+          </div>
+        </div>
+      </section>
+      <section class="how" aria-labelledby="how">
+        <div class="wrap">
+          <p class="eyebrow">Como trabalhamos</p>
+          <h2 id="how">Simples, em quatro passos.</h2>
+          <ol class="steps">
+            <li><b>Conte-me a ideia</b>Preencha o <a href="/pt/orcamento/" style="text-decoration:underline">formulário de orçamento</a>, que é curto, ou envie uma mensagem. Esboços e referências são bem-vindos.</li>
+            <li><b>Receba um orçamento claro</b>Respondo em 2 dias com âmbito, prazo e preço.</li>
+            <li><b>Criamos em conjunto</b>Partilho versões intermédias para poder dar feedback cedo.</li>
+            <li><b>Ficheiros finais</b>Recebe tudo pronto a usar, nos formatos de que precisa.</li>
+          </ol>
+        </div>
+      </section>
+      <section class="band cta" aria-labelledby="cta">
+        <div class="wrap">
+          <p class="eyebrow">Próximo passo</p>
+          <h2 id="cta">Tem um projeto em mente?</h2>
+          <div class="btns"><a class="btn" href="/pt/orcamento/">Pedir orçamento</a><a class="btn o" href="/contact/">Contacto</a><a class="btn o" data-book hidden>Marcar uma chamada</a></div>
+        </div>
+      </section>
+    </main>
+    <footer>&copy; 2026 Bruno Reis</footer>
+    <script src="/assets/site-config.js"></script>
+    <script>function toggleDarkMode(){document.body.classList.toggle("dark-mode");try{localStorage.setItem("theme",document.body.classList.contains("dark-mode")?"dark":"light")}catch(e){}}</script>
+  </body>
+</html>

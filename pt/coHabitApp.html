@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Google Analytics, loaded only after cookie consent -->
+    <script src="/assets/consent.js"></script>
+
+    <title>coHabit App — Design UX/UI | Bruno Reis</title>
+    <meta name="description" content="A coHabit é uma app para encontrar colegas de casa e partilhar habitação, centrada na compatibilidade, na confiança e na comunidade — para se sentir em casa desde o primeiro match." />
+    <link rel="canonical" href="https://www.brunoreis.work/pt/coHabitApp.html" />
+    <link rel="alternate" hreflang="en" href="https://www.brunoreis.work/coHabitApp.html" />
+    <link rel="alternate" hreflang="pt" href="https://www.brunoreis.work/pt/coHabitApp.html" />
+    <link rel="alternate" hreflang="x-default" href="https://www.brunoreis.work/coHabitApp.html" />
+    <link rel="alternate" hreflang="en" href="https://www.brunoreis.work/coHabitApp.html" />
+    <link rel="alternate" hreflang="pt" href="https://www.brunoreis.work/pt/coHabitApp.html" />
+    <link rel="alternate" hreflang="x-default" href="https://www.brunoreis.work/coHabitApp.html" />
+    <meta property="og:locale" content="pt_PT">
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="coHabit App — UX/UI Design | Bruno Reis" />
+    <meta property="og:description" content="A coHabit é uma app para encontrar colegas de casa e partilhar habitação, centrada na compatibilidade, na confiança e na comunidade — para se sentir em casa desde o primeiro match." />
+    <meta property="og:url" content="https://www.brunoreis.work/pt/coHabitApp.html" />
+    <meta property="og:image" content="https://www.brunoreis.work/assets/og/cohabitapp.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="coHabit | Bruno Reis" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/assets/fonts/montserrat-latin.woff" as="font" type="font/woff" crossorigin />
+    <link rel="stylesheet" href="/assets/fonts.css" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Montserrat", sans-serif;
+        background: #fff;
+        color: #111;
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+        transition: background 0.3s, color 0.3s;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      nav {
+        position: fixed;
+        top: 20px;
+        right: 30px;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(8px);
+        border-radius: 30px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+        padding: 8px 20px;
+        font-weight: 600;
+        display: flex;
+        gap: 30px;
+        transition: background 0.3s, color 0.3s;
+      }
+      nav a {
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #111;
+        padding: 8px 12px;
+        border-radius: 20px;
+        transition: background-color 0.3s, color 0.3s;
+      }
+      nav a:hover,
+      nav a.active {
+        background-color: #000;
+        color: #fff;
+      }
+      main {
+        max-width: 900px;
+        margin: 100px auto 120px;
+        padding: 0 20px;
+      }
+      h1 {
+        font-weight: 700;
+        font-size: 2.8rem;
+        margin-bottom: 15px;
+        color: #111;
+        text-shadow: none;
+        transition: color 0.3s;
+      }
+      .description {
+        font-size: 1.2rem;
+        color: #555;
+        margin-bottom: 40px;
+        line-height: 1.5;
+        transition: color 0.3s;
+      }
+      .gallery {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+      }
+      .gallery img {
+        width: 100%;
+        border-radius: 14px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        transition: transform 0.4s ease;
+        cursor: pointer;
+      }
+      .gallery img:hover {
+        transform: scale(1.04);
+      }
+      footer {
+        text-align: center;
+        padding: 40px 20px 20px;
+        font-size: 0.9rem;
+        color: #666;
+        font-weight: 500;
+        user-select: none;
+        transition: color 0.3s;
+      }
+      .dark-toggle {
+        position: fixed;
+        top: 20px;
+        left: 30px;
+        background: #111;
+        color: #fff;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 30px;
+        font-size: 0.9rem;
+        cursor: pointer;
+        z-index: 1001;
+        transition: background 0.3s, color 0.3s;
+      }
+      .dark-mode .dark-toggle {
+        background: #eee;
+        color: #111;
+      }
+      /* --- DARK MODE --- */
+      .dark-mode {
+        background: #121212;
+        color: #f0f0f0;
+      }
+      .dark-mode nav {
+        background: rgba(30, 30, 30, 0.85);
+      }
+      .dark-mode nav a {
+        color: #ccc;
+      }
+      .dark-mode nav a:hover,
+      .dark-mode nav a.active {
+        background-color: #f0f0f0;
+        color: #000;
+      }
+      .dark-mode h1 {
+        color: #ffb3b3;
+      }
+      .dark-mode .description {
+        color: #bbb;
+      }
+      .dark-mode footer {
+        color: #bbb;
+      }
+      /* Lightbox styles */
+      .lightbox {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.85);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+        visibility: hidden;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      .lightbox img {
+        max-width: 90%;
+        max-height: 80%;
+        border-radius: 10px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        transition: box-shadow 0.3s;
+      }
+      .lightbox.show {
+        visibility: visible;
+        opacity: 1;
+      }
+      .lightbox:after {
+        content: "×";
+        position: absolute;
+        top: 30px;
+        right: 40px;
+        font-size: 2.5rem;
+        color: #fff;
+        cursor: pointer;
+        transition: color 0.3s;
+      }
+      .dark-mode .lightbox:after {
+        color: #ffb3b3;
+      }
+      @media (max-width: 600px) {
+        nav {
+          top: 10px;
+          right: 10px;
+          gap: 15px;
+          padding: 6px 14px;
+        }
+        nav a {
+          font-size: 0.9rem;
+          padding: 6px 10px;
+        }
+        .dark-toggle {
+          top: 10px;
+          left: 10px;
+          font-size: 0.85rem;
+          padding: 7px 13px;
+        }
+      }
+    
+      /* Redesign */
+      main { max-width: none; margin: 0; padding: 0 0 60px; }
+      .ch-wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+      .ch-head { background: #005373; color: #fff; padding: 130px 0 90px; position: relative; overflow: hidden; }
+      .ch-head::before { content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%; background: #c74755; right: -80px; top: 60px; }
+      .ch-head::after { content: ""; position: absolute; width: 230px; height: 230px; border-radius: 50%; background: #90e0c0; right: 190px; top: 330px; mix-blend-mode: normal; opacity: .95; }
+      .ch-head .ch-wrap { position: relative; z-index: 1; }
+      .ch-eyebrow, .ch-tag { font-size: .8rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+      .ch-eyebrow { color: #90e0c0; margin-bottom: 14px; }
+      .ch-head h1, .dark-mode .ch-head h1 { color: #fff; font-size: clamp(3.4rem, 11vw, 8rem); line-height: .95; font-weight: 800; letter-spacing: -.04em; margin: 0; }
+      .ch-lead { font-size: 1.2rem; line-height: 1.55; max-width: 46ch; margin-top: 22px; }
+      .ch-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin-top: 52px; max-width: 620px; border-top: 1px solid rgba(255,255,255,.4); }
+      .ch-facts div { padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.4); }
+      .ch-facts dt { font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #90e0c0; margin-bottom: 4px; }
+      .ch-facts dd { font-size: .95rem; line-height: 1.4; }
+
+      .ch-split { display: grid; grid-template-columns: 1fr 1fr; }
+      .ch-card { padding: 72px 40px 80px; }
+      .ch-card.prob { background: #d04a59; color: #000; }
+      .ch-card.sol { background: #90e0c0; color: #0a2a22; }
+      .ch-card .ch-tag { margin-bottom: 18px; }
+      .ch-big { font-size: clamp(1.05rem, 1.7vw, 1.3rem); line-height: 1.6; font-weight: 600; max-width: 38ch; }
+
+      .ch-band { background: var(--bg-soft, #f2f4f7); color: #111; padding: 84px 0; }
+      .dark-mode .ch-band { background: #1b1d22; color: #f0f0f0; }
+      .ch-tag.dark { color: #005373; margin-bottom: 14px; } .dark-mode .ch-tag.dark { color: #90e0c0; }
+      .ch-band h2 { font-size: clamp(1.7rem, 4vw, 2.8rem); line-height: 1.1; font-weight: 800; letter-spacing: -.02em; max-width: 20ch; }
+      .ch-process { list-style: none; display: flex; gap: 6px; margin-top: 44px; counter-reset: ph; }
+      .ch-process li { counter-increment: ph; position: relative; min-width: 0; background: #005373; color: #fff; border-radius: 12px; padding: 54px 14px 16px; display: flex; flex-direction: column; justify-content: flex-end; min-height: 140px; }
+      .ch-process li:nth-child(even) { background: #c74755; color: #000; }
+      .ch-process li:nth-child(4) { background: #005373; color: #fff; }
+      .ch-process li::before { content: counter(ph, decimal-leading-zero); position: absolute; top: 14px; left: 14px; font-weight: 800; font-size: 1.4rem; }
+      .ch-process span { font-weight: 800; font-size: .95rem; overflow-wrap: anywhere; } .ch-process b { font-weight: 500; font-size: .8rem; }
+
+      .ch-how { padding: 84px 0; background: var(--bg); color: var(--fg); transition: background .3s, color .3s; }
+      .ch-how-grid { display: grid; grid-template-columns: 1.4fr .8fr; gap: 56px; align-items: center; }
+      .ch-text { font-size: 1.05rem; line-height: 1.7; margin-top: 14px; max-width: 56ch; }
+      .ch-score { aspect-ratio: 1; border-radius: 50%; background: #90e0c0; color: #0a2a22; display: grid; place-content: center; text-align: center; box-shadow: 0 0 0 14px rgba(144,224,192,.3), 0 0 0 30px rgba(144,224,192,.15); width: min(100%, 280px); justify-self: center; }
+      .ch-score b { font-size: 4rem; line-height: 1; font-weight: 800; letter-spacing: -.03em; } .ch-score span { font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; }
+
+      .ch-id-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+      .ch-id-card { background: #fff; color: #111; border-radius: 16px; padding: 24px; box-shadow: 0 10px 26px rgba(0,0,0,.1); }
+      .dark-mode .ch-id-card { background: #26282e; color: #f0f0f0; }
+      .ch-id-card strong { display: block; font-size: 1.05rem; margin: 12px 0 8px; }
+      .ch-id-card p { font-size: .92rem; line-height: 1.6; }
+      .ch-id-card .aa { display: block; font-size: 3.6rem; line-height: 1; font-weight: 800; color: #005373; } .dark-mode .ch-id-card .aa { color: #90e0c0; }
+      .dots { display: flex; gap: 8px; height: 58px; align-items: center; } .dots i { width: 46px; height: 46px; border-radius: 50%; display: block; }
+      .dots i.sq { border-radius: 14px; background: #005373; } .dots i.rd { background: #c74755; border-radius: 50% 50% 50% 8px; }
+
+      .stacklabel { max-width: 1000px; margin: 56px auto 18px; padding: 0 20px; color: #005373; } .dark-mode .stacklabel { color: #90e0c0; }
+      .stacklabel small { font-weight: 500; letter-spacing: .04em; text-transform: none; font-size: .85rem; opacity: .85; }
+      /* The panels were designed as one long page: stack them with no gaps */
+      .gallery { max-width: 990px; margin: 0 auto; display: block; border-radius: 16px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.3); line-height: 0; }
+      .gallery img, .gallery video, .gallery video.anim { display: block; width: 100%; height: auto; border-radius: 0; box-shadow: none; transition: none; }
+      .gallery img:hover { transform: none; }
+      a:focus-visible, button:focus-visible { outline: 3px solid #ffed00; outline-offset: 3px; }
+
+      @media (max-width: 800px) {
+        .ch-head { padding: 110px 0 80px; } .ch-head::before { width: 260px; height: 260px; right: -90px; top: 40px; } .ch-head::after { width: 140px; height: 140px; right: 20px; top: 250px; }
+        .ch-split { grid-template-columns: 1fr; } .ch-card { padding: 56px 20px 60px; }
+        .ch-how-grid { grid-template-columns: 1fr; gap: 40px; } .ch-id-grid { grid-template-columns: 1fr; }
+        .ch-facts { grid-template-columns: 1fr; }
+        .ch-process { flex-wrap: wrap; } .ch-process li { flex: 1 1 40% !important; min-height: 110px; }
+        .gallery { margin: 0 12px; border-radius: 12px; }
+      }
+          :root { --bg: #fff; --fg: #111; } body.dark-mode { --bg: #121212; --fg: #f0f0f0; }
+    </style>
+      <link rel="stylesheet" href="/assets/case-study.css" />
+      <link rel="stylesheet" href="/assets/anim.css" />
+      <link rel="stylesheet" href="/assets/weather-tune.css" />
+    <link rel="stylesheet" href="/assets/project-nav.css" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "name": "coHabit App — UX/UI Design", "url": "https://www.brunoreis.work/pt/coHabitApp.html", "author": {"@type": "Person", "name": "Bruno Reis", "url": "https://www.brunoreis.work/"}, "description": "A coHabit é uma app para encontrar colegas de casa e partilhar habitação, centrada na compatibilidade, na confiança e na comunidade — para se sentir em casa desde o primeiro match.", "image": "https://www.brunoreis.work/assets/og/cohabitapp.jpg", "inLanguage": "pt-PT"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.brunoreis.work/"}, {"@type": "ListItem", "position": 2, "name": "Portfolio", "item": "https://www.brunoreis.work/portfolio/"}, {"@type": "ListItem", "position": 3, "name": "coHabit App — UX/UI Design", "item": "https://www.brunoreis.work/coHabitApp.html"}]}]}</script>
+  </head>
+  <body>
+    <script>try{if(localStorage.getItem('theme')!=='light')document.body.classList.add('dark-mode')}catch(e){}</script>
+    <button class="dark-toggle" aria-label="Alternar entre modo claro e escuro" onclick="toggleDarkMode()"><span aria-hidden="true">🌓</span> Modo</button>
+    <div class="wt-widget wt-fixed" id="weather-tune" hidden>
+      <button class="wt-btn" type="button" aria-label="Ouvir pré-visualização" aria-pressed="false" disabled>
+        <svg class="wt-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="wt-play" d="M8 5v14l11-7z"/><path class="wt-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+      </button>
+      <img class="wt-cover" alt="" width="26" height="26" hidden>
+      <div class="wt-text"><span class="wt-title"></span><span class="wt-meta"></span></div>
+    </div>
+
+    <nav>
+      <a href="/index.html">Início</a>
+      <a href="/portfolio/">Portefólio</a>
+      <a href="/pt/cv/">CV</a>
+<a href="/coHabitApp.html" hreflang="en" lang="en" title="English">EN</a>
+    </nav>
+
+    <main>
+      <header class="ch-head">
+        <div class="ch-wrap">
+          <p class="ch-eyebrow">Design UX/UI &middot; Conceito de app móvel</p>
+          <h1>coHabit</h1>
+          <p class="ch-lead">Uma app para encontrar colegas de casa e partilhar habitação, centrada na compatibilidade, na confiança e na comunidade, para se sentir em casa desde o primeiro match.</p>
+          <dl class="ch-facts">
+            <div><dt>Tipo</dt><dd>Conceito de app móvel (UX/UI e branding)</dd></div>
+            <div><dt>Âmbito</dt><dd>Investigação de utilizadores, definição do problema, branding, wireframes e design de UI</dd></div>
+            <div><dt>Cronograma</dt><dd>9 semanas, em 5 fases</dd></div>
+            <div><dt>Foco</dt><dd>Interfaces acessíveis e orientadas pela emoção</dd></div>
+          </dl>
+        </div>
+      </header>
+
+      <section class="ch-split">
+        <article class="ch-card prob"><p class="ch-tag">O problema</p><p class="ch-big">Encontrar um colega de casa compatível é muitas vezes stressante e pouco fiável. As plataformas existentes focam-se sobretudo no preço e na localização e ignoram o lado humano da coabitação: personalidade, hábitos e estilo de vida. O resultado são expectativas desencontradas e situações de convivência desconfortáveis.</p></article>
+        <article class="ch-card sol"><p class="ch-tag">A solução</p><p class="ch-big">A coHabit ajuda as pessoas a encontrar colegas de casa que realmente combinam com o seu estilo de vida. Faz o match de utilizadores por valores, rotinas e preferências partilhados, e não só por renda ou localização, e junta matching inteligente e perfis verificados a um design visual acolhedor para transformar a procura de colegas num percurso mais confortável e centrado nas pessoas.</p></article>
+      </section>
+
+      <section class="ch-band">
+        <div class="ch-wrap">
+          <p class="ch-tag dark">Processo</p>
+          <h2>Nove semanas, cinco fases.</h2>
+          <ol class="ch-process" aria-label="Fases do processo e a sua duração em semanas">
+            <li style="flex:1"><span>Investigação</span><b>1 semana</b></li>
+            <li style="flex:2"><span>Esboços</span><b>2 semanas</b></li>
+            <li style="flex:1"><span>Wireframes</span><b>1 semana</b></li>
+            <li style="flex:4"><span>Design UX/UI</span><b>4 semanas</b></li>
+            <li style="flex:1"><span>Fecho do estudo</span><b>1 semana</b></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="ch-how">
+        <div class="ch-wrap ch-how-grid">
+          <div>
+            <p class="ch-tag dark">Como funciona</p>
+            <p class="ch-text">As pessoas entram ou registam-se e escolhem um papel, consoante oferecem um quarto ou procuram um, e preenchem um perfil. Quem oferece um quarto cria um anúncio, vê matches e conversa; quem procura vê anúncios e recebe matches. Os dois percursos terminam da mesma forma: um match, uma conversa e a confirmação de um colega de casa.</p>
+            <p class="ch-text">Os perfis mostram uma pontuação de compatibilidade (por exemplo 93%) e a app inclui filtros, entre eles o intervalo de preço, e uma vista de mapa dos quartos disponíveis.</p>
+          </div>
+          <div class="ch-score" role="img" aria-label="Uma pontuação de compatibilidade de 93 por cento"><b>93%</b><span>compatível</span></div>
+        </div>
+      </section>
+
+      <section class="ch-band ch-id">
+        <div class="ch-wrap">
+          <p class="ch-tag dark">Identidade visual</p>
+          <h2>Simpática, de confiança, moderna.</h2>
+          <div class="ch-id-grid">
+            <div class="ch-id-card"><span class="aa" aria-hidden="true">Aa</span><strong>Tipografia</strong><p>Nunito Sans para títulos, botões e etiquetas principais de navegação, escolhida pelas terminações arredondadas que dão um aspeto simpático, de confiança e moderno, combinada com Lato para descrições e texto corrido, legível e neutra mas calorosa.</p></div>
+            <div class="ch-id-card"><span class="dots" aria-hidden="true"><i style="background:#005373"></i><i style="background:#c74755"></i><i style="background:#90e0c0"></i></span><strong>Cor e layout</strong><p>Azul profundo, com detalhes em coral e menta, em ecrãs de interface escuros, construídos numa grelha de 4 colunas com margens laterais de 16 px.</p></div>
+            <div class="ch-id-card"><span class="dots" aria-hidden="true"><i class="sq"></i><i class="rd"></i></span><strong>Aplicações da marca</strong><p>Logótipo, ícone da app e um cartaz de exterior (&ldquo;Cidade nova? Pessoas novas?&rdquo;).</p></div>
+          </div>
+        </div>
+      </section>
+
+      <p class="ch-tag stacklabel">O caso de estudo completo<br><small>Toque num painel para o ampliar.</small></p>
+      <section class="gallery" aria-label="Painéis do caso de estudo da app coHabit">
+        <img src="/project39/1.png" alt="Introdução à coHabit: o design de uma app de colegas de casa e partilha de habitação para ligar pessoas que procuram colegas" />
+        <img src="/project39/2.webp" alt="Caso de estudo coHabit, painel 2 de 17" />
+        <img src="/project39/3.png" alt="Caso de estudo coHabit, painel 3 de 17" />
+        <img src="/project39/4.webp" alt="Caso de estudo coHabit, painel 4 de 17" />
+        <img src="/project39/5.webp" alt="Caso de estudo coHabit, painel 5 de 17" />
+        <img src="/project39/6.webp" alt="Caso de estudo coHabit, painel 6 de 17" />
+        <img src="/project39/7.png" alt="Caso de estudo coHabit, painel 7 de 17" />
+        <img src="/project39/8.webp" alt="A coHabit num telemóvel com os detalhes de um quarto, e dois colegas de casa a sorrir para um tablet" />
+        <img src="/project39/9.webp" alt="Caso de estudo coHabit, painel 9 de 17" />
+        <img src="/project39/10.png" alt="Caso de estudo coHabit, painel 10 de 17" />
+        <img src="/project39/11.webp" alt="Caso de estudo coHabit, painel 11 de 17" />
+        <img src="/project39/12.png" alt="Caso de estudo coHabit, painel 12 de 17" />
+        <img src="/project39/13.webp" alt="Caso de estudo coHabit, painel 13 de 17" />
+        <img src="/project39/14.png" alt="Caso de estudo coHabit, painel 14 de 17" />
+        <img src="/project39/15.webp" alt="Caso de estudo coHabit, painel 15 de 17" />
+        <video class="anim" data-src="/project39/16.mp4" poster="/project39/16.jpg" width="990" height="840" muted loop playsinline preload="none" role="img" aria-label="Caso de estudo coHabit, painel 16 de 17"></video>
+        <img src="/project39/17.png" alt="Caso de estudo coHabit, painel 17 de 17" />
+      </section>
+    </main>
+
+    <!-- Lightbox HTML -->
+    <div class="lightbox" id="lightbox">
+      <img src="" alt="Vista ampliada" />
+    </div>
+
+    <div class="project-nav" role="navigation" aria-label="Mais projetos">
+      <div class="pn-row">
+        <a class="pn-back" href="/portfolio/">&larr; Voltar ao portefólio</a>
+        <a class="pn-next" href="/pt/WaitMagazine.html">
+          
+          <span class="pn-text"><span class="pn-kicker">Projeto seguinte</span><span class="pn-title">Fotografia editorial @ WAIT Magazine</span></span>
+          <span class="pn-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+      <div class="pn-cta">
+        <p>Gostou do que viu?</p>
+        <a class="pn-btn" href="/contact/">Vamos conversar</a>
+      </div>
+    </div>
+
+    <footer>© 2026 Bruno Reis</footer>
+
+    <script>
+      // Dark Mode
+      function toggleDarkMode() {
+        document.body.classList.toggle("dark-mode");
+        localStorage.setItem(
+          "theme",
+          document.body.classList.contains("dark-mode") ? "dark" : "light"
+        );
+      }
+      window.addEventListener("DOMContentLoaded", () => {
+        // Dark mode preference
+        if (localStorage.getItem("theme") !== "light") {
+          document.body.classList.add("dark-mode");
+        }
+
+        // Lightbox logic
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = lightbox.querySelector("img");
+        document.querySelectorAll(".gallery img").forEach((img) => {
+          img.addEventListener("click", () => {
+            lightboxImg.src = img.src;
+            lightbox.classList.add("show");
+          });
+        });
+        lightbox.addEventListener("click", () => {
+          lightbox.classList.remove("show");
+        });
+      });
+    </script>
+      <script src="/assets/lazy-video.js" defer></script>
+      <script src="/assets/weather-tune.js" defer></script>
+  <script src="/assets/fun.js" defer></script>
+</body>
+</html>

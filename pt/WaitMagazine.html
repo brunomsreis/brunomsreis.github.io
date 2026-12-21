@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Google Analytics, loaded only after cookie consent -->
+    <script src="/assets/consent.js"></script>
+
+    <title>WAIT Magazine — Editorial &amp; Photography | Bruno Reis</title>
+    <meta name="description" content="A WAIT é uma revista independente de fotografia criada de raiz, que junta viagem, storytelling e cultura visual." />
+    <link rel="canonical" href="https://www.brunoreis.work/pt/WaitMagazine.html" />
+    <link rel="alternate" hreflang="en" href="https://www.brunoreis.work/WaitMagazine.html" />
+    <link rel="alternate" hreflang="pt" href="https://www.brunoreis.work/pt/WaitMagazine.html" />
+    <link rel="alternate" hreflang="x-default" href="https://www.brunoreis.work/WaitMagazine.html" />
+    <link rel="alternate" hreflang="en" href="https://www.brunoreis.work/WaitMagazine.html" />
+    <link rel="alternate" hreflang="pt" href="https://www.brunoreis.work/pt/WaitMagazine.html" />
+    <link rel="alternate" hreflang="x-default" href="https://www.brunoreis.work/WaitMagazine.html" />
+    <meta property="og:locale" content="pt_PT">
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="WAIT Magazine — Editorial &amp; Photography | Bruno Reis" />
+    <meta property="og:description" content="A WAIT é uma revista independente de fotografia criada de raiz, que junta viagem, storytelling e cultura visual." />
+    <meta property="og:url" content="https://www.brunoreis.work/pt/WaitMagazine.html" />
+    <meta property="og:image" content="https://www.brunoreis.work/assets/og/waitmagazine.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="WAIT Magazine | Bruno Reis" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/assets/fonts/montserrat-latin.woff" as="font" type="font/woff" crossorigin />
+    <link rel="stylesheet" href="/assets/fonts.css" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Montserrat", sans-serif;
+        background: #fff;
+        color: #111;
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+        transition: background 0.3s, color 0.3s;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      nav {
+        position: fixed;
+        top: 20px;
+        right: 30px;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(8px);
+        border-radius: 30px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+        padding: 8px 20px;
+        font-weight: 600;
+        display: flex;
+        gap: 30px;
+        transition: background 0.3s, color 0.3s;
+      }
+      nav a {
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #111;
+        padding: 8px 12px;
+        border-radius: 20px;
+        transition: background-color 0.3s, color 0.3s;
+      }
+      nav a:hover,
+      nav a.active {
+        background-color: #000;
+        color: #fff;
+      }
+      main {
+        max-width: 900px;
+        margin: 100px auto 120px;
+        padding: 0 20px;
+      }
+      h1 {
+        font-weight: 700;
+        font-size: 2.8rem;
+        margin-bottom: 15px;
+        color: #111;
+        text-shadow: none;
+        transition: color 0.3s;
+      }
+      .description {
+        font-size: 1.2rem;
+        color: #555;
+        margin-bottom: 40px;
+        line-height: 1.5;
+        transition: color 0.3s;
+      }
+      /* Pieces stacked edge to edge so they read as one continuous page */
+      .gallery {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      }
+      .gallery video,
+      .gallery video.anim {
+        border-radius: 0;
+        box-shadow: none;
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .gallery img {
+        display: block;
+        width: 100%;
+        transition: transform 0.4s ease;
+        cursor: pointer;
+      }
+      footer {
+        text-align: center;
+        padding: 40px 20px 20px;
+        font-size: 0.9rem;
+        color: #666;
+        font-weight: 500;
+        user-select: none;
+        transition: color 0.3s;
+      }
+      .dark-toggle {
+        position: fixed;
+        top: 20px;
+        left: 30px;
+        background: #111;
+        color: #fff;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 30px;
+        font-size: 0.9rem;
+        cursor: pointer;
+        z-index: 1001;
+        transition: background 0.3s, color 0.3s;
+      }
+      .dark-mode .dark-toggle {
+        background: #eee;
+        color: #111;
+      }
+      /* --- DARK MODE --- */
+      .dark-mode {
+        background: #121212;
+        color: #f0f0f0;
+      }
+      .dark-mode nav {
+        background: rgba(30, 30, 30, 0.85);
+      }
+      .dark-mode nav a {
+        color: #ccc;
+      }
+      .dark-mode nav a:hover,
+      .dark-mode nav a.active {
+        background-color: #f0f0f0;
+        color: #000;
+      }
+      .dark-mode h1 {
+        color: #ffb3b3;
+      }
+      .dark-mode .description {
+        color: #bbb;
+      }
+      .dark-mode footer {
+        color: #bbb;
+      }
+      /* Lightbox styles */
+      .lightbox {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.85);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+        visibility: hidden;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      .lightbox img {
+        max-width: 90%;
+        max-height: 80%;
+        border-radius: 10px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        transition: box-shadow 0.3s;
+      }
+      .lightbox.show {
+        visibility: visible;
+        opacity: 1;
+      }
+      .lightbox:after {
+        content: "×";
+        position: absolute;
+        top: 30px;
+        right: 40px;
+        font-size: 2.5rem;
+        color: #fff;
+        cursor: pointer;
+        transition: color 0.3s;
+      }
+      .dark-mode .lightbox:after {
+        color: #ffb3b3;
+      }
+      @media (max-width: 600px) {
+        nav {
+          top: 10px;
+          right: 10px;
+          gap: 15px;
+          padding: 6px 14px;
+        }
+        nav a {
+          font-size: 0.9rem;
+          padding: 6px 10px;
+        }
+        .dark-toggle {
+          top: 10px;
+          left: 10px;
+          font-size: 0.85rem;
+          padding: 7px 13px;
+        }
+      }
+    
+      /* Redesign, consistent with the other project pages */
+      :root { --bg: #fff; --fg: #111; } body.dark-mode { --bg: #121212; --fg: #f0f0f0; }
+      main { max-width: none; margin: 0; padding: 0 0 70px; }
+      .wm-wrap { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+      .wm-head { background: #212123; color: #ece8df; padding: 140px 0 120px; position: relative; overflow: hidden; }
+      .wm-route { display: block; margin-top: 36px; width: min(560px, 100%); height: auto; opacity: .9; overflow: visible; }
+      .wm-route path { stroke-dashoffset: 0; animation: wm-draw 2.2s ease-out both; }
+      @keyframes wm-draw { from { stroke-dasharray: 0 1; } to { stroke-dasharray: 0.018 0.022; } }
+      .wm-eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #a9bfa3; margin-bottom: 14px; }
+      .wm-head h1, .dark-mode .wm-head h1 { color: #ece8df; font-size: clamp(3.2rem, 10vw, 7.5rem); line-height: .95; font-weight: 800; letter-spacing: -.04em; margin: 0; }
+      .wm-lead { font-size: 1.2rem; line-height: 1.55; max-width: 44ch; margin-top: 24px; }
+      .gallery.stackw { position: relative; z-index: 2; max-width: 1000px; margin: -60px auto 0; }
+      .wm-about { padding: 84px 0 10px; color: var(--fg); }
+      .wm-about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: start; }
+      .wm-quote { font-size: clamp(1.5rem, 3.2vw, 2.4rem); line-height: 1.2; font-weight: 800; letter-spacing: -.02em; border-left: 6px solid #a9bfa3; padding-left: 22px; }
+      .wm-text { font-size: 1.05rem; line-height: 1.75; }
+      .wm-text em { font-style: italic; }
+      @media (max-width: 800px) { .wm-head { padding: 120px 0 100px; } .wm-about-grid { grid-template-columns: 1fr; gap: 28px; } .gallery.stackw { margin: -48px 12px 0; } }
+      @media (prefers-reduced-motion: reduce) { .wm-route path { animation: none; } }
+    </style>
+      <link rel="stylesheet" href="/assets/anim.css" />
+      <link rel="stylesheet" href="/assets/weather-tune.css" />
+    <link rel="stylesheet" href="/assets/project-nav.css" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "name": "WAIT Magazine — Editorial & Photography", "url": "https://www.brunoreis.work/pt/WaitMagazine.html", "author": {"@type": "Person", "name": "Bruno Reis", "url": "https://www.brunoreis.work/"}, "description": "A WAIT é uma revista independente de fotografia criada de raiz, que junta viagem, storytelling e cultura visual.", "image": "https://www.brunoreis.work/assets/og/waitmagazine.jpg", "inLanguage": "pt-PT"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.brunoreis.work/"}, {"@type": "ListItem", "position": 2, "name": "Portfolio", "item": "https://www.brunoreis.work/portfolio/"}, {"@type": "ListItem", "position": 3, "name": "WAIT Magazine — Editorial & Photography", "item": "https://www.brunoreis.work/WaitMagazine.html"}]}]}</script>
+  </head>
+  <body>
+    <script>try{if(localStorage.getItem('theme')!=='light')document.body.classList.add('dark-mode')}catch(e){}</script>
+    <button class="dark-toggle" aria-label="Alternar entre modo claro e escuro" onclick="toggleDarkMode()"><span aria-hidden="true">🌓</span> Modo</button>
+    <div class="wt-widget wt-fixed" id="weather-tune" hidden>
+      <button class="wt-btn" type="button" aria-label="Ouvir pré-visualização" aria-pressed="false" disabled>
+        <svg class="wt-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="wt-play" d="M8 5v14l11-7z"/><path class="wt-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+      </button>
+      <img class="wt-cover" alt="" width="26" height="26" hidden>
+      <div class="wt-text"><span class="wt-title"></span><span class="wt-meta"></span></div>
+    </div>
+
+    <nav>
+      <a href="/index.html">Início</a>
+      <a href="/portfolio/">Portefólio</a>
+      <a href="/pt/cv/">CV</a>
+<a href="/WaitMagazine.html" hreflang="en" lang="en" title="English">EN</a>
+    </nav>
+
+    <main>
+      <header class="wm-head">
+        
+        <div class="wm-wrap">
+          <p class="wm-eyebrow">Design editorial e fotografia</p>
+          <h1>WAIT Magazine</h1>
+          <p class="wm-lead"><em>WAIT</em> é uma revista independente de fotografia criada de raiz, que junta viagem, storytelling e cultura visual.</p>
+          <svg class="wm-route" viewBox="0 0 600 300" aria-hidden="true" focusable="false">
+          <path id="wm-path" d="M40 250 C 140 230, 160 90, 270 120 S 430 230, 540 60" fill="none" stroke="#ece8df" stroke-width="3" stroke-dasharray="0.018 0.022" stroke-linecap="round" pathLength="1"/>
+          <circle cx="40" cy="250" r="9" fill="#a9bfa3"/><circle cx="540" cy="60" r="9" fill="#a9bfa3"/>
+          <text x="40" y="282" fill="#ece8df" font-size="15" font-weight="700" letter-spacing="2">CAMINO DE SANTIAGO</text>
+          <text x="470" y="40" fill="#ece8df" font-size="15" font-weight="700" letter-spacing="2">SARDINIA</text>
+        </svg>
+        </div>
+      </header>
+
+      <section class="gallery stackw" aria-label="Pré-visualizações da WAIT Magazine">
+        <!-- Example of animated GIF previews -->
+        <video class="anim" data-src="/project35/logo_revista_2.mp4" poster="/project35/logo_revista_2.jpg" width="1400" height="350" muted loop playsinline preload="none" role="img" aria-label="Design editorial da WAIT Magazine, animação 1"></video>
+        <video class="anim" data-src="/project35/behance2_1.mp4" poster="/project35/behance2_1.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="Design editorial da WAIT Magazine, animação 2"></video>
+        <video class="anim" data-src="/project35/behance3.mp4" poster="/project35/behance3.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="Design editorial da WAIT Magazine, animação 3"></video>
+        <video class="anim" data-src="/project35/behance4.mp4" poster="/project35/behance4.jpg" width="1400" height="350" muted loop playsinline preload="none" role="img" aria-label="Design editorial da WAIT Magazine, animação 4"></video>
+        <video class="anim" data-src="/project35/behance5_1.mp4" poster="/project35/behance5_1.jpg" width="1400" height="350" muted loop playsinline preload="none" role="img" aria-label="Design editorial da WAIT Magazine, animação 5"></video>
+        <video class="anim" data-src="/project35/behance6_2.mp4" poster="/project35/behance6_2.jpg" width="1400" height="350" muted loop playsinline preload="none" role="img" aria-label="Design editorial da WAIT Magazine, animação 6"></video>
+
+        <video class="anim" data-src="/project35/behance7_1.mp4" poster="/project35/behance7_1.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="Design editorial da WAIT Magazine, animação 7"></video>
+        <video class="anim" data-src="/project35/behance8.mp4" poster="/project35/behance8.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="Design editorial da WAIT Magazine, animação 8"></video>
+        <video class="anim" data-src="/project35/behance9.mp4" poster="/project35/behance9.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="Design editorial da WAIT Magazine, animação 9"></video>
+        <video class="anim" data-src="/project35/behance10_1.mp4" poster="/project35/behance10_1.jpg" width="1400" height="350" muted loop playsinline preload="none" role="img" aria-label="Design editorial da WAIT Magazine, animação 10"></video>
+      </section>
+
+      <section class="wm-about">
+        <div class="wm-wrap wm-about-grid">
+          <p class="wm-quote">Cada edição é dedicada a uma viagem, do Caminho de Santiago às paisagens da Sardenha.</p>
+          <p class="wm-text">A revista explora os cruzamentos entre pessoas, lugares e memória. Esta coleção mostra páginas editoriais, trípticos, entrevistas e colaborações, com foco na fotografia como documentação e como expressão criativa. Pensada para impressão e para digital, a <em>WAIT</em> é um espaço onde as imagens respiram, as histórias se desenrolam e as viagens continuam para lá da página.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Lightbox HTML -->
+    <div class="lightbox" id="lightbox">
+      <img src="" alt="Vista ampliada" />
+    </div>
+
+    <div class="project-nav" role="navigation" aria-label="Mais projetos">
+      <div class="pn-row">
+        <a class="pn-back" href="/portfolio/">&larr; Voltar ao portefólio</a>
+        <a class="pn-next" href="/pt/transformec.html">
+          <img src="/transformec/thumb.jpg" alt="" width="96" height="54" loading="lazy" />
+          <span class="pn-text"><span class="pn-kicker">Projeto seguinte</span><span class="pn-title">Design de infografia @ TransformEC</span></span>
+          <span class="pn-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+      <div class="pn-cta">
+        <p>Gostou do que viu?</p>
+        <a class="pn-btn" href="/contact/">Vamos conversar</a>
+      </div>
+    </div>
+
+    <footer>© 2026 Bruno Reis</footer>
+
+    <script>
+      // Dark Mode
+      function toggleDarkMode() {
+        document.body.classList.toggle("dark-mode");
+        localStorage.setItem(
+          "theme",
+          document.body.classList.contains("dark-mode") ? "dark" : "light"
+        );
+      }
+      window.addEventListener("DOMContentLoaded", () => {
+        // Dark mode preference
+        if (localStorage.getItem("theme") !== "light") {
+          document.body.classList.add("dark-mode");
+        }
+
+        // Lightbox logic
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = lightbox.querySelector("img");
+        document.querySelectorAll(".gallery img").forEach((img) => {
+          img.addEventListener("click", () => {
+            lightboxImg.src = img.src;
+            lightbox.classList.add("show");
+          });
+        });
+        lightbox.addEventListener("click", () => {
+          lightbox.classList.remove("show");
+        });
+      });
+    </script>
+      <script src="/assets/lazy-video.js" defer></script>
+      <script src="/assets/weather-tune.js" defer></script>
+  <script src="/assets/fun.js" defer></script>
+</body>
+</html>
