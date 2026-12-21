@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Google Analytics, loaded only after cookie consent -->
+    <script src="/assets/consent.js"></script>
+
+    <title>Design Multimédia @ ebankIT | Bruno Reis</title>
+    <meta name="description" content="Design multimédia desenvolvido na ebankIT: motion graphics, menus animados, conteúdo para redes sociais, storyboards, apresentações e design de e-learning." />
+    <link rel="canonical" href="https://www.brunoreis.work/pt/work-ebankit.html" />
+    <link rel="alternate" hreflang="en" href="https://www.brunoreis.work/work-ebankit.html" />
+    <link rel="alternate" hreflang="pt" href="https://www.brunoreis.work/pt/work-ebankit.html" />
+    <link rel="alternate" hreflang="x-default" href="https://www.brunoreis.work/work-ebankit.html" />
+    <link rel="alternate" hreflang="en" href="https://www.brunoreis.work/work-ebankit.html" />
+    <link rel="alternate" hreflang="pt" href="https://www.brunoreis.work/pt/work-ebankit.html" />
+    <link rel="alternate" hreflang="x-default" href="https://www.brunoreis.work/work-ebankit.html" />
+    <meta property="og:locale" content="pt_PT">
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Design Multimédia @ ebankIT | Bruno Reis" />
+    <meta property="og:description" content="Design multimédia desenvolvido na ebankIT: motion graphics, menus animados, conteúdo para redes sociais, storyboards, apresentações e design de e-learning." />
+    <meta property="og:url" content="https://www.brunoreis.work/pt/work-ebankit.html" />
+    <meta property="og:image" content="https://www.brunoreis.work/assets/og/work-ebankit.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Design Multimédia @ ebankIT | Bruno Reis" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/assets/fonts/montserrat-latin.woff" as="font" type="font/woff" crossorigin />
+    <link rel="stylesheet" href="/assets/fonts.css" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Montserrat", sans-serif;
+        background: #fff;
+        color: #111;
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+        transition: background 0.3s, color 0.3s;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      nav {
+        position: fixed;
+        top: 20px;
+        right: 30px;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(8px);
+        border-radius: 30px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+        padding: 8px 20px;
+        font-weight: 600;
+        display: flex;
+        gap: 30px;
+        transition: background 0.3s, color 0.3s;
+      }
+      nav a {
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #111;
+        padding: 8px 12px;
+        border-radius: 20px;
+        transition: background-color 0.3s, color 0.3s;
+      }
+      nav a:hover,
+      nav a.active {
+        background-color: #000;
+        color: #fff;
+      }
+      main {
+        max-width: 900px;
+        margin: 100px auto 120px;
+        padding: 0 20px;
+      }
+      h1 {
+        font-weight: 700;
+        font-size: 2.8rem;
+        margin-bottom: 15px;
+        color: #111;
+        text-shadow: none;
+        transition: color 0.3s;
+      }
+      .description {
+        font-size: 1.2rem;
+        color: #555;
+        margin-bottom: 40px;
+        line-height: 1.5;
+        transition: color 0.3s;
+      }
+      .gallery {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+      }
+      .gallery img {
+        width: 100%;
+        border-radius: 14px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        transition: transform 0.4s ease;
+        cursor: pointer;
+      }
+      .gallery img:hover {
+        transform: scale(1.04);
+      }
+      footer {
+        text-align: center;
+        padding: 40px 20px 20px;
+        font-size: 0.9rem;
+        color: #666;
+        font-weight: 500;
+        user-select: none;
+        transition: color 0.3s;
+      }
+      .dark-toggle {
+        position: fixed;
+        top: 20px;
+        left: 30px;
+        background: #111;
+        color: #fff;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 30px;
+        font-size: 0.9rem;
+        cursor: pointer;
+        z-index: 1001;
+        transition: background 0.3s, color 0.3s;
+      }
+      .dark-mode .dark-toggle {
+        background: #eee;
+        color: #111;
+      }
+      /* --- DARK MODE --- */
+      .dark-mode {
+        background: #121212;
+        color: #f0f0f0;
+      }
+      .dark-mode nav {
+        background: rgba(30, 30, 30, 0.85);
+      }
+      .dark-mode nav a {
+        color: #ccc;
+      }
+      .dark-mode nav a:hover,
+      .dark-mode nav a.active {
+        background-color: #f0f0f0;
+        color: #000;
+      }
+      .dark-mode h1 {
+        color: #ffb3b3;
+      }
+      .dark-mode .description {
+        color: #bbb;
+      }
+      .dark-mode footer {
+        color: #bbb;
+      }
+      /* Lightbox styles */
+      .lightbox {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.85);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+        visibility: hidden;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      .lightbox img {
+        max-width: 90%;
+        max-height: 80%;
+        border-radius: 10px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        transition: box-shadow 0.3s;
+      }
+      .lightbox.show {
+        visibility: visible;
+        opacity: 1;
+      }
+      .lightbox:after {
+        content: "×";
+        position: absolute;
+        top: 30px;
+        right: 40px;
+        font-size: 2.5rem;
+        color: #fff;
+        cursor: pointer;
+        transition: color 0.3s;
+      }
+      .dark-mode .lightbox:after {
+        color: #ffb3b3;
+      }
+      @media (max-width: 600px) {
+        nav {
+          top: 10px;
+          right: 10px;
+          gap: 15px;
+          padding: 6px 14px;
+        }
+        nav a {
+          font-size: 0.9rem;
+          padding: 6px 10px;
+        }
+        .dark-toggle {
+          top: 10px;
+          left: 10px;
+          font-size: 0.85rem;
+          padding: 7px 13px;
+        }
+      }
+    
+      /* Redesign: one continuous page made of the pieces, stacked edge to edge */
+      main { max-width: none; margin: 0; padding: 0 0 60px; }
+      .eb-head { background: #151515; color: #fff; padding: 130px 20px 120px; position: relative; overflow: hidden; }
+      .eb-head::before { content: ""; position: absolute; width: 520px; height: 520px; right: -140px; top: -180px; background: #ffed00; border-radius: 50%; opacity: .95; }
+      .eb-head::after { content: ""; position: absolute; width: 260px; height: 260px; right: 6%; bottom: -150px; border: 34px solid #ffed00; border-radius: 50%; opacity: .9; }
+      .eb-wrap { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; }
+      .eb-eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #ffed00; margin-bottom: 14px; }
+      .eb-head h1, .dark-mode .eb-head h1 { color: #fff; font-size: clamp(2.5rem, 7vw, 5rem); line-height: 1; font-weight: 800; letter-spacing: -.03em; max-width: 13ch; margin: 0; }
+      .eb-lead { font-size: 1.15rem; line-height: 1.55; max-width: 54ch; margin-top: 22px; color: #e6e6e6; }
+      .eb-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
+      .eb-chips li { border: 2px solid #fff; color: #fff; border-radius: 30px; padding: 7px 16px; font-weight: 700; font-size: .85rem; }
+      .stack { position: relative; z-index: 2; max-width: 1000px; margin: -56px auto 0; padding: 0; display: block; border-radius: 16px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.35); background: #000; }
+      .piece { position: relative; margin: 0; line-height: 0; }
+      .piece video, .piece video.anim { display: block; width: 100%; height: auto; border-radius: 0; box-shadow: none; }
+      .piece figcaption { position: absolute; left: 14px; bottom: 14px; line-height: 1; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; background: #ffed00; color: #111; padding: 6px 11px; border-radius: 20px; opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; pointer-events: none; }
+      .piece:hover figcaption { opacity: 1; transform: none; }
+      @media (hover: none) { .piece figcaption { opacity: .95; transform: none; } }
+      .eb-more { max-width: 1000px; margin: 56px auto 0; padding: 0 20px; text-align: left; }
+      .eb-more p { font-size: 1.3rem; font-weight: 800; margin-bottom: 16px; color: inherit; }
+      .eb-btn { display: inline-block; background: #ffed00; color: #111; font-weight: 700; padding: 14px 26px; border-radius: 40px; border: 2px solid #111; transition: transform .25s, box-shadow .25s; }
+      .eb-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,.25); }
+      .eb-btn:focus-visible { outline: 3px solid #111; outline-offset: 3px; }
+      .dark-mode .eb-btn:focus-visible { outline-color: #ffed00; }
+      @media (max-width: 700px) { .eb-head { padding: 110px 16px 96px; } .eb-head::before { width: 340px; height: 340px; right: -120px; top: -140px; } .stack { margin: -40px 12px 0; } .eb-more { padding: 0 16px; } }
+      @media (prefers-reduced-motion: reduce) { .piece figcaption, .eb-btn { transition: none; } }
+    
+      /* Shared switcher between the two ebankIT pages */
+      .eb-tabs { display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 5px; border: 2px solid #fff; border-radius: 40px; margin: 0 0 26px; }
+      .eb-tabs a { color: #fff; font-weight: 700; font-size: .85rem; letter-spacing: .04em; padding: 9px 18px; border-radius: 30px; transition: background .25s, color .25s; }
+      .eb-tabs a b { color: #ffed00; margin-right: 6px; }
+      .eb-tabs a:hover { background: rgba(255,255,255,.18); }
+      .eb-tabs a[aria-current="page"] { background: #ffed00; color: #111; }
+      .eb-tabs a[aria-current="page"] b { color: #111; }
+      .eb-tabs a:focus-visible { outline: 3px solid #ffed00; outline-offset: 3px; }
+      .eb-tabs a[aria-current="page"]:focus-visible { outline-color: #fff; }
+      @media (prefers-reduced-motion: reduce) { .eb-tabs a { transition: none; } }
+    </style>
+      <link rel="stylesheet" href="/assets/anim.css" />
+      <link rel="stylesheet" href="/assets/weather-tune.css" />
+    <link rel="stylesheet" href="/assets/project-nav.css" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "name": "Design Multimédia @ ebankIT", "url": "https://www.brunoreis.work/pt/work-ebankit.html", "author": {"@type": "Person", "name": "Bruno Reis", "url": "https://www.brunoreis.work/"}, "description": "Design multimédia desenvolvido na ebankIT: motion graphics, menus animados, conteúdo para redes sociais, storyboards, apresentações e design de e-learning.", "image": "https://www.brunoreis.work/assets/og/work-ebankit.jpg", "inLanguage": "pt-PT"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.brunoreis.work/"}, {"@type": "ListItem", "position": 2, "name": "Portfolio", "item": "https://www.brunoreis.work/portfolio/"}, {"@type": "ListItem", "position": 3, "name": "Design Multimédia @ ebankIT", "item": "https://www.brunoreis.work/work-ebankit.html"}]}]}</script>
+  </head>
+  <body>
+    <script>try{if(localStorage.getItem('theme')!=='light')document.body.classList.add('dark-mode')}catch(e){}</script>
+    <button class="dark-toggle" aria-label="Alternar entre modo claro e escuro" onclick="toggleDarkMode()"><span aria-hidden="true">🌓</span> Modo</button>
+    <div class="wt-widget wt-fixed" id="weather-tune" hidden>
+      <button class="wt-btn" type="button" aria-label="Ouvir pré-visualização" aria-pressed="false" disabled>
+        <svg class="wt-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="wt-play" d="M8 5v14l11-7z"/><path class="wt-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+      </button>
+      <img class="wt-cover" alt="" width="26" height="26" hidden>
+      <div class="wt-text"><span class="wt-title"></span><span class="wt-meta"></span></div>
+    </div>
+
+    <nav>
+      <a href="/index.html">Início</a>
+      <a href="/portfolio/">Portefólio</a>
+      <a href="/pt/cv/">CV</a>
+<a href="/work-ebankit.html" hreflang="en" lang="en" title="English">EN</a>
+    </nav>
+
+    <main>
+      <header class="eb-head">
+        <div class="eb-wrap">
+          <div class="eb-tabs" role="navigation" aria-label="Trabalho na ebankIT: duas partes">
+            <a href="/pt/work-ebankit.html" aria-current="page"><b>01</b>Design multimédia</a>
+            <a href="/motion-graphics-ebankit.html"><b>02</b>Motion graphics</a>
+          </div>
+          <p class="eb-eyebrow">ebankIT &middot; Parte 1 de 2</p>
+          <h1>Design Multimédia @ ebankIT</h1>
+          <p class="eb-lead">Design multimédia desenvolvido na ebankIT: motion graphics, menus animados, conteúdo para redes sociais, storyboards, apresentações e design de e-learning.</p>
+          <ul class="eb-chips" aria-label="Áreas">
+            <li>Motion graphics</li><li>Menus animados</li><li>Redes sociais</li><li>Storyboards</li><li>Apresentações</li><li>E-learning</li>
+          </ul>
+        </div>
+      </header>
+
+      <section class="stack" aria-label="Pré-visualizações do design na ebankIT. As peças são mostradas uma a seguir à outra, tal como foram desenhadas.">
+        <figure class="piece"><video class="anim" data-src="/project36/Comp-2_2.mp4" poster="/project36/Comp-2_2.jpg" width="1400" height="350" muted loop playsinline preload="none" role="img" aria-label="Design multimédia na ebankIT, animação 1"></video><figcaption>Design multimédia</figcaption></figure>
+        <figure class="piece"><video class="anim" data-src="/project36/ebankit_new1.mp4" poster="/project36/ebankit_new1.jpg" width="1400" height="400" muted loop playsinline preload="none" role="img" aria-label="motion graphics"></video><figcaption>Motion graphics</figcaption></figure>
+        <figure class="piece"><video class="anim" data-src="/project36/Comp-1_3.mp4" poster="/project36/Comp-1_3.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="apresentação com vídeos"></video><figcaption>Apresentação com vídeos</figcaption></figure>
+        <figure class="piece"><video class="anim" data-src="/project36/ebankit2.mp4" poster="/project36/ebankit2.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="design gráfico"></video><figcaption>Design gráfico</figcaption></figure>
+        <figure class="piece"><video class="anim" data-src="/project36/ebankit3.mp4" poster="/project36/ebankit3.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="redes sociais"></video><figcaption>Redes sociais</figcaption></figure>
+        <figure class="piece"><video class="anim" data-src="/project36/ebankit3_2.mp4" poster="/project36/ebankit3_2.jpg" width="1400" height="400" muted loop playsinline preload="none" role="img" aria-label="redes sociais"></video><figcaption>Redes sociais</figcaption></figure>
+        <figure class="piece"><video class="anim" data-src="/project36/ebankit4.mp4" poster="/project36/ebankit4.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="storyboards"></video><figcaption>Storyboards</figcaption></figure>
+        <figure class="piece"><video class="anim" data-src="/project36/ebankit5_2.mp4" poster="/project36/ebankit5_2.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="motion design"></video><figcaption>Motion design</figcaption></figure>
+        <figure class="piece"><video class="anim" data-src="/project36/ebankit6.mp4" poster="/project36/ebankit6.jpg" width="1400" height="700" muted loop playsinline preload="none" role="img" aria-label="design de e-learning"></video><figcaption>Design de e-learning</figcaption></figure>
+      </section>
+
+      <div class="eb-more">
+        <p>Parte 2 de 2: o mesmo trabalho, em movimento.</p>
+        <a class="eb-btn" href="/motion-graphics-ebankit.html">Continuar para os motion graphics &rarr;</a>
+      </div>
+    </main>
+
+    <!-- Lightbox HTML -->
+    <div class="lightbox" id="lightbox">
+      <img src="" alt="Vista ampliada" />
+    </div>
+
+    <div class="project-nav" role="navigation" aria-label="Mais projetos">
+      <div class="pn-row">
+        <a class="pn-back" href="/portfolio/">&larr; Voltar ao portefólio</a>
+        <a class="pn-next" href="/pt/lisbon-addictions-2027.html">
+          <img src="/lisbon-addictions-2027/12-thumb.jpg" alt="" width="96" height="54" loading="lazy" />
+          <span class="pn-text"><span class="pn-kicker">Projeto seguinte</span><span class="pn-title">Branding @ Lisbon Addictions 2027</span></span>
+          <span class="pn-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+      <div class="pn-cta">
+        <p>Gostou do que viu?</p>
+        <a class="pn-btn" href="/contact/">Vamos conversar</a>
+      </div>
+    </div>
+
+    <footer>© 2026 Bruno Reis</footer>
+
+    <script>
+      // Dark Mode
+      function toggleDarkMode() {
+        document.body.classList.toggle("dark-mode");
+        localStorage.setItem(
+          "theme",
+          document.body.classList.contains("dark-mode") ? "dark" : "light"
+        );
+      }
+      window.addEventListener("DOMContentLoaded", () => {
+        // Dark mode preference
+        if (localStorage.getItem("theme") !== "light") {
+          document.body.classList.add("dark-mode");
+        }
+
+        // Lightbox logic
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = lightbox.querySelector("img");
+        document.querySelectorAll(".gallery img").forEach((img) => {
+          img.addEventListener("click", () => {
+            lightboxImg.src = img.src;
+            lightbox.classList.add("show");
+          });
+        });
+        lightbox.addEventListener("click", () => {
+          lightbox.classList.remove("show");
+        });
+      });
+    </script>
+      <script src="/assets/lazy-video.js" defer></script>
+      <script src="/assets/weather-tune.js" defer></script>
+  <script src="/assets/fun.js" defer></script>
+</body>
+</html>

@@ -26,13 +26,16 @@
     var s = 0;               // state = number of flipped leaves
     var leaves = [], busy = false;
 
+    var PT = /^pt/i.test(document.documentElement.lang || "");
+    var T = PT ? { book: "Livrete", prev: "Páginas anteriores", prevT: "Anterior", next: "Páginas seguintes", nextT: "Seguinte", fsA: "Ecrã inteiro", fsT: "Ecrã inteiro", hint: "Clique nos cantos, use as setas ou deslize para virar as páginas.", page: "Página ", blank: "em branco", pages: "Páginas ", of: " de " }
+      : { book: "Booklet", prev: "Previous pages", prevT: "Previous", next: "Next pages", nextT: "Next", fsA: "Full screen", fsT: "Full screen", hint: "Click the edges, use the arrows or swipe to turn the pages.", page: "Page ", blank: "blank", pages: "Pages ", of: " of " };
     root.innerHTML =
-      '<div class="fb-stage" tabindex="0" role="group" aria-roledescription="book" aria-label="' + (root.getAttribute("data-label") || "Booklet") + '"><div class="fb-book"></div></div>' +
-      '<div class="fb-controls"><button type="button" class="fb-prev" aria-label="Previous pages">&larr; Previous</button>' +
+      '<div class="fb-stage" tabindex="0" role="group" aria-roledescription="book" aria-label="' + (root.getAttribute("data-label") || T.book) + '"><div class="fb-book"></div></div>' +
+      '<div class="fb-controls"><button type="button" class="fb-prev" aria-label="' + T.prev + '">&larr; ' + T.prevT + '</button>' +
       '<span class="fb-status" role="status" aria-live="polite"></span>' +
-      '<button type="button" class="fb-next" aria-label="Next pages">Next &rarr;</button>' +
-      '<button type="button" class="fb-full" aria-label="Full screen">&#x26F6; Full screen</button></div>' +
-      '<p class="fb-hint">Click the edges, use the arrows or swipe to turn the pages.</p>';
+      '<button type="button" class="fb-next" aria-label="' + T.next + '">' + T.nextT + ' &rarr;</button>' +
+      '<button type="button" class="fb-full" aria-label="' + T.fsA + '">&#x26F6; ' + T.fsT + '</button></div>' +
+      '<p class="fb-hint">' + T.hint + '</p>';
     var stage = root.querySelector(".fb-stage"), book = root.querySelector(".fb-book");
     var prev = root.querySelector(".fb-prev"), next = root.querySelector(".fb-next");
     var status = root.querySelector(".fb-status"), full = root.querySelector(".fb-full");
@@ -44,7 +47,7 @@
       if (i >= N) return d;
       var im = document.createElement("img");
       im.width = +iw; im.height = +ih; im.decoding = "async";
-      im.alt = alts[i] ? "Page " + (i + 1) + ": " + alts[i] : "Page " + (i + 1) + ": blank";
+      im.alt = alts[i] ? T.page + (i + 1) + ": " + alts[i] : T.page + (i + 1) + ": " + T.blank;
       im.lang = lang;
       im.setAttribute("data-src", pattern.replace("%n", ("0" + (i + 1)).slice(-2)));
       d.appendChild(im);
@@ -89,7 +92,7 @@
       f = single.matches ? s : (s === 0 ? 0 : 2 * s - 1);
       var lo = Math.min.apply(null, shown) - 3, hi = Math.max.apply(null, shown) + 4;
       load(lo, hi);
-      status.textContent = shown.length === 1 ? "Page " + (shown[0] + 1) + " of " + N : "Pages " + (shown[0] + 1) + "–" + (shown[1] + 1) + " of " + N;
+      status.textContent = shown.length === 1 ? T.page + (shown[0] + 1) + T.of + N : T.pages + (shown[0] + 1) + "–" + (shown[1] + 1) + T.of + N;
       prev.disabled = s === 0; next.disabled = s === maxState();
     }
     function go(dir) {
