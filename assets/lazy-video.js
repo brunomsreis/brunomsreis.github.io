@@ -9,7 +9,8 @@
 
   function load(v) {
     if (v.getAttribute("src")) return;
-    v.src = v.getAttribute("data-src");
+    var small = v.getAttribute("data-src-small");
+    v.src = small && window.matchMedia && matchMedia("(max-width: 700px)").matches ? small : v.getAttribute("data-src");
     v.load();
   }
   function play(v) {
